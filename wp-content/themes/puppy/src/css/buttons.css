@@ -1,0 +1,134 @@
+/*
+ * Button system — xem mục Design system trong CLAUDE.md.
+ *
+ * Dùng: class="btn btn-primary" | "btn btn-secondary btn-md" | "btn btn-primary btn-sm btn-pill"
+ * Kích thước: btn (54px) · btn-md (44px) · btn-sm (38px).
+ * Desktop có min-width (306px / 169px), btn-sm không có; luôn max-width: 100% để không tràn container.
+ *
+ * Các class bổ trợ (btn-md, btn-primary…) viết dưới dạng `&.btn` để có specificity cao hơn
+ * `btn`, không phụ thuộc thứ tự Tailwind sinh CSS.
+ */
+
+@utility btn {
+	--btn-ring: var(--color-brand-green);
+	--btn-h: 3.375rem;
+	--btn-px: 1.5rem;
+	--btn-min-w: 19.125rem;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	box-sizing: border-box;
+	min-height: var(--btn-h);
+	max-width: 100%;
+	padding-inline: var(--btn-px);
+	border: 1px solid transparent;
+	border-radius: var(--radius-ui);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition-property: color, background-color, border-color, opacity;
+	transition-duration: 150ms;
+	font-family: var(--font-body);
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.25;
+
+	@variant md {
+		font-size: 0.96875rem;
+	}
+
+	@variant lg {
+		min-width: min(var(--btn-min-w), 100%);
+	}
+
+	/* Focus ring dùng màu nền của button. */
+	&:focus-visible {
+		outline: 2px solid var(--btn-ring);
+		outline-offset: 2px;
+	}
+
+	&:disabled,
+	&[aria-disabled="true"] {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	&[aria-disabled="true"] {
+		pointer-events: none;
+	}
+}
+
+@utility btn-md {
+	&.btn {
+		--btn-h: 2.75rem;
+		--btn-px: 1.25rem;
+		--btn-min-w: 10.5625rem;
+	}
+}
+
+@utility btn-sm {
+	&.btn {
+		--btn-h: 2.375rem;
+		--btn-px: 1rem;
+		--btn-min-w: 0px;
+	}
+}
+
+@utility btn-pill {
+	&.btn {
+		border-radius: 999px;
+	}
+}
+
+@utility btn-primary {
+	&.btn {
+		--btn-ring: var(--color-brand-green);
+
+		background-color: var(--color-brand-green);
+		color: var(--color-paper-white);
+	}
+
+	&.btn:hover:not(:disabled, [aria-disabled="true"]) {
+		background-color: var(--color-brand-green-hover);
+	}
+}
+
+@utility btn-secondary {
+	&.btn {
+		/* Nền trong suốt: ring dùng màu viền khi hover (ink-primary). */
+		--btn-ring: var(--color-ink-primary);
+
+		background-color: transparent;
+		color: var(--color-ink-primary);
+		border-color: var(--color-line);
+	}
+
+	&.btn:hover:not(:disabled, [aria-disabled="true"]) {
+		background-color: var(--color-paper-stone);
+		border-color: var(--color-ink-primary);
+	}
+}
+
+/*
+ * Button secondary có nền trắng — dùng trên nền màu (paper-stone…), ví dụ hero banner.
+ * Specificity cao hơn .btn-secondary.btn nhưng thấp hơn rule hover nên hover vẫn đổi nền.
+ */
+@utility btn-filled {
+	&.btn.btn-secondary {
+		background-color: var(--color-paper-white);
+	}
+}
+
+/* Icon trong button (ví dụ mũi tên sau text). */
+@layer components {
+	.btn__icon {
+		flex-shrink: 0;
+		transition: transform 150ms ease;
+	}
+
+	.btn:hover .btn__icon {
+		transform: translateX(2px);
+	}
+}

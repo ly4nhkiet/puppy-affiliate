@@ -1,0 +1,39 @@
+/*
+ * CSS cho Gutenberg editor (nạp vào iframe của editor qua inc/blocks.php).
+ *
+ * Không có preflight của Tailwind để không reset giao diện editor;
+ * chỉ có token, utility và style của block để preview giống frontend.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../..");
+
+@import "./tokens.css";
+@import "./layout.css";
+@import "./typography.css";
+@import "./buttons.css";
+@import "./badges.css";
+@import "./links.css";
+@import "./blocks/section.css";
+@import "./blocks/hero-banner.css";
+@import "./blocks/problem.css";
+@import "./blocks/card-grid.css";
+
+/* Body của editor dùng font và màu chữ mặc định của theme. */
+.editor-styles-wrapper {
+	font-family: var(--font-body);
+	color: var(--color-ink-body);
+}
+
+/*
+ * Group <section> (inc/group-section.php): frontend bọc nội dung trong site-container;
+ * trong editor không bọc được nên giả lập bằng padding ngang (1156px + 16/24px).
+ */
+.editor-styles-wrapper .is-group-section.block-section {
+	padding-inline: max(1rem, calc((100% - 72.25rem) / 2));
+
+	@variant md {
+		padding-inline: max(1.5rem, calc((100% - 72.25rem) / 2));
+	}
+}

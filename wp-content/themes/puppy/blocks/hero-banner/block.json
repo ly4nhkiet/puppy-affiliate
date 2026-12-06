@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/hero-banner",
+	"title": "Puppy Hero Banner",
+	"category": "puppy",
+	"icon": "cover-image",
+	"description": "Hero 1 hoặc 2 cột: eyebrow, tiêu đề, mô tả, các button, dòng cam kết và ảnh có chú thích. Mọi phần đều sửa, ẩn hoặc thêm được.",
+	"keywords": [ "hero", "banner", "puppy" ],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"layout": { "type": "string", "enum": [ "two", "one" ], "default": "two" },
+		"mediaPosition": { "type": "string", "enum": [ "right", "left" ], "default": "right" },
+		"contentAlign": { "type": "string", "enum": [ "left", "center" ], "default": "left" },
+		"paddingTop": { "type": "number", "default": 68 },
+		"paddingBottom": { "type": "number", "default": 68 },
+		"backgroundColor": { "type": "string", "default": "paper-stone" },
+		"headingLevel": { "type": "number", "default": 1 },
+
+		"showEyebrow": { "type": "boolean", "default": true },
+		"showHeading": { "type": "boolean", "default": true },
+		"showDescription": { "type": "boolean", "default": true },
+		"showButtons": { "type": "boolean", "default": true },
+		"showTrust": { "type": "boolean", "default": true },
+		"showImage": { "type": "boolean", "default": true },
+		"showCaption": { "type": "boolean", "default": true },
+
+		"eyebrow": { "type": "string", "default": "Evidence-Based Housebreaking & Course Reviews" },
+		"heading": { "type": "string", "default": "Stop Guessing Where the Next Accident Will Happen." },
+		"description": {
+			"type": "string",
+			"default": "Young puppies don’t have indoor accidents out of stubbornness—they simply haven’t learned the household rhythm yet. Build predictable bathroom habits with realistic schedules, calm troubleshooting, and vetted online training programs."
+		},
+		"buttons": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{ "text": "Explore Top Training Programs", "url": "#", "variant": "primary", "newTab": false, "arrow": true },
+				{ "text": "Build Free Daily Schedule", "url": "#", "variant": "secondary", "newTab": false, "arrow": false }
+			]
+		},
+		"trustItems": {
+			"type": "array",
+			"items": { "type": "string" },
+			"default": [ "100% reward-based, humane methods", "Practical setups for backyards, condos & city flats" ]
+		},
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageAlt": { "type": "string", "default": "" },
+		"caption": {
+			"type": "string",
+			"default": "Clear indoor boundaries and consistent garden transitions help puppies understand where the bathroom is from week one."
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

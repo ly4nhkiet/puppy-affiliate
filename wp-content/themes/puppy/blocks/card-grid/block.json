@@ -1,0 +1,85 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/card-grid",
+	"title": "Puppy List Card Grid",
+	"category": "puppy",
+	"icon": "grid-view",
+	"description": "Lưới thẻ có số thứ tự, tiêu đề và mô tả (2–4 cột), có đường chia giữa các cột. Thêm / xóa / sửa / sắp xếp thẻ.",
+	"keywords": [
+		"card",
+		"grid",
+		"list",
+		"steps",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"enum": [
+				2,
+				3,
+				4
+			],
+			"default": 3
+		},
+		"showNumber": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDividers": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBottomDivider": {
+			"type": "boolean",
+			"default": true
+		},
+		"titleLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"paddingTop": {
+			"type": "number",
+			"default": 68
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "paper-stone"
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": [
+				{
+					"title": "Predict by Bladder Age",
+					"text": "During active daytime play, an 8- to 10-week-old puppy can only hold their bladder for 45–60 minutes. Taking them out proactively prevents indoor habits from ever forming."
+				},
+				{
+					"title": "Manage Unsupervised Space",
+					"text": "Full house freedom too early invites hidden accidents. Use a cozy divider-sized crate, puppy playpen, or indoor leash tether whenever your eyes aren’t directly on your puppy."
+				},
+				{
+					"title": "Reward Within Three Seconds",
+					"text": "Deliver a soft, high-value treat beside your leg on the grass the second your puppy finishes—waiting until they walk back to the kitchen door rewards coming inside instead."
+				}
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

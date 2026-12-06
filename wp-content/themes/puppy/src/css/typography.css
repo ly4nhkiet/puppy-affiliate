@@ -1,0 +1,192 @@
+/*
+ * Thang chữ (typography scale) — xem mục Design system trong CLAUDE.md.
+ *
+ * Mỗi class gói font, weight, size, line-height và responsive.
+ * Mobile: mặc định. Tablet: md (≥ 768px). Desktop: lg (≥ 1024px).
+ * Cấp chỉ có Desktop/Mobile thì đổi sang giá trị Desktop từ md.
+ * Size tính bằng rem (gốc 16px).
+ */
+
+/* H1 – Hero display: 35 / 44 / 54px */
+@utility text-display {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 2.1875rem;
+	line-height: 1.12;
+
+	@variant md {
+		font-size: 2.75rem;
+	}
+
+	@variant lg {
+		font-size: 3.375rem;
+	}
+}
+
+/* H2 – Section heading: 29 / 34 / 40px */
+@utility text-h2 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 1.8125rem;
+	line-height: 1.22;
+
+	@variant md {
+		font-size: 2.125rem;
+	}
+
+	@variant lg {
+		font-size: 2.5rem;
+	}
+}
+
+/* H2 trong bài viết (.prose h2): 24 / 31px */
+@utility text-h2-post {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 1.5rem;
+	line-height: 1.24;
+
+	@variant md {
+		font-size: 1.9375rem;
+	}
+}
+
+/* H3 – Card / sub-section: 20 / 23px */
+@utility text-h3 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 1.25rem;
+	line-height: 1.3;
+
+	@variant md {
+		font-size: 1.4375rem;
+	}
+}
+
+/* H3 trong bài viết (.prose h3): 19.5 / 22px */
+@utility text-h3-post {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 1.21875rem;
+	line-height: 1.3;
+
+	@variant md {
+		font-size: 1.375rem;
+	}
+}
+
+/* H4 – UI subheading: 17 / 18.5px */
+@utility text-h4 {
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 1.0625rem;
+	line-height: 1.35;
+
+	@variant md {
+		font-size: 1.15625rem;
+	}
+}
+
+/* H5 – Compact box title: 15.5 / 16px */
+@utility text-h5 {
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 0.96875rem;
+	line-height: 1.4;
+
+	@variant md {
+		font-size: 1rem;
+	}
+}
+
+/* H6 – Label / table head: 13.5 / 14px */
+@utility text-h6 {
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 0.84375rem;
+	line-height: 1.4;
+
+	@variant md {
+		font-size: 0.875rem;
+	}
+}
+
+/* Lead / sapo (.sec-lead): 17.5 / 19.5px */
+@utility text-lead {
+	font-family: var(--font-body);
+	font-weight: 400;
+	font-size: 1.09375rem;
+	line-height: 1.6;
+
+	@variant md {
+		font-size: 1.21875rem;
+	}
+}
+
+/* Nội dung bài viết (.prose): 16.5px LH 1.68 / 17.5px LH 1.72 */
+@utility text-prose {
+	font-family: var(--font-body);
+	font-weight: 400;
+	font-size: 1.03125rem;
+	line-height: 1.68;
+
+	@variant md {
+		font-size: 1.09375rem;
+		line-height: 1.72;
+	}
+}
+
+/* Body chuẩn: 16 / 17px */
+@utility text-body {
+	font-family: var(--font-body);
+	font-weight: 400;
+	font-size: 1rem;
+	line-height: 1.65;
+
+	@variant md {
+		font-size: 1.0625rem;
+	}
+}
+
+/* UI / button / input: 16px (chống zoom iOS) / 15.5px, weight 600 */
+@utility text-ui {
+	font-family: var(--font-body);
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.25;
+
+	@variant md {
+		font-size: 0.96875rem;
+	}
+}
+
+/* Meta / tag / caption: 13.5 / 14px */
+@utility text-meta {
+	font-family: var(--font-body);
+	font-weight: 400;
+	font-size: 0.84375rem;
+	line-height: 1.4;
+
+	@variant md {
+		font-size: 0.875rem;
+	}
+}
+
+/* Áp dụng thang chữ cho nội dung bài viết. */
+@layer components {
+	.prose {
+		@apply text-prose text-ink-body;
+	}
+
+	.prose h2 {
+		@apply text-h2-post;
+	}
+
+	.prose h3 {
+		@apply text-h3-post;
+	}
+
+	.sec-lead {
+		@apply text-lead;
+	}
+}

@@ -1,0 +1,86 @@
+<?php
+/**
+ * Puppy functions and definitions.
+ *
+ * Chỉ dùng để nạp các file trong inc/. Không viết logic trực tiếp ở đây.
+ *
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ *
+ * @package puppy
+ */
+
+if ( ! defined( '_S_VERSION' ) ) {
+	// Replace the version number of the theme on each release.
+	define( '_S_VERSION', '1.0.0' );
+}
+
+/**
+ * Composer autoload (thư viện PHP của theme, ví dụ svg-sanitize).
+ */
+if ( file_exists( get_template_directory() . '/vendor/autoload.php' ) ) {
+	require get_template_directory() . '/vendor/autoload.php';
+}
+
+/**
+ * Theme setup: theme supports, menus, content width, sidebars.
+ */
+require get_template_directory() . '/inc/setup.php';
+
+/**
+ * Vite helpers: dev server detection, manifest, asset URLs.
+ */
+require get_template_directory() . '/inc/vite.php';
+
+/**
+ * Enqueue scripts and styles.
+ */
+require get_template_directory() . '/inc/enqueue.php';
+
+/**
+ * Header: nút CTA chỉnh trong Customizer.
+ */
+require get_template_directory() . '/inc/header-cta.php';
+
+/**
+ * Gutenberg blocks của theme (blocks/*).
+ */
+require get_template_directory() . '/inc/block-helpers.php';
+require get_template_directory() . '/inc/blocks.php';
+require get_template_directory() . '/inc/group-section.php';
+
+/**
+ * Ẩn / hiện tiêu đề mặc định của page.
+ */
+require get_template_directory() . '/inc/page-title.php';
+
+/**
+ * Cho phép upload SVG (đã sanitize) trong Media Library.
+ */
+require get_template_directory() . '/inc/svg-upload.php';
+
+/**
+ * Implement the Custom Header feature.
+ */
+require get_template_directory() . '/inc/custom-header.php';
+
+/**
+ * Custom template tags for this theme.
+ */
+require get_template_directory() . '/inc/template-tags.php';
+
+/**
+ * Functions which enhance the theme by hooking into WordPress.
+ */
+require get_template_directory() . '/inc/template-functions.php';
+
+/**
+ * Customizer additions.
+ */
+require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Load Jetpack compatibility file.
+ */
+if ( defined( 'JETPACK__VERSION' ) ) {
+	require get_template_directory() . '/inc/jetpack.php';
+}

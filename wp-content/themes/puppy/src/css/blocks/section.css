@@ -1,0 +1,74 @@
+/*
+ * Khung section dùng chung cho các block của theme (hero-banner, problem…).
+ *
+ * Block render class `block-section` + biến CSS lấy từ attributes:
+ * --section-pt, --section-pb (padding trên/dưới, px)
+ * --section-bg              (var(--wp--preset--color--<slug>))
+ * PHP: puppy_block_section_style() · JS: puppyBlockEditor.sectionStyle()
+ */
+
+@layer components {
+	.block-section {
+		/* Nền tràn hết chiều ngang màn hình dù block nằm trong container. */
+		width: 100vw;
+		max-width: 100vw;
+		margin-inline: calc(50% - 50vw);
+		padding-block: var(--section-pt, 68px) var(--section-pb, 68px);
+		background-color: var(--section-bg, transparent);
+	}
+
+	/*
+	 * Nằm trong core/group (.wp-block-group): không tràn màn hình, rộng theo group.
+	 */
+	.wp-block-group .block-section {
+		width: auto;
+		max-width: none;
+		margin-inline: 0;
+	}
+
+	/* Tiêu đề + mô tả đầu section. */
+	.block-section__header {
+		max-width: 37rem;
+		margin-bottom: 2.5rem;
+
+		@variant lg {
+			margin-bottom: 3rem;
+		}
+	}
+
+	.block-section__header--center {
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	/* Block độc lập puppy/section-heading: khoảng cách với block bên dưới = padding dưới của block (mặc định 48px). */
+	.section-heading .block-section__header {
+		margin-bottom: 0;
+	}
+
+	.block-section__title {
+		@apply text-h2;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+	}
+
+	.block-section__desc {
+		@apply text-body;
+
+		margin: 0.75rem 0 0;
+		color: var(--color-ink-body);
+	}
+}
+
+/*
+ * block-section lồng trong block-section (ví dụ block Puppy đặt trong Group <section>, Group đã có
+ * site-container): container bên trong không thêm max-width / padding lần nữa.
+ * Đặt trong layer utilities để thắng utility `site-container`.
+ */
+@layer utilities {
+	.block-section .block-section > .site-container {
+		max-width: none;
+		padding-inline: 0;
+	}
+}

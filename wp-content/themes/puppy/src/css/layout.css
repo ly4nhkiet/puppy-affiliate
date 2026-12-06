@@ -1,0 +1,19 @@
+/*
+ * Layout chung toàn site.
+ */
+
+/*
+ * Container trang: nội dung rộng tối đa 1156px, padding 2 bên 16px (mobile) / 24px (tablet, desktop).
+ * max-width = 1156 + 24 × 2 = 1204px; không bao giờ vượt 100% chiều ngang.
+ */
+@utility site-container {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 75.25rem;
+	margin-inline: auto;
+	padding-inline: 1rem;
+
+	@variant md {
+		padding-inline: 1.5rem;
+	}
+}

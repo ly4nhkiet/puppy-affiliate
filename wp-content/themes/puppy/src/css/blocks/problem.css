@@ -1,0 +1,203 @@
+/*
+ * Block puppy/problem — blocks/problem/.
+ *
+ * 2 cột: tab bên trái (hoặc phải) + panel nội dung. 1 cột: tab ở trên (2 cột tab từ tablet),
+ * panel bên dưới (ảnh | nội dung từ desktop).
+ * Khung section dùng class chung `block-section` (section.css).
+ */
+
+@layer components {
+	.problem__grid {
+		display: grid;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.problem--two .problem__grid {
+		@variant lg {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			gap: 2.5rem;
+		}
+	}
+
+	.problem--tabs-right .problem__tabs {
+		@variant lg {
+			order: 2;
+		}
+	}
+
+	/* ---------- Tabs ---------- */
+
+	.problem__tabs {
+		display: grid;
+		border-top: 1px solid var(--color-line);
+		border-left: 2px solid var(--color-line);
+	}
+
+	.problem--one .problem__tabs {
+		@variant md {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.problem__tab {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		gap: 1rem;
+		align-items: start;
+		width: 100%;
+		margin: 0;
+		padding: 1.25rem 1rem;
+		border: 0;
+		border-bottom: 1px solid var(--color-line);
+		background-color: transparent;
+		color: var(--color-ink-primary);
+		text-align: left;
+		cursor: pointer;
+		transition: background-color 150ms ease;
+	}
+
+	.problem__tab:hover {
+		background-color: color-mix(in oklab, var(--color-paper-stone) 60%, transparent);
+	}
+
+	.problem__tab[aria-selected="true"] {
+		background-color: var(--color-paper-stone);
+	}
+
+	.problem__tab:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: -2px;
+	}
+
+	.problem__tab-num {
+		@apply text-meta;
+
+		padding-top: 0.125rem;
+		font-weight: 500;
+		color: var(--color-ink-body);
+	}
+
+	.problem__tab[aria-selected="true"] .problem__tab-num {
+		color: var(--color-brand-green);
+	}
+
+	.problem__tab-text {
+		@apply text-ui;
+
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	.problem__tab-icon {
+		margin-top: 0.25rem;
+		color: var(--color-ink-body);
+		transition: transform 150ms ease;
+	}
+
+	.problem__tab:hover .problem__tab-icon,
+	.problem__tab[aria-selected="true"] .problem__tab-icon {
+		color: var(--color-brand-green);
+		transform: translateX(2px);
+	}
+
+	/* ---------- Panel ---------- */
+
+	.problem__panel {
+		overflow: hidden;
+		border: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
+		border-radius: 1rem;
+		background-color: var(--color-paper-stone);
+		/* Chừa chỗ cho header sticky khi JS cuộn tới panel trên mobile. */
+		scroll-margin-top: 6rem;
+	}
+
+	.problem__panel[hidden] {
+		display: none;
+	}
+
+	.problem__panel:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	/* 1 cột + có ảnh: ảnh | nội dung cạnh nhau từ desktop. */
+	.problem--one .problem__panel--has-image {
+		@variant lg {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+	}
+
+	.problem__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.problem__body {
+		padding: 1.5rem;
+
+		@variant md {
+			padding: 1.75rem;
+		}
+	}
+
+	.problem__body > .badge {
+		margin-bottom: 0.75rem;
+	}
+
+	.problem__title {
+		@apply text-h3;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+	}
+
+	.problem__section {
+		margin-top: 1.25rem;
+	}
+
+	.problem__label {
+		@apply text-h6;
+
+		margin: 0 0 0.25rem;
+		color: var(--color-ink-primary);
+	}
+
+	.problem__text {
+		@apply text-body;
+
+		margin: 0;
+		color: var(--color-ink-body);
+	}
+
+	.problem__link {
+		margin-top: 1.5rem;
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.problem__tab-tools {
+		display: flex;
+		gap: 0.125rem;
+		padding: 0.25rem 1rem 0.75rem;
+		border-bottom: 1px solid var(--color-line);
+		background-color: var(--color-paper-stone);
+	}
+
+	.problem__add {
+		padding: 0.75rem 1rem;
+	}
+
+	.problem__placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 16 / 9;
+		border-bottom: 1px dashed var(--color-line);
+		background-color: color-mix(in oklab, var(--color-paper-white) 60%, transparent);
+	}
+}

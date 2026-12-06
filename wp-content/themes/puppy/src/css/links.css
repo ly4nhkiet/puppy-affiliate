@@ -1,0 +1,37 @@
+/*
+ * CTA link — chữ brand-green 600, mũi tên phía sau, hover đổi ink-primary.
+ *
+ * <a class="link-cta" href="…">Text<svg class="link-cta__icon" aria-hidden="true">…</svg></a>
+ */
+
+@layer components {
+	.link-cta {
+		@apply text-ui;
+
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		color: var(--color-brand-green);
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+
+	.link-cta:hover {
+		color: var(--color-ink-primary);
+	}
+
+	.link-cta:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	.link-cta__icon {
+		flex-shrink: 0;
+		transition: transform 150ms ease;
+	}
+
+	.link-cta:hover .link-cta__icon {
+		transform: translateX(2px);
+	}
+}

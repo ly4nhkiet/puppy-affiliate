@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/section-heading",
+	"title": "Puppy Section Heading",
+	"category": "puppy",
+	"icon": "heading",
+	"description": "Tiêu đề + mô tả đầu section, đặt phía trên bất kỳ block nào. Dùng chung giao diện với tiêu đề trong các block Puppy.",
+	"keywords": [
+		"heading",
+		"title",
+		"tiêu đề",
+		"section",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"paddingTop": {
+			"type": "number",
+			"default": 68
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 48
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "paper-white"
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"headerAlign": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center"
+			],
+			"default": "left"
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		},
+		"heading": {
+			"type": "string",
+			"default": "Sound Familiar? Fix the Four Most Frustrating Setbacks"
+		},
+		"description": {
+			"type": "string",
+			"default": "Select the exact challenge you’re dealing with right now to see why it happens biologically—and what to change tonight."
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

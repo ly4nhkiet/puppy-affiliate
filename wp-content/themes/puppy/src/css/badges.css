@@ -1,0 +1,32 @@
+/*
+ * Badge — xem mục "Badge, verdict tag, pill & status dot" trong CLAUDE.md.
+ *
+ * class="badge"                → nền brand-green/10, chữ brand-green
+ * class="badge badge-highlight" → nền accent-amber/10, viền accent-amber/40, chữ accent-amber
+ * class="badge badge-pill"     → bo tròn hoàn toàn
+ */
+
+@layer components {
+	.badge {
+		@apply text-meta;
+
+		display: inline-flex;
+		align-items: center;
+		padding: 0.25rem 0.6875rem; /* 4px 11px */
+		border: 1px solid transparent;
+		border-radius: 0.375rem;
+		background-color: color-mix(in oklab, var(--color-brand-green) 10%, transparent);
+		color: var(--color-brand-green);
+		font-weight: 500;
+	}
+
+	.badge-highlight {
+		background-color: color-mix(in oklab, var(--color-accent-amber) 10%, transparent);
+		border-color: color-mix(in oklab, var(--color-accent-amber) 40%, transparent);
+		color: var(--color-accent-amber);
+	}
+
+	.badge-pill {
+		border-radius: 999px;
+	}
+}

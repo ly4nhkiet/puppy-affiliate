@@ -1,0 +1,184 @@
+/*
+ * Site header — template: header.php, JS: src/js/components/header.js.
+ *
+ * - Sticky, nằm dưới admin bar khi đăng nhập.
+ * - Khi cuộn trang (.is-scrolled): hiện viền dưới + bóng nhẹ.
+ * - < lg: menu thu vào nút hamburger, mở thành panel dưới header.
+ */
+
+@layer components {
+	.site-header {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 0px);
+		z-index: 50;
+		background-color: var(--color-paper-white);
+		border-bottom: 1px solid transparent;
+		transition:
+			border-color 200ms ease,
+			box-shadow 200ms ease;
+	}
+
+	/* Admin bar không cố định trên màn hình ≤ 600px. */
+	@media (max-width: 600px) {
+		.admin-bar .site-header {
+			top: 0;
+		}
+	}
+
+	.site-header.is-scrolled {
+		border-bottom-color: color-mix(in oklab, var(--color-line) 60%, transparent);
+		box-shadow: 0 6px 20px -12px color-mix(in oklab, var(--color-ink-primary) 35%, transparent);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-header {
+			transition: none;
+		}
+	}
+
+	/* Logo: cao tối đa 36px. */
+	.site-branding img {
+		display: block;
+		width: auto;
+		height: auto;
+		max-height: 2.25rem;
+		max-width: 100%;
+	}
+
+	/* Icon nút menu: ☰ khi đóng, ✕ khi mở. */
+	[data-menu-toggle] .menu-icon-close,
+	[data-menu-toggle][aria-expanded="true"] .menu-icon-open {
+		display: none;
+	}
+
+	[data-menu-toggle][aria-expanded="true"] .menu-icon-close {
+		display: inline;
+	}
+
+	/* ---------- Menu ---------- */
+
+	.site-nav__menu {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.site-nav__menu a {
+		display: block;
+		color: var(--color-ink-body);
+		text-decoration: none;
+		font-family: var(--font-body);
+		font-weight: 500;
+		font-size: 1rem;
+		line-height: 1.25;
+		transition: color 150ms ease;
+
+		@variant md {
+			font-size: 0.96875rem;
+		}
+	}
+
+	.site-nav__menu a:hover,
+	.site-nav__menu .current-menu-item > a,
+	.site-nav__menu .current-menu-ancestor > a,
+	.site-nav__menu a[aria-current="page"] {
+		color: var(--color-brand-green);
+	}
+
+	.site-nav__menu a:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 4px;
+		border-radius: 4px;
+	}
+
+	.site-nav__menu .sub-menu {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Mobile / tablet: panel thả xuống dưới header. */
+	@media (width < 64rem) {
+		.site-nav {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			max-height: calc(100dvh - 100%);
+			overflow-y: auto;
+			background-color: var(--color-paper-white);
+			border-bottom: 1px solid var(--color-line);
+			box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--color-ink-primary) 40%, transparent);
+		}
+
+		.site-nav.is-open {
+			display: block;
+		}
+
+		.site-nav__inner {
+			padding-block: 0.5rem 1.25rem;
+		}
+
+		.site-nav__menu a {
+			padding-block: 0.75rem;
+			border-bottom: 1px solid color-mix(in oklab, var(--color-line) 50%, transparent);
+		}
+
+		.site-nav__menu .sub-menu a {
+			padding-inline-start: 1rem;
+		}
+	}
+
+	/* Desktop: menu nằm ngang. */
+	@media (width >= 64rem) {
+		.site-nav__inner {
+			display: contents;
+		}
+
+		.site-nav__menu {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			column-gap: 1.1875rem; /* 19px */
+			row-gap: 0.25rem;
+		}
+
+		.site-nav__menu > li {
+			position: relative;
+		}
+
+		/* Sub-menu dạng dropdown, mở khi hover hoặc focus bên trong. */
+		.site-nav__menu .sub-menu {
+			position: absolute;
+			top: 100%;
+			left: -1rem;
+			z-index: 10;
+			min-width: 13rem;
+			padding: 0.5rem 0;
+			background-color: var(--color-paper-white);
+			border: 1px solid var(--color-line);
+			border-radius: 0.625rem;
+			box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--color-ink-primary) 40%, transparent);
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(4px);
+			transition:
+				opacity 150ms ease,
+				transform 150ms ease,
+				visibility 150ms;
+		}
+
+		.site-nav__menu li:hover > .sub-menu,
+		.site-nav__menu li:focus-within > .sub-menu {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+		}
+
+		.site-nav__menu .sub-menu a {
+			padding: 0.5rem 1rem;
+		}
+	}
+
+}

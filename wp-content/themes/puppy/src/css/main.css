@@ -1,0 +1,80 @@
+/*
+ * Quét class Tailwind trong toàn bộ thư mục theme (PHP, JS…),
+ * bỏ qua các thư mục trong .gitignore (node_modules, vendor, dist).
+ */
+@import "tailwindcss" source("../..");
+
+@import "./tokens.css";
+@import "./layout.css";
+@import "./typography.css";
+@import "./buttons.css";
+@import "./header.css";
+@import "./badges.css";
+@import "./links.css";
+@import "./blocks/section.css";
+@import "./blocks/hero-banner.css";
+@import "./blocks/problem.css";
+@import "./blocks/card-grid.css";
+
+@layer base {
+	/* clip (không phải hidden) để không làm hỏng header sticky; chặn thanh cuộn ngang do section tràn 100vw. */
+	html,
+	body {
+		overflow-x: clip;
+	}
+
+	body {
+		@apply bg-paper-white font-body text-body text-ink-body;
+	}
+
+	h1 {
+		@apply text-display;
+	}
+
+	h2 {
+		@apply text-h2;
+	}
+
+	h3 {
+		@apply text-h3;
+	}
+
+	h4 {
+		@apply text-h4;
+	}
+
+	h5 {
+		@apply text-h5;
+	}
+
+	h6 {
+		@apply text-h6;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply text-ink-primary;
+	}
+
+	/*
+	 * Màu link mặc định đặt ở đây (layer base) thay vì styles.elements.link trong theme.json:
+	 * CSS global styles của WordPress không nằm trong layer nên sẽ đè mọi class Tailwind
+	 * (btn, menu…). Không khai báo style cho element (link, heading, button) trong theme.json.
+	 */
+	a {
+		color: var(--color-brand-green);
+	}
+
+	.prose a {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.screen-reader-text {
+		@apply sr-only;
+	}
+}

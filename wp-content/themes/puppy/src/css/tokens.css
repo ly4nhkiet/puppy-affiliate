@@ -1,0 +1,52 @@
+/*
+ * Design tokens.
+ *
+ * Giá trị thật của màu và font chỉ nằm trong theme.json:
+ * - settings.color.palette   → --wp--preset--color--<slug>   (hiện trong Gutenberg)
+ * - settings.custom.color    → --wp--custom--color--<slug>   (màu trạng thái UI, ẩn khỏi editor)
+ * - settings.typography      → --wp--preset--font-family--<slug>
+ * Ở đây chỉ map sang Tailwind. Bảng màu, font, cỡ chữ mặc định của Tailwind bị tắt
+ * để buộc dùng token của theme.
+ */
+@theme inline {
+	--color-*: initial;
+	--color-paper-white: var(--wp--preset--color--paper-white);
+	--color-paper-stone: var(--wp--preset--color--paper-stone);
+	--color-ink-primary: var(--wp--preset--color--ink-primary);
+	--color-ink-body: var(--wp--preset--color--ink-body);
+	--color-brand-green: var(--wp--preset--color--brand-green);
+	--color-accent-amber: var(--wp--preset--color--accent-amber);
+	--color-brand-green-hover: var(--wp--custom--color--brand-green-hover);
+	--color-line: var(--wp--custom--color--line);
+	--color-danger: var(--wp--custom--color--danger);
+	--color-danger-bg: var(--wp--custom--color--danger-bg);
+
+	--font-*: initial;
+	--font-heading: var(--wp--preset--font-family--heading);
+	--font-body: var(--wp--preset--font-family--body);
+	--default-font-family: var(--wp--preset--font-family--body);
+
+	--text-*: initial;
+}
+
+/* Token không đến từ theme.json. */
+@theme {
+	/* Bo góc chuẩn của button, input, card nhỏ: 10px. */
+	--radius-ui: 0.625rem;
+}
+
+/*
+ * Alias ngắn để dùng trong CSS thuần: var(--brand-green).
+ */
+:root {
+	--paper-white: var(--wp--preset--color--paper-white);
+	--paper-stone: var(--wp--preset--color--paper-stone);
+	--ink-primary: var(--wp--preset--color--ink-primary);
+	--ink-body: var(--wp--preset--color--ink-body);
+	--brand-green: var(--wp--preset--color--brand-green);
+	--accent-amber: var(--wp--preset--color--accent-amber);
+	--brand-green-hover: var(--wp--custom--color--brand-green-hover);
+	--line: var(--wp--custom--color--line);
+	--danger: var(--wp--custom--color--danger);
+	--danger-bg: var(--wp--custom--color--danger-bg);
+}

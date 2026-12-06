@@ -1,0 +1,165 @@
+/*
+ * Block puppy/hero-banner — blocks/hero-banner/.
+ *
+ * Khung (nền tràn màn hình, padding, màu nền) dùng class chung `block-section` (section.css).
+ * Dùng chung cho frontend (main.css) và editor (editor.css).
+ */
+
+@layer components {
+	.hero-banner__grid {
+		display: grid;
+		gap: 2.5rem;
+		align-items: center;
+	}
+
+	/* 2 cột bằng nhau từ desktop. */
+	.hero-banner--two .hero-banner__grid {
+		@variant lg {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 3.5rem;
+		}
+	}
+
+	.hero-banner--media-left .hero-banner__media {
+		@variant lg {
+			order: -1;
+		}
+	}
+
+	/* 1 cột: nội dung và ảnh rộng tối đa 768px. */
+	.hero-banner--one .hero-banner__content,
+	.hero-banner--one .hero-banner__media {
+		width: 100%;
+		max-width: 48rem;
+	}
+
+	.hero-banner--center .hero-banner__grid {
+		justify-items: center;
+	}
+
+	.hero-banner--center .hero-banner__content {
+		text-align: center;
+	}
+
+	.hero-banner--center .hero-banner__desc {
+		margin-inline: auto;
+	}
+
+	.hero-banner--center .hero-banner__actions {
+		justify-content: center;
+	}
+
+	.hero-banner__eyebrow {
+		@apply text-meta;
+
+		margin: 0 0 1rem;
+		font-weight: 500;
+		color: var(--color-brand-green);
+	}
+
+	.hero-banner__title {
+		@apply text-display;
+
+		margin: 0 0 1.5rem;
+		color: var(--color-ink-primary);
+	}
+
+	.hero-banner__desc {
+		@apply text-lead;
+
+		margin: 0;
+		max-width: 36rem;
+		color: var(--color-ink-body);
+	}
+
+	.hero-banner__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	/* Mobile: button full width để dễ bấm. */
+	@media (width < 48rem) {
+		.hero-banner__actions .btn {
+			width: 100%;
+		}
+	}
+
+	/*
+	 * Dòng cam kết: các mục chảy liền nhau như một đoạn văn, cách nhau bằng "•",
+	 * hết chỗ thì xuống dòng giữa chừng (không đẩy cả mục xuống hàng mới).
+	 */
+	.hero-banner__trust {
+		@apply text-meta;
+
+		margin: 2rem 0 0;
+		padding: 1.25rem 0 0;
+		list-style: none;
+		color: var(--color-ink-body);
+		border-top: 1px solid color-mix(in oklab, var(--color-line) 60%, transparent);
+	}
+
+	.hero-banner__trust li {
+		display: inline;
+	}
+
+	.hero-banner__trust li + li::before {
+		content: "•";
+		margin-inline: 0.5rem;
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.hero-banner__trust .hero-banner__trust-add::before {
+		content: none;
+	}
+
+	.hero-banner__tool {
+		vertical-align: middle;
+		margin-inline-start: 0.5rem;
+	}
+
+	.hero-banner__actions .hero-banner__tool {
+		align-self: center;
+		margin-inline-start: 0;
+	}
+
+	.hero-banner__tool--icon {
+		margin-inline-start: 0.125rem;
+		min-width: 0;
+		padding: 0;
+	}
+
+	.hero-banner__media {
+		margin: 0;
+	}
+
+	.hero-banner__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 1rem;
+	}
+
+	.hero-banner__caption {
+		@apply text-meta;
+
+		margin: 0.75rem 0 0;
+		color: var(--color-ink-body);
+	}
+
+	/* Editor: ô chọn ảnh khi chưa có ảnh. */
+	.hero-banner__placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		border: 1px dashed var(--color-line);
+		border-radius: 1rem;
+		background-color: color-mix(in oklab, var(--color-paper-white) 60%, transparent);
+	}
+}

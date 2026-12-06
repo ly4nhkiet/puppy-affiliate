@@ -1,0 +1,20 @@
+{
+  "name": "puppy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Puppy WordPress theme (Underscores + Tailwind CSS + Vite).",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1",
+    "vite-plugin-image-optimizer": "^2.0.3"
+  }
+}

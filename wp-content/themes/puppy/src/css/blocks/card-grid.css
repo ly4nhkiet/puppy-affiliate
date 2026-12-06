@@ -1,0 +1,110 @@
+/*
+ * Block puppy/card-grid — blocks/card-grid/.
+ *
+ * Lưới thẻ: số thứ tự (Fraunces, brand-green) + tiêu đề + mô tả.
+ * Cột: mobile 1 · tablet 2 · desktop theo cài đặt (2/3/4).
+ * Đường chia dọc giữa các cột: mỗi thẻ có border-left + padding; danh sách dịch sang trái
+ * đúng bằng padding + 1px và khung ngoài overflow: hidden → đường chia của thẻ đầu mỗi hàng
+ * bị ẩn, chữ thẳng mép trái container.
+ */
+
+@layer components {
+	.card-grid__inner {
+		overflow: hidden;
+	}
+
+	.card-grid--bottom-divider .card-grid__inner {
+		padding-bottom: 2.5rem;
+		border-bottom: 1px solid var(--color-line);
+
+		@variant lg {
+			padding-bottom: 3rem;
+		}
+	}
+
+	.card-grid__list {
+		--card-gap: 1.75rem;
+
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@variant md {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: 2.5rem;
+		}
+	}
+
+	.card-grid__list--cols-3 {
+		@variant lg {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.card-grid__list--cols-4 {
+		@variant lg {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* Đường chia dọc (từ tablet, khi có từ 2 cột). */
+	.card-grid__list--dividers {
+		@variant md {
+			margin-inline-start: calc(-1 * var(--card-gap) - 1px);
+		}
+	}
+
+	.card-grid__list--dividers .card-grid__item {
+		@variant md {
+			padding-inline: var(--card-gap);
+			border-inline-start: 1px solid var(--color-line);
+		}
+	}
+
+	.card-grid__list:not(.card-grid__list--dividers) {
+		@variant md {
+			column-gap: 2rem;
+		}
+	}
+
+	.card-grid__item {
+		min-width: 0;
+	}
+
+	.card-grid__num {
+		@apply text-h2-post;
+
+		display: block;
+		margin-bottom: 0.5rem;
+		color: var(--color-brand-green);
+	}
+
+	.card-grid__title {
+		@apply text-h3;
+
+		margin: 0 0 0.75rem;
+		color: var(--color-ink-primary);
+	}
+
+	.card-grid__text {
+		@apply text-body;
+
+		margin: 0;
+		color: var(--color-ink-body);
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.card-grid__tools {
+		display: flex;
+		gap: 0.125rem;
+		margin-top: 0.75rem;
+	}
+
+	.card-grid__add {
+		margin-top: 1.5rem;
+	}
+}

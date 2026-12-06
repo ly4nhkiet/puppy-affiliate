@@ -1,0 +1,143 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/problem",
+	"title": "Puppy Problem",
+	"category": "puppy",
+	"icon": "excerpt-view",
+	"description": "Danh sách vấn đề dạng tab và panel giải thích, bố cục 1 hoặc 2 cột. Thêm / xóa / sửa từng vấn đề. Đặt block Puppy Section Heading phía trên làm tiêu đề.",
+	"keywords": [
+		"problem",
+		"tabs",
+		"faq",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"two",
+				"one"
+			],
+			"default": "two"
+		},
+		"tabsPosition": {
+			"type": "string",
+			"enum": [
+				"left",
+				"right"
+			],
+			"default": "left"
+		},
+		"paddingTop": {
+			"type": "number",
+			"default": 0
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "paper-white"
+		},
+		"panelHeadingLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"tabsLabel": {
+			"type": "string",
+			"default": "Common puppy potty training problems"
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"whyLabel": {
+			"type": "string",
+			"default": "Why it happens"
+		},
+		"todoLabel": {
+			"type": "string",
+			"default": "What to do tonight"
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": [
+				{
+					"question": "“My puppy pees indoors 5 minutes after coming back inside.”",
+					"badge": "Outdoor Distraction Trap",
+					"title": "Why They Wait Until Walking Back Indoors",
+					"why": "Breezes, birds, and garden leaves overwhelm a young puppy’s senses. Once they step back into your quiet, familiar living room, their body finally relaxes—and their bladder releases immediately.",
+					"todo": "Take your puppy out on a short leash to one boring spot and stand completely still for 5 minutes. Reward with a high-value treat the instant they finish on the grass; if they don’t go, pop them in a crate or playpen for 15 minutes and try again.",
+					"linkText": "See structured programs that teach clear outdoor cues",
+					"linkUrl": "#",
+					"linkNewTab": false,
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": ""
+				},
+				{
+					"question": "“They sneak behind the sofa instead of signaling at the door.”",
+					"badge": "Hidden Signal Gap",
+					"title": "Why They Hide Instead of Asking to Go Out",
+					"why": "Puppies who were startled or scolded mid-accident often learn that peeing in front of people is risky—not that indoors is wrong. Slipping out of sight feels like the safe choice.",
+					"todo": "Block access behind furniture for a week and keep your puppy in sight or on a light house line. Ring a door bell every time you head out together, and reward calmly the moment they finish outside.",
+					"linkText": "Compare programs that teach door signaling",
+					"linkUrl": "#",
+					"linkNewTab": false,
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": ""
+				},
+				{
+					"question": "“My puppy cries or has accidents inside their crate.”",
+					"badge": "Crate Timing Mismatch",
+					"title": "Why the Crate Isn’t Holding Yet",
+					"why": "A young puppy’s bladder capacity is still small, and a crate with too much room lets them soil one corner and sleep in the other without feeling uncomfortable.",
+					"todo": "Size the crate so there is only room to stand, turn, and lie down. Set one quiet overnight potty trip—no play, no bright lights—so the crate stays a place for sleeping.",
+					"linkText": "See crate-friendly training programs",
+					"linkUrl": "#",
+					"linkNewTab": false,
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": ""
+				},
+				{
+					"question": "“They keep returning to the exact same spot on the living room rug.”",
+					"badge": "Lingering Scent Marker",
+					"title": "Why They Keep Choosing the Same Spot",
+					"why": "Regular cleaners remove the stain but not the odor your puppy can still detect. To their nose, that rug still smells like an approved bathroom.",
+					"todo": "Clean the spot with an enzymatic cleaner and let it dry fully. Roll up the rug or block the area for two weeks, and play short training games there to change what the spot means.",
+					"linkText": "Find programs with indoor accident resets",
+					"linkUrl": "#",
+					"linkNewTab": false,
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": ""
+				}
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
