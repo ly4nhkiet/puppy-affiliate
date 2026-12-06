@@ -1,0 +1,176 @@
+/*
+ * Block puppy/schedule-planner — blocks/schedule-planner/.
+ *
+ * Card trắng viền `line`, bo góc lớn. Desktop: form bên trái (~42%), danh sách mốc giờ bên phải,
+ * ngăn bằng đường kẻ dọc. Mobile/tablet: xếp dọc, ngăn bằng đường kẻ ngang.
+ * Form dùng class chung trong forms.css, badge trong badges.css.
+ */
+
+@layer components {
+	.schedule-planner__card {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		border: 1px solid var(--color-line);
+		border-radius: 1rem;
+		background-color: var(--color-paper-white);
+		overflow: hidden;
+
+		@variant lg {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+	}
+
+	.schedule-planner__form-col,
+	.schedule-planner__result-col {
+		min-width: 0;
+		padding: 1.5rem 1.25rem;
+
+		@variant md {
+			padding: 2rem 1.75rem;
+		}
+	}
+
+	.schedule-planner__result-col {
+		border-top: 1px solid var(--color-line);
+
+		@variant lg {
+			border-top: 0;
+			border-left: 1px solid var(--color-line);
+		}
+	}
+
+	/* ---------- Cột form ---------- */
+
+	.schedule-planner__badge {
+		margin-bottom: 0.75rem;
+	}
+
+	.schedule-planner__title {
+		@apply text-h3;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+	}
+
+	.schedule-planner__desc {
+		@apply text-meta;
+
+		margin: 0.5rem 0 0;
+		color: var(--color-ink-body);
+	}
+
+	.schedule-planner__form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.schedule-planner__submit {
+		width: 100%;
+	}
+
+	.schedule-planner__note {
+		@apply text-meta;
+
+		margin: 1rem 0 0;
+		color: color-mix(in oklab, var(--color-ink-body) 80%, transparent);
+	}
+
+	/* ---------- Cột kết quả ---------- */
+
+	.schedule-planner__result-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+	}
+
+	.schedule-planner__result-title {
+		@apply text-h3;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+	}
+
+	.schedule-planner__callout {
+		@apply text-meta;
+
+		margin: 1rem 0 0;
+		padding: 0.75rem 1rem;
+		border-left: 3px solid var(--color-accent-amber);
+		border-radius: 0.375rem;
+		background-color: color-mix(in oklab, var(--color-accent-amber) 10%, transparent);
+		color: var(--color-ink-body);
+	}
+
+	.schedule-planner__callout strong {
+		color: var(--color-ink-primary);
+		font-weight: 700;
+	}
+
+	.schedule-planner__list {
+		margin: 1rem 0 0;
+		padding: 0;
+		border-bottom: 1px solid var(--color-line);
+		list-style: none;
+	}
+
+	/*
+	 * Mobile: giờ + nhãn trên một hàng, mô tả bên dưới.
+	 * Từ md: 3 cột giờ | mô tả | nhãn.
+	 */
+	.schedule-planner__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			'time tag'
+			'text text';
+		gap: 0.25rem 1rem;
+		padding: 0.875rem 0;
+		border-top: 1px solid var(--color-line);
+
+		@variant md {
+			grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+			grid-template-areas: 'time text tag';
+			align-items: baseline;
+		}
+	}
+
+	.schedule-planner__time {
+		@apply text-h5;
+
+		grid-area: time;
+		color: var(--color-brand-green);
+		white-space: nowrap;
+	}
+
+	.schedule-planner__text {
+		@apply text-body;
+
+		grid-area: text;
+		min-width: 0;
+		color: var(--color-ink-body);
+	}
+
+	.schedule-planner__tag {
+		@apply text-meta;
+
+		grid-area: tag;
+		color: color-mix(in oklab, var(--color-ink-body) 80%, transparent);
+		text-align: right;
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.schedule-planner__row-tools {
+		display: flex;
+		grid-column: 1 / -1;
+		gap: 0.125rem;
+	}
+
+	.schedule-planner__add {
+		margin-top: 1rem;
+	}
+}

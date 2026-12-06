@@ -39,6 +39,9 @@ function puppy_setup() {
 		*/
 	add_theme_support( 'post-thumbnails' );
 
+	// Excerpt cho Page: block puppy/page-listing lấy mô tả từ post_excerpt của Page.
+	add_post_type_support( 'page', 'excerpt' );
+
 	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(

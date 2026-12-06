@@ -1,0 +1,156 @@
+/*
+ * Form — xem mục "Form" trong CLAUDE.md.
+ *
+ * <div class="field [has-error]">
+ *   <label class="field__label" for="id">Label</label>
+ *   <input class="field__control" id="id" aria-describedby="id-error">
+ *   <p class="field__error" id="id-error">Thông báo lỗi</p>
+ * </div>
+ *
+ * Select: bọc trong <div class="field__select"> để có mũi tên (vẽ bằng CSS, theo currentColor).
+ * Textarea: <textarea class="field__control field__control--textarea">.
+ * Lưới field: <div class="field-grid"> (cách nhau 14px, tự chia cột khi đủ chỗ).
+ * Error box: <div class="form-error-box" role="alert"> <p class="form-error-box__title"> <ul class="form-error-box__list">.
+ */
+
+@layer components {
+	.field-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+		gap: 0.875rem; /* 14px */
+	}
+
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem; /* label → field 8px */
+		min-width: 0;
+	}
+
+	.field + .field {
+		margin-top: 0.875rem;
+	}
+
+	.field-grid > .field + .field {
+		margin-top: 0;
+	}
+
+	.field__label {
+		@apply text-ui;
+
+		color: var(--color-ink-primary);
+	}
+
+	.field__control {
+		@apply text-ui;
+
+		display: block;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		height: 3.125rem; /* 50px */
+		padding: 0 0.875rem; /* 14px */
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-ui);
+		background-color: var(--color-paper-white);
+		color: var(--color-ink-primary);
+		font-weight: 400;
+		transition: border-color 150ms ease, box-shadow 150ms ease;
+		appearance: none;
+	}
+
+	.field__control::placeholder {
+		color: color-mix(in oklab, var(--color-ink-body) 60%, transparent);
+	}
+
+	.field__control:hover {
+		border-color: color-mix(in oklab, var(--color-ink-primary) 45%, var(--color-line));
+	}
+
+	.field__control:focus,
+	.field__control:focus-visible {
+		outline: none;
+		border-color: var(--color-brand-green);
+		box-shadow: inset 0 0 0 1px var(--color-brand-green);
+	}
+
+	.field__control:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	.field__control--textarea {
+		height: auto;
+		min-height: 5.75rem; /* 92px */
+		padding: 0.75rem 0.875rem;
+		resize: vertical;
+	}
+
+	/* Ô giờ (type="time"): giữ chữ căn trái, icon đồng hồ theo màu chữ. */
+	.field__control[type='time'] {
+		line-height: 3rem;
+	}
+
+	/* Select + mũi tên. */
+	.field__select {
+		position: relative;
+	}
+
+	.field__select .field__control {
+		padding-right: 2.5rem;
+		cursor: pointer;
+	}
+
+	.field__select::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		right: 1rem;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-right: 1.5px solid var(--color-ink-body);
+		border-bottom: 1.5px solid var(--color-ink-body);
+		transform: translateY(-70%) rotate(45deg);
+		pointer-events: none;
+	}
+
+	/* Lỗi: .has-error trên wrapper hoặc aria-invalid="true" trên field. */
+	.has-error .field__control,
+	.field__control[aria-invalid='true'] {
+		border-color: var(--color-danger);
+		background-color: var(--color-danger-bg);
+	}
+
+	.has-error .field__control:focus,
+	.field__control[aria-invalid='true']:focus {
+		box-shadow: inset 0 0 0 1px var(--color-danger);
+	}
+
+	.field__error {
+		@apply text-meta;
+
+		margin: 0;
+		color: var(--color-danger);
+	}
+
+	.form-error-box {
+		@apply text-meta;
+
+		padding: 0.75rem 0.875rem;
+		border: 1px solid var(--color-danger);
+		border-radius: var(--radius-ui);
+		background-color: var(--color-danger-bg);
+		color: var(--color-danger);
+	}
+
+	.form-error-box__title {
+		margin: 0;
+		font-weight: 700;
+	}
+
+	.form-error-box__list {
+		margin: 0.25rem 0 0;
+		padding-left: 1.125rem;
+		list-style: disc;
+	}
+}

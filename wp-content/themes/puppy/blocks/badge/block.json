@@ -1,0 +1,84 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/badge",
+	"title": "Puppy Badge",
+	"category": "puppy",
+	"icon": "tag",
+	"description": "Một hoặc nhiều badge trên cùng hàng. Chọn màu (xanh, amber, trung tính, đậm), kích thước, bo tròn, chấm trước text và căn lề.",
+	"keywords": [
+		"badge",
+		"tag",
+		"label",
+		"nhãn",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"enum": [
+				"green",
+				"amber",
+				"neutral",
+				"dark"
+			],
+			"default": "amber"
+		},
+		"size": {
+			"type": "string",
+			"enum": [
+				"default",
+				"sm"
+			],
+			"default": "default"
+		},
+		"pill": {
+			"type": "boolean",
+			"default": false
+		},
+		"dot": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "left"
+		},
+		"verticalAlign": {
+			"type": "string",
+			"enum": [
+				"auto",
+				"top",
+				"center",
+				"bottom"
+			],
+			"default": "auto"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"text": "Sample Review Slots • Design Preview"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

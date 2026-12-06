@@ -1,9 +1,17 @@
 /*
  * Badge — xem mục "Badge, verdict tag, pill & status dot" trong CLAUDE.md.
+ * Component PHP: template-parts/components/badge.php. Block: puppy/badge.
  *
- * class="badge"                → nền brand-green/10, chữ brand-green
+ * Màu (chọn 1):
+ * class="badge"                 → nền brand-green/10, chữ brand-green (mặc định)
  * class="badge badge-highlight" → nền accent-amber/10, viền accent-amber/40, chữ accent-amber
- * class="badge badge-pill"     → bo tròn hoàn toàn
+ * class="badge badge-neutral"   → nền trong suốt, viền line, chữ ink-body
+ * class="badge badge-dark"      → nền ink-primary, chữ paper-white
+ *
+ * Kích thước / hình dạng (thêm vào):
+ * badge-sm   → padding 2px 8px (cỡ verdict tag)
+ * badge-pill → bo tròn hoàn toàn
+ * badge__dot → chấm tròn trang trí trước text (màu theo chữ), luôn aria-hidden="true"
  */
 
 @layer components {
@@ -12,12 +20,15 @@
 
 		display: inline-flex;
 		align-items: center;
+		gap: 0.4375rem; /* 7px — khoảng cách chấm → text */
+		max-width: 100%;
 		padding: 0.25rem 0.6875rem; /* 4px 11px */
 		border: 1px solid transparent;
 		border-radius: 0.375rem;
 		background-color: color-mix(in oklab, var(--color-brand-green) 10%, transparent);
 		color: var(--color-brand-green);
 		font-weight: 500;
+		overflow-wrap: anywhere;
 	}
 
 	.badge-highlight {
@@ -26,7 +37,31 @@
 		color: var(--color-accent-amber);
 	}
 
+	.badge-neutral {
+		background-color: transparent;
+		border-color: var(--color-line);
+		color: var(--color-ink-body);
+	}
+
+	.badge-dark {
+		background-color: var(--color-ink-primary);
+		border-color: var(--color-ink-primary);
+		color: var(--color-paper-white);
+	}
+
+	.badge-sm {
+		padding: 0.125rem 0.5rem; /* 2px 8px */
+	}
+
 	.badge-pill {
 		border-radius: 999px;
+	}
+
+	.badge__dot {
+		flex-shrink: 0;
+		width: 0.375rem;
+		height: 0.375rem;
+		border-radius: 999px;
+		background-color: currentColor;
 	}
 }

@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/page-listing",
+	"title": "Puppy Page Listing",
+	"category": "puppy",
+	"icon": "list-view",
+	"description": "Danh sách các Page chọn thủ công: ảnh đại diện + badge + tiêu đề / excerpt của Page + Ideal for / Format + nút Read Full Review / Visit Course Site. Tiêu đề, mô tả, ảnh, link lấy động từ Page.",
+	"keywords": [
+		"listing",
+		"page",
+		"review",
+		"course",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"titleLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"idealForLabel": {
+			"type": "string",
+			"default": "Ideal for:"
+		},
+		"formatLabel": {
+			"type": "string",
+			"default": "Format:"
+		},
+		"paddingTop": {
+			"type": "number",
+			"default": 0
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "paper-white"
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": [
+				{
+					"pageId": 0,
+					"badge": "Best Step-by-Step Coaching Format • Sample",
+					"idealFor": "First-time families wanting personal guidance",
+					"format": "Guided curriculum + live video coaching",
+					"partnerLabel": "Sample Partner Slot 01",
+					"imageOverrideId": 0,
+					"readButtonLabel": "Read Full Review",
+					"externalUrl": "",
+					"externalButtonLabel": "Visit Course Site",
+					"openInNewTab": true,
+					"sponsored": true
+				}
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

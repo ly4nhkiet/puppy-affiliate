@@ -12,6 +12,8 @@
  *     'new_tab' => false,
  *     'class'   => '',
  *     'icon'    => '',          // '' | arrow-right (icon sau text)
+ *     'aria_label' => '',       // nhãn đầy đủ cho trình đọc màn hình (phải chứa text hiển thị)
+ *     'rel'        => '',       // thêm vào rel của link, ví dụ 'sponsored'
  * ) );
  *
  * Có `url` → render <a>, không có → render <button type="button">.
@@ -22,14 +24,16 @@
 $puppy_args = wp_parse_args(
 	$args ?? array(),
 	array(
-		'text'    => '',
-		'url'     => '',
-		'variant' => 'primary',
-		'size'    => 'default',
-		'pill'    => false,
-		'new_tab' => false,
-		'class'   => '',
-		'icon'    => '',
+		'text'       => '',
+		'url'        => '',
+		'variant'    => 'primary',
+		'size'       => 'default',
+		'pill'       => false,
+		'new_tab'    => false,
+		'class'      => '',
+		'icon'       => '',
+		'aria_label' => '',
+		'rel'        => '',
 	)
 );
 
@@ -64,13 +68,25 @@ $puppy_icons = array(
 $puppy_icon  = $puppy_icons[ $puppy_args['icon'] ] ?? '';
 $puppy_label = esc_html( $puppy_args['text'] ) . $puppy_icon;
 
+$puppy_rel = preg_split( '/\s+/', trim( (string) $puppy_args['rel'] ), -1, PREG_SPLIT_NO_EMPTY );
+if ( $puppy_args['new_tab'] ) {
+	$puppy_rel[] = 'noopener';
+}
+$puppy_rel = implode( ' ', array_unique( $puppy_rel ) );
+
 if ( $puppy_args['url'] ) :
 	?>
 	<a
 		class="<?php echo esc_attr( $puppy_class ); ?>"
 		href="<?php echo esc_url( $puppy_args['url'] ); ?>"
 		<?php if ( $puppy_args['new_tab'] ) : ?>
-			target="_blank" rel="noopener"
+			target="_blank"
+		<?php endif; ?>
+		<?php if ( $puppy_rel ) : ?>
+			rel="<?php echo esc_attr( $puppy_rel ); ?>"
+		<?php endif; ?>
+		<?php if ( $puppy_args['aria_label'] ) : ?>
+			aria-label="<?php echo esc_attr( $puppy_args['aria_label'] ); ?>"
 		<?php endif; ?>
 	><?php echo $puppy_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text đã escape, icon là SVG tĩnh. ?></a>
 	<?php

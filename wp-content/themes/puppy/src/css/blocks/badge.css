@@ -1,0 +1,75 @@
+/*
+ * Block puppy/badge — nhóm badge trên một hàng (tự xuống dòng), căn trái / giữa / phải.
+ * Style của từng badge: src/css/badges.css.
+ */
+
+@layer components {
+	.badge-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.badge-group--center {
+		justify-content: center;
+	}
+
+	.badge-group--right {
+		justify-content: flex-end;
+	}
+
+	/* Chỉ dùng trong editor: nút xóa cạnh từng badge, nút thêm badge. */
+	.badge-group__edit-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.125rem;
+		max-width: 100%;
+	}
+}
+
+/*
+ * Căn dọc (badge-group--v-top | --v-center | --v-bottom) và căn ngang khi nằm trong khung cha:
+ * - Row / Grid (xếp ngang): align-self cho trục dọc; căn ngang phải / giữa bằng margin-inline auto.
+ * - Stack (.is-vertical) và một cột của Columns (.wp-block-column): cột được chuyển thành flex dọc,
+ *   badge dời xuống bằng margin-top auto (giữa: margin-block auto), chiều ngang giãn hết để căn ngang hoạt động.
+ * Viết ngoài @layer để thắng margin/align mặc định của layout WordPress (CSS không có layer).
+ */
+.badge-group--v-top {
+	align-self: flex-start;
+}
+
+.badge-group--v-center {
+	align-self: center;
+}
+
+.badge-group--v-bottom {
+	align-self: flex-end;
+}
+
+.is-layout-flex:not(.is-vertical) > .badge-group--center {
+	margin-inline: auto;
+}
+
+.is-layout-flex:not(.is-vertical) > .badge-group--right {
+	margin-inline-start: auto;
+}
+
+.wp-block-column:has(> .badge-group--v-center, > .badge-group--v-bottom) {
+	display: flex;
+	flex-direction: column;
+}
+
+:is(.is-vertical, .wp-block-column) > .badge-group--v-top,
+:is(.is-vertical, .wp-block-column) > .badge-group--v-center,
+:is(.is-vertical, .wp-block-column) > .badge-group--v-bottom {
+	align-self: stretch;
+}
+
+:is(.is-vertical, .wp-block-column) > .badge-group--v-center {
+	margin-block: auto;
+}
+
+:is(.is-vertical, .wp-block-column) > .badge-group--v-bottom {
+	margin-top: auto;
+}

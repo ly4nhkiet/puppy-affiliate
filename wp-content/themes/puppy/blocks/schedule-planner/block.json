@@ -1,0 +1,175 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/schedule-planner",
+	"title": "Puppy Daily Schedule",
+	"category": "puppy",
+	"icon": "clock",
+	"description": "Công cụ lập lịch đi vệ sinh cho chó con: form (tuổi, số bữa, giờ dậy, giờ ngủ) bên trái, danh sách mốc giờ bên phải. Bấm nút để tính lịch theo engine Puppy Potty Schedule.",
+	"keywords": [
+		"schedule",
+		"planner",
+		"potty",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"paddingTop": {
+			"type": "number",
+			"default": 68
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "paper-stone"
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"badge": {
+			"type": "string",
+			"default": "Free Interactive Planner"
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"heading": {
+			"type": "string",
+			"default": "Preview Your Puppy’s Daily Schedule"
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		},
+		"description": {
+			"type": "string",
+			"default": "Adjust your household hours to see recommended biological bathroom checkpoints."
+		},
+		"ageLabel": {
+			"type": "string",
+			"default": "Puppy Age"
+		},
+		"mealsLabel": {
+			"type": "string",
+			"default": "Meals Per Day"
+		},
+		"wakeLabel": {
+			"type": "string",
+			"default": "Wake-Up Time"
+		},
+		"bedLabel": {
+			"type": "string",
+			"default": "Bedtime"
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Update Daily Schedule"
+		},
+		"showNote": {
+			"type": "boolean",
+			"default": true
+		},
+		"note": {
+			"type": "string",
+			"default": "Showing sample checkpoints for an 8–10 week puppy."
+		},
+		"defaultAge": {
+			"type": "number",
+			"default": 8
+		},
+		"defaultMeals": {
+			"type": "number",
+			"default": 3
+		},
+		"defaultWake": {
+			"type": "string",
+			"default": "07:00"
+		},
+		"defaultBed": {
+			"type": "string",
+			"default": "22:00"
+		},
+		"pottyLocation": {
+			"type": "string",
+			"enum": [
+				"outdoor",
+				"indoor",
+				"both"
+			],
+			"default": "outdoor"
+		},
+		"resultTitle": {
+			"type": "string",
+			"default": "Sample Daily Checkpoints"
+		},
+		"resultTitleUpdated": {
+			"type": "string",
+			"default": "Your Daily Checkpoints"
+		},
+		"showResultBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"resultBadge": {
+			"type": "string",
+			"default": "8 – 10 Weeks"
+		},
+		"showCallout": {
+			"type": "boolean",
+			"default": true
+		},
+		"calloutLabel": {
+			"type": "string",
+			"default": "Active daytime limit:"
+		},
+		"calloutText": {
+			"type": "string",
+			"default": "45 – 60 minutes awake, plus within 15 minutes after every meal, drink, or nap."
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"time": "07:00 AM",
+					"text": "Wake up & carry straight outside before making coffee",
+					"tag": "Wake Trigger"
+				},
+				{
+					"time": "07:30 AM",
+					"text": "Breakfast & water, followed by outdoor break (+15 min)",
+					"tag": "Meal 1"
+				},
+				{
+					"time": "09:30 AM",
+					"text": "Wake from morning crate nap & calm leash potty trip",
+					"tag": "Post-Nap"
+				},
+				{
+					"time": "12:30 PM",
+					"text": "Midday lunch, active play & immediate outdoor cue",
+					"tag": "Meal 2"
+				},
+				{
+					"time": "10:00 PM",
+					"text": "Quiet, low-light last call before overnight crate sleep",
+					"tag": "Bedtime"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

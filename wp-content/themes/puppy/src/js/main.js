@@ -7,3 +7,8 @@ import { initTabs } from './components/tabs.js';
 
 initHeader();
 initTabs();
+
+// Engine lịch chỉ tải (chunk riêng) khi trang có block Puppy Daily Schedule.
+if ( document.querySelector( '[data-schedule-planner]' ) ) {
+	import( './components/schedule-planner.js' ).then( ( { initSchedulePlanner } ) => initSchedulePlanner() );
+}

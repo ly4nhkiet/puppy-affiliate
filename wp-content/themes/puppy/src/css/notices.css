@@ -1,0 +1,121 @@
+/*
+ * Notice (hộp ghi chú / thông báo tĩnh) — component template-parts/components/notice.php, block puppy/notice-bar.
+ *
+ * <div class="notice notice--stone notice--bar" role="note">
+ *   [<svg class="notice__icon" aria-hidden="true">]
+ *   <p class="notice__body"><strong class="notice__label">Editorial Note:</strong> Nội dung…</p>
+ * </div>
+ *
+ * Màu (chỉ dùng token theme): notice--stone (mặc định) | --green | --amber | --neutral | --dark | --danger.
+ * Viền: notice--bar (vạch 3px bên trái, mặc định) | notice--outline (viền 1px quanh + vạch trái) | notice--plain (không viền).
+ * Khác: notice--rounded (bo 10px), notice--lg (chữ text-body thay cho text-meta).
+ */
+
+@layer components {
+	.notice {
+		--notice-bg: var(--color-paper-stone);
+		--notice-accent: var(--color-brand-green);
+		--notice-border: var(--color-line);
+		--notice-text: var(--color-ink-body);
+		--notice-label: var(--color-ink-primary);
+
+		@apply text-meta;
+
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		max-width: 100%;
+		padding: 1rem 1.25rem;
+		border: 0 solid var(--notice-border);
+		background-color: var(--notice-bg);
+		color: var(--notice-text);
+		overflow-wrap: anywhere;
+	}
+
+	.notice--lg {
+		@apply text-body;
+	}
+
+	/* ---------- Màu ---------- */
+
+	.notice--green {
+		--notice-bg: color-mix(in oklab, var(--color-brand-green) 8%, var(--color-paper-white));
+		--notice-border: color-mix(in oklab, var(--color-brand-green) 30%, transparent);
+	}
+
+	.notice--amber {
+		--notice-bg: color-mix(in oklab, var(--color-accent-amber) 10%, var(--color-paper-white));
+		--notice-accent: var(--color-accent-amber);
+		--notice-border: color-mix(in oklab, var(--color-accent-amber) 40%, transparent);
+	}
+
+	.notice--neutral {
+		--notice-bg: var(--color-paper-white);
+		--notice-accent: var(--color-ink-primary);
+	}
+
+	.notice--dark {
+		--notice-bg: var(--color-ink-primary);
+		--notice-accent: var(--color-accent-amber);
+		--notice-border: var(--color-ink-body);
+		--notice-text: var(--color-paper-white);
+		--notice-label: var(--color-paper-white);
+	}
+
+	.notice--danger {
+		--notice-bg: var(--color-danger-bg);
+		--notice-accent: var(--color-danger);
+		--notice-border: var(--color-danger);
+		--notice-label: var(--color-danger);
+	}
+
+	/* ---------- Viền ---------- */
+
+	.notice--bar,
+	.notice--outline {
+		border-left: 3px solid var(--notice-accent);
+	}
+
+	.notice--outline {
+		border-top-width: 1px;
+		border-right-width: 1px;
+		border-bottom-width: 1px;
+	}
+
+	.notice--rounded {
+		border-radius: var(--radius-ui);
+	}
+
+	/* ---------- Nội dung ---------- */
+
+	.notice__icon {
+		flex-shrink: 0;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin-top: 0.0625rem;
+		color: var(--notice-accent);
+	}
+
+	.notice--lg .notice__icon {
+		margin-top: 0.25rem;
+	}
+
+	.notice__body {
+		min-width: 0;
+		margin: 0;
+	}
+
+	.notice__label {
+		color: var(--notice-label);
+		font-weight: 700;
+	}
+
+	.notice__body a {
+		color: inherit;
+		text-decoration: underline;
+	}
+
+	.notice__body a:hover {
+		color: var(--notice-label);
+	}
+}

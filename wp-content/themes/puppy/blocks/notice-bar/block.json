@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/notice-bar",
+	"title": "Puppy Notice Bar",
+	"category": "puppy",
+	"icon": "info-outline",
+	"description": "Hộp ghi chú / thông báo: nhãn đậm + nội dung, vạch màu bên trái. Nhiều kiểu màu theo token của theme (stone, xanh, amber, trắng, đậm, lỗi), kiểu viền, bo góc, cỡ chữ, icon.",
+	"keywords": [
+		"notice",
+		"note",
+		"alert",
+		"callout",
+		"ghi chú",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"enum": [
+				"stone",
+				"green",
+				"amber",
+				"neutral",
+				"dark",
+				"danger"
+			],
+			"default": "stone"
+		},
+		"border": {
+			"type": "string",
+			"enum": [
+				"bar",
+				"outline",
+				"plain"
+			],
+			"default": "bar"
+		},
+		"rounded": {
+			"type": "boolean",
+			"default": false
+		},
+		"size": {
+			"type": "string",
+			"enum": [
+				"default",
+				"lg"
+			],
+			"default": "default"
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": false
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"label": {
+			"type": "string",
+			"default": "Editorial Note:"
+		},
+		"text": {
+			"type": "string",
+			"default": "Program cards below use representative sample placeholders for design review. Real third-party partner courses, verified pricing, and full hands-on reviews populate here in production."
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
