@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/faq",
+	"title": "Puppy FAQs",
+	"category": "puppy",
+	"icon": "editor-help",
+	"description": "Danh sách câu hỏi thường gặp dạng accordion (bấm để mở / đóng câu trả lời), đường kẻ giữa các câu, kèm dữ liệu FAQPage (schema.org) cho Google.",
+	"keywords": [
+		"faq",
+		"faqs",
+		"accordion",
+		"question",
+		"câu hỏi",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"openFirst": {
+			"type": "boolean",
+			"default": true
+		},
+		"allowMultiple": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSchema": {
+			"type": "boolean",
+			"default": true
+		},
+		"questionLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"paddingTop": {
+			"type": "number",
+			"default": 0
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "transparent"
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": [
+				{
+					"question": "How long does it realistically take to potty train a puppy?",
+					"answer": "Most puppies understand the daily routine within 3 to 4 weeks of consistent management, and build dependable daytime bladder control between 4 and 6 months of age. Smaller breeds and apartments with longer outdoor transit times can take up to 6–8 months for 100% distraction-proof reliability."
+				}
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

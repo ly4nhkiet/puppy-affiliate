@@ -6,15 +6,24 @@
  *
  * - Sửa tiêu đề, mô tả từng thẻ trực tiếp trên canvas.
  * - Khi block đang được chọn: mỗi thẻ có nút lên / xuống / xóa, cuối lưới có "Thêm thẻ".
+ * - Chế độ `layout`: columns (lưới 2–4 cột) | rows (mỗi thẻ một hàng). Màu số / tiêu đề / mô tả = slug palette.
  */
 ( function ( wp ) {
 	const { registerBlockType } = wp.blocks;
 	const { createElement: el, Fragment } = wp.element;
 	const { __ } = wp.i18n;
 	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
-	const { PanelBody, ToggleControl, SelectControl, Button } = wp.components;
+	const { PanelBody, ToggleControl, SelectControl, RangeControl, Button } = wp.components;
 
-	const { updateAt, removeAt, move, Choice, SectionControls, sectionStyle } = window.puppyBlockEditor;
+	const { updateAt, removeAt, move, Choice, SectionControls, sectionStyle, colorVars, PaletteColorControl } =
+		window.puppyBlockEditor;
+
+	// Khớp $puppy_color_vars trong render.php.
+	const COLOR_VARS = {
+		numberColor: '--card-num-color',
+		titleColor: '--card-title-color',
+		textColor: '--card-text-color',
+	};
 
 	const MAX_ITEMS = 12;
 	const pad = ( number ) => String( number ).padStart( 2, '0' );
@@ -24,16 +33,30 @@
 		const setItems = ( value ) => setAttributes( { items: value } );
 		const TitleTag = attributes.titleLevel === 4 ? 'h4' : 'h3';
 
+		const rows = attributes.layout === 'rows';
 		const blockProps = useBlockProps( {
 			className: 'block-section card-grid' + ( attributes.showBottomDivider ? ' card-grid--bottom-divider' : '' ),
-			style: sectionStyle( attributes ),
+			style: {
+				...sectionStyle( attributes ),
+				...colorVars( attributes, COLOR_VARS ),
+				// Khớp $puppy_row_space trong render.php.
+				...( rows ? { '--card-row-space': `${ Math.max( 0, Math.min( 120, attributes.rowSpacing ?? 24 ) ) }px` } : {} ),
+			},
 		} );
-
-		const listClass = [
-			'card-grid__list',
-			`card-grid__list--cols-${ attributes.columns }`,
-			attributes.showDividers ? 'card-grid__list--dividers' : '',
-		]
+		const listClass = (
+			rows
+				? [
+						'card-grid__list',
+						'card-grid__list--rows',
+						attributes.rowStyle === 'steps' ? 'card-grid__list--steps' : '',
+						attributes.showDividers ? 'card-grid__list--row-dividers' : '',
+				  ]
+				: [
+						'card-grid__list',
+						`card-grid__list--cols-${ attributes.columns }`,
+						attributes.showDividers ? 'card-grid__list--dividers' : '',
+				  ]
+		)
 			.filter( Boolean )
 			.join( ' ' );
 
@@ -54,6 +77,16 @@
 				PanelBody,
 				{ title: __( 'Bố cục', 'puppy' ) },
 				el( Choice, {
+					label: __( 'Chế độ', 'puppy' ),
+					value: attributes.layout || 'columns',
+					options: [
+						{ label: __( 'Cột', 'puppy' ), value: 'columns' },
+						{ label: __( 'Hàng', 'puppy' ), value: 'rows' },
+					],
+					onChange: ( value ) => setAttributes( { layout: value } ),
+				} ),
+				! rows &&
+				el( Choice, {
 					label: __( 'Số cột (desktop)', 'puppy' ),
 					value: String( attributes.columns ),
 					options: [
@@ -63,8 +96,31 @@
 					],
 					onChange: ( value ) => setAttributes( { columns: Number( value ) } ),
 				} ),
+				rows &&
+					el( Choice, {
+						label: __( 'Kiểu hàng', 'puppy' ),
+						value: attributes.rowStyle === 'steps' ? 'steps' : 'default',
+						options: [
+							{ label: __( 'Tiêu đề lớn', 'puppy' ), value: 'default' },
+							{ label: __( 'Bước (số bên trái)', 'puppy' ), value: 'steps' },
+						],
+						onChange: ( value ) => setAttributes( { rowStyle: value } ),
+					} ),
+				rows &&
+					el( RangeControl, {
+						label: __( 'Khoảng cách trên / dưới mỗi hàng (px)', 'puppy' ),
+						help: __( 'Áp dụng cho tất cả các hàng.', 'puppy' ),
+						value: attributes.rowSpacing ?? 24,
+						onChange: ( value ) => setAttributes( { rowSpacing: value ?? 24 } ),
+						min: 0,
+						max: 120,
+						allowReset: true,
+						resetFallbackValue: 24,
+						__next40pxDefaultSize: true,
+						__nextHasNoMarginBottom: true,
+					} ),
 				toggle( 'showNumber', __( 'Hiện số thứ tự (01, 02…)', 'puppy' ) ),
-				toggle( 'showDividers', __( 'Đường chia giữa các cột', 'puppy' ) ),
+				toggle( 'showDividers', rows ? __( 'Đường kẻ giữa các hàng', 'puppy' ) : __( 'Đường chia giữa các cột', 'puppy' ) ),
 				toggle( 'showBottomDivider', __( 'Đường kẻ dưới lưới', 'puppy' ) ),
 				el( SelectControl, {
 					label: __( 'Thẻ tiêu đề', 'puppy' ),
@@ -80,8 +136,29 @@
 			),
 			el(
 				PanelBody,
+				{ title: __( 'Màu chữ', 'puppy' ), initialOpen: false },
+				attributes.showNumber &&
+					el( PaletteColorControl, {
+						label: __( 'Màu số thứ tự', 'puppy' ),
+						value: attributes.numberColor || '',
+						onChange: ( slug ) => setAttributes( { numberColor: slug } ),
+					} ),
+				el( PaletteColorControl, {
+					label: __( 'Màu tiêu đề', 'puppy' ),
+					value: attributes.titleColor || '',
+					onChange: ( slug ) => setAttributes( { titleColor: slug } ),
+				} ),
+				el( PaletteColorControl, {
+					label: __( 'Màu mô tả', 'puppy' ),
+					value: attributes.textColor || '',
+					onChange: ( slug ) => setAttributes( { textColor: slug } ),
+				} ),
+				el( 'p', { className: 'components-base-control__help' }, __( 'Bỏ chọn để dùng màu mặc định.', 'puppy' ) )
+			),
+			el(
+				PanelBody,
 				{ title: __( 'Khung & nền', 'puppy' ), initialOpen: false },
-				el( SectionControls, { attributes, setAttributes, defaultBg: 'paper-stone' } )
+				el( SectionControls, { attributes, setAttributes } )
 			),
 			items.length < MAX_ITEMS &&
 				el(
@@ -120,14 +197,14 @@
 							'div',
 							{ className: 'card-grid__tools' },
 							el( Button, {
-								icon: 'arrow-left-alt2',
+								icon: rows ? 'arrow-up-alt2' : 'arrow-left-alt2',
 								size: 'small',
 								label: __( 'Lên trước', 'puppy' ),
 								disabled: index === 0,
 								onClick: () => setItems( move( items, index, index - 1 ) ),
 							} ),
 							el( Button, {
-								icon: 'arrow-right-alt2',
+								icon: rows ? 'arrow-down-alt2' : 'arrow-right-alt2',
 								size: 'small',
 								label: __( 'Ra sau', 'puppy' ),
 								disabled: index === items.length - 1,

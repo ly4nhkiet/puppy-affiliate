@@ -12,7 +12,7 @@
 	const { createElement: el, Fragment } = wp.element;
 	const { __ } = wp.i18n;
 	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
-	const { PanelBody, ToggleControl, Button } = wp.components;
+	const { PanelBody, ToggleControl, SelectControl, Button } = wp.components;
 
 	const { updateAt, removeAt, move, Choice } = window.puppyBlockEditor;
 
@@ -20,6 +20,7 @@
 	const VARIANT_CLASS = {
 		green: '',
 		amber: 'badge-highlight',
+		'amber-solid': 'badge-highlight-solid',
 		neutral: 'badge-neutral',
 		dark: 'badge-dark',
 	};
@@ -61,16 +62,19 @@
 			el(
 				PanelBody,
 				{ title: __( 'Kiểu badge', 'puppy' ) },
-				el( Choice, {
+				el( SelectControl, {
 					label: __( 'Màu', 'puppy' ),
 					value: attributes.variant,
 					options: [
-						{ label: __( 'Xanh', 'puppy' ), value: 'green' },
-						{ label: __( 'Amber', 'puppy' ), value: 'amber' },
-						{ label: __( 'Viền', 'puppy' ), value: 'neutral' },
-						{ label: __( 'Đậm', 'puppy' ), value: 'dark' },
+						{ label: __( 'Xanh — nền xanh nhạt', 'puppy' ), value: 'green' },
+						{ label: __( 'Amber — nền amber nhạt (trong suốt)', 'puppy' ), value: 'amber' },
+						{ label: __( 'Amber nền kem — cho nền tối', 'puppy' ), value: 'amber-solid' },
+						{ label: __( 'Viền — nền trong suốt', 'puppy' ), value: 'neutral' },
+						{ label: __( 'Đậm — nền ink', 'puppy' ), value: 'dark' },
 					],
 					onChange: ( value ) => setAttributes( { variant: value } ),
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
 				} ),
 				el( Choice, {
 					label: __( 'Kích thước', 'puppy' ),

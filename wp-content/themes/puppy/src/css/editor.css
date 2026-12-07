@@ -17,6 +17,7 @@
 @import "./links.css";
 @import "./forms.css";
 @import "./notices.css";
+@import "./content.css";
 @import "./blocks/section.css";
 @import "./blocks/hero-banner.css";
 @import "./blocks/problem.css";
@@ -24,6 +25,11 @@
 @import "./blocks/schedule-planner.css";
 @import "./blocks/badge.css";
 @import "./blocks/page-listing.css";
+@import "./blocks/post-list.css";
+@import "./blocks/faq.css";
+@import "./blocks/button.css";
+@import "./blocks/promo-card.css";
+@import "./blocks/do-dont.css";
 
 /* Body của editor dùng font và màu chữ mặc định của theme. */
 .editor-styles-wrapper {
@@ -41,4 +47,16 @@
 	@variant md {
 		padding-inline: max(1.5rem, calc((100% - 72.25rem) / 2));
 	}
+}
+
+/* Danh sách sửa trên canvas (puppyBlockEditor.RichList): nút ↑ ↓ / Xóa cạnh mục, nút Thêm mục. */
+.puppy-rich-list__tools {
+	display: inline-flex;
+	gap: 0.125rem;
+	margin-left: 0.375rem;
+	vertical-align: middle;
+}
+
+.puppy-rich-list__add {
+	margin-top: 0.5rem;
 }

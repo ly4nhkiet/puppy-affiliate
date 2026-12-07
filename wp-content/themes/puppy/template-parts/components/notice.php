@@ -12,6 +12,10 @@
  *     'rounded' => false,
  *     'size'    => 'default',          // default (text-meta) | lg (text-body)
  *     'icon'    => false,              // icon "i" trang trí trước nội dung
+ *     'title'       => '',               // dòng tiêu đề phía trên (HTML từ RichText), rỗng = không có
+ *     'title_style' => 'heading',        // heading (đậm, ink-primary, text-h5) | eyebrow (nhỏ, màu nhấn)
+ *     'title_tag'   => 'p',              // h2 | h3 | h4 | p
+ *     'items'       => array(),          // danh sách có dấu ✓ dưới nội dung (HTML từ RichText)
  *     'class'   => '',
  * ) );
  *
@@ -23,23 +27,40 @@
 $puppy_args = wp_parse_args(
 	$args ?? array(),
 	array(
-		'label'   => '',
-		'text'    => '',
-		'variant' => 'stone',
-		'border'  => 'bar',
-		'rounded' => false,
-		'size'    => 'default',
-		'icon'    => false,
-		'class'   => '',
+		'label'       => '',
+		'text'        => '',
+		'variant'     => 'stone',
+		'border'      => 'bar',
+		'rounded'     => false,
+		'size'        => 'default',
+		'icon'        => false,
+		'title'       => '',
+		'title_style' => 'heading',
+		'title_tag'   => 'p',
+		'items'       => array(),
+		'class'       => '',
 	)
 );
 
 $puppy_label = trim( (string) $puppy_args['label'] );
 $puppy_text  = trim( (string) $puppy_args['text'] );
+$puppy_title = trim( (string) $puppy_args['title'] );
+$puppy_items = array_values(
+	array_filter(
+		(array) $puppy_args['items'],
+		static function ( $item ) {
+			return '' !== trim( wp_strip_all_tags( (string) $item ) );
+		}
+	)
+);
 
-if ( '' === trim( wp_strip_all_tags( $puppy_label . $puppy_text ) ) ) {
+$puppy_has_body = '' !== trim( wp_strip_all_tags( $puppy_label . $puppy_text ) );
+
+if ( ! $puppy_has_body && ! $puppy_items && '' === wp_strip_all_tags( $puppy_title ) ) {
 	return;
 }
+
+$puppy_title_tag = in_array( $puppy_args['title_tag'], array( 'h2', 'h3', 'h4', 'p' ), true ) ? $puppy_args['title_tag'] : 'p';
 
 $puppy_variant = in_array( $puppy_args['variant'], array( 'stone', 'green', 'amber', 'neutral', 'dark', 'danger' ), true ) ? $puppy_args['variant'] : 'stone';
 $puppy_border  = in_array( $puppy_args['border'], array( 'bar', 'outline', 'plain' ), true ) ? $puppy_args['border'] : 'bar';
@@ -62,10 +83,24 @@ $puppy_class = implode(
 	<?php if ( $puppy_args['icon'] ) : ?>
 		<svg class="notice__icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>
 	<?php endif; ?>
-	<p class="notice__body">
-		<?php if ( '' !== trim( wp_strip_all_tags( $puppy_label ) ) ) : ?>
-			<strong class="notice__label"><?php echo wp_kses_post( $puppy_label ); ?></strong>
+	<div class="notice__content">
+		<?php if ( '' !== wp_strip_all_tags( $puppy_title ) ) : ?>
+			<<?php echo esc_attr( $puppy_title_tag ); ?> class="notice__title notice__title--<?php echo esc_attr( 'eyebrow' === $puppy_args['title_style'] ? 'eyebrow' : 'heading' ); ?>"><?php echo wp_kses_post( $puppy_title ); ?></<?php echo esc_attr( $puppy_title_tag ); ?>>
 		<?php endif; ?>
-		<?php echo wp_kses_post( $puppy_text ); ?>
-	</p>
+		<?php if ( $puppy_has_body ) : ?>
+			<p class="notice__body">
+				<?php if ( '' !== trim( wp_strip_all_tags( $puppy_label ) ) ) : ?>
+					<strong class="notice__label"><?php echo wp_kses_post( $puppy_label ); ?></strong>
+				<?php endif; ?>
+				<?php echo wp_kses_post( $puppy_text ); ?>
+			</p>
+		<?php endif; ?>
+		<?php if ( $puppy_items ) : ?>
+			<ul class="notice__list">
+				<?php foreach ( $puppy_items as $puppy_item ) : ?>
+					<li class="notice__list-item"><?php echo wp_kses_post( $puppy_item ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+	</div>
 </div>

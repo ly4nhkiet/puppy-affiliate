@@ -1,0 +1,49 @@
+/*
+ * Block puppy/button — nhóm button trên một hàng (tự xuống dòng), căn trái / giữa / phải.
+ * Style của từng button: src/css/buttons.css (btn, btn-primary, btn-secondary…).
+ */
+
+@layer components {
+	.button-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.button-group--center {
+		justify-content: center;
+	}
+
+	.button-group--right {
+		justify-content: flex-end;
+	}
+
+	/* Full width trên mobile: mỗi button một hàng, rộng hết container (< md). */
+	.button-group--full-mobile > .btn,
+	.button-group--full-mobile > .button-group__edit-item {
+		width: 100%;
+
+		@variant md {
+			width: auto;
+		}
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.button-group__edit-item {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem;
+		max-width: 100%;
+	}
+
+	.button-group--full-mobile .button-group__edit-item > .btn {
+		flex: 1 1 auto;
+
+		@variant md {
+			flex: 0 1 auto;
+		}
+	}
+}

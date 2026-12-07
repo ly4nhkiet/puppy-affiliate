@@ -457,7 +457,7 @@
 			el(
 				PanelBody,
 				{ title: __( 'Khung & nền', 'puppy' ), initialOpen: false },
-				el( SectionControls, { attributes, setAttributes, defaultBg: 'paper-white' } )
+				el( SectionControls, { attributes, setAttributes } )
 			),
 			items.map( ( item, index ) => el( ItemPanel, { key: index, item, index, items, setItems } ) ),
 			items.length < MAX_ITEMS &&

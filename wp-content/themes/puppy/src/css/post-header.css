@@ -1,0 +1,163 @@
+/*
+ * Header bài viết đơn — template-parts/post/single-header.php, dữ liệu inc/post-header.php.
+ *
+ * Nền paper-stone tràn màn hình (thẻ ngoài), nội dung trong site-container, cột chữ tối đa 48rem.
+ * Breadcrumb → chuyên mục chính • thời gian đọc → H1 (text-display) → sapo (text-lead)
+ * → đường kẻ line-soft → tác giả (chữ tắt + chức danh) · ✓ review badge · Updated → ghi chú affiliate.
+ */
+
+@layer components {
+	.post-header {
+		--post-header-muted: color-mix(in oklab, var(--color-ink-body) 80%, var(--color-paper-stone));
+
+		padding-block: 1.5rem 2.25rem;
+		background-color: var(--color-paper-stone);
+	}
+
+	.post-header__inner {
+		max-width: 48rem;
+	}
+
+	.post-header__eyebrow {
+		@apply text-meta;
+
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.625rem;
+		margin: 1.25rem 0 0;
+		color: var(--post-header-muted);
+	}
+
+	/* Chuyên mục chính — link về trang chuyên mục. */
+	.post-header__label {
+		color: var(--color-brand-green);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	a.post-header__label:hover {
+		color: var(--color-ink-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	a.post-header__label:focus-visible {
+		border-radius: 0.125rem;
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	.post-header__title {
+		@apply text-display;
+
+		max-width: 42rem;
+		margin: 0.875rem 0 0;
+		color: var(--color-ink-primary);
+		overflow-wrap: break-word;
+	}
+
+	.post-header__lead {
+		@apply text-lead;
+
+		margin: 1.25rem 0 0;
+	}
+
+	.post-header__byline {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-top: 1.75rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.post-header__author {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		min-width: 0;
+	}
+
+	.post-header__avatar {
+		@apply text-meta;
+
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid color-mix(in oklab, var(--color-brand-green) 25%, transparent);
+		border-radius: 999px;
+		background-color: color-mix(in oklab, var(--color-brand-green) 10%, transparent);
+		color: var(--color-brand-green);
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	.post-header__author-text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.post-header__author-name {
+		@apply text-ui;
+
+		color: var(--color-ink-primary);
+		font-weight: 500;
+	}
+
+	.post-header__credential,
+	.post-header__updated {
+		@apply text-meta;
+
+		color: var(--post-header-muted);
+	}
+
+	.post-header__credential {
+		margin-top: 0.125rem;
+	}
+
+	/* "✓ Fear-Free Standards Reviewed" — chữ xanh 600, không khung. */
+	.review-badge {
+		@apply text-meta;
+
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.25rem;
+		color: var(--color-brand-green);
+		font-weight: 600;
+	}
+
+	/* Ghi chú affiliate (component notice.php + class post-disclosure): không khung, chữ meta. */
+	.post-header .post-disclosure {
+		--notice-bg: transparent;
+		--notice-text: var(--post-header-muted);
+		--notice-label: var(--color-ink-body);
+
+		margin-top: 1rem;
+		padding: 0;
+	}
+
+	.post-header .post-disclosure .notice__body a {
+		color: var(--color-ink-primary);
+		text-underline-offset: 0.15em;
+	}
+
+	.post-header .post-disclosure .notice__body a:hover {
+		color: var(--color-brand-green);
+	}
+
+	@variant md {
+		.post-header {
+			padding-block: 2rem 2.75rem;
+		}
+
+		.post-header__byline {
+			gap: 0.75rem 1.25rem;
+		}
+	}
+}

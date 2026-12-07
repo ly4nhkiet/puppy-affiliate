@@ -6,7 +6,7 @@
  *
  * get_template_part( 'template-parts/components/badge', null, array(
  *     'text'    => 'Editor’s Highlight', // HTML từ RichText (lọc bằng wp_kses_post)
- *     'variant' => 'green',              // green | amber | neutral | dark
+ *     'variant' => 'green',              // green | amber | amber-solid | neutral | dark
  *     'size'    => 'default',            // default | sm
  *     'pill'    => false,
  *     'dot'     => false,                // chấm tròn trang trí trước text
@@ -35,10 +35,11 @@ if ( '' === trim( wp_strip_all_tags( (string) $puppy_args['text'] ) ) ) {
 }
 
 $puppy_variants = array(
-	'green'   => '',
-	'amber'   => 'badge-highlight',
-	'neutral' => 'badge-neutral',
-	'dark'    => 'badge-dark',
+	'green'       => '',
+	'amber'       => 'badge-highlight',
+	'amber-solid' => 'badge-highlight-solid',
+	'neutral'     => 'badge-neutral',
+	'dark'        => 'badge-dark',
 );
 
 $puppy_class = implode(

@@ -1,0 +1,85 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/do-dont",
+	"title": "Puppy Do & Don't",
+	"category": "puppy",
+	"icon": "yes-alt",
+	"description": "So sánh 2 cột trong bài viết: nên làm (dấu ✓ xanh, nền trắng) và nên tránh (icon amber, nền paper-stone). Mỗi cột có tiêu đề + danh sách, ẩn / hiện từng cột.",
+	"keywords": [
+		"do",
+		"dont",
+		"pros",
+		"cons",
+		"compare",
+		"nên",
+		"tránh",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"titleTag": {
+			"type": "string",
+			"enum": [
+				"h2",
+				"h3",
+				"h4",
+				"p"
+			],
+			"default": "p"
+		},
+		"showDo": {
+			"type": "boolean",
+			"default": true
+		},
+		"doTitle": {
+			"type": "string",
+			"default": "Do This Calmly Instead"
+		},
+		"doItems": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": [
+				"Say an upbeat, neutral interrupter like “Outside, let’s go!” without anger.",
+				"Scoop your puppy gently under the chest and hips (lifting naturally pauses urination).",
+				"Carry them straight to their grass patch and reward warmly if they finish even two drops there."
+			]
+		},
+		"showDont": {
+			"type": "boolean",
+			"default": true
+		},
+		"dontTitle": {
+			"type": "string",
+			"default": "Avoid These Common Backfires"
+		},
+		"dontItems": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": [
+				"Never yell “No!”, clap loudly, or startle a squatting puppy—fear causes hidden behind-sofa accidents.",
+				"Never point at an old puddle found ten minutes later; puppies cannot connect past puddles to present anger.",
+				"Never lock your puppy in the crate in frustration—the crate must remain their safe resting den."
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

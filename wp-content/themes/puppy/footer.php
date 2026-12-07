@@ -3,6 +3,7 @@
  * The template for displaying the footer
  *
  * Contains the closing of the #content div and all content after.
+ * Nội dung footer: inc/footer.php (Menus + Customizer → Footer), template-parts/footer/site-footer.php.
  *
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  *
@@ -12,19 +13,9 @@
 ?>
 
 	<footer id="colophon" class="site-footer">
-		<div class="site-info site-container">
-			<a href="<?php echo esc_url( __( 'https://wordpress.org/', 'puppy' ) ); ?>">
-				<?php
-				/* translators: %s: CMS name, i.e. WordPress. */
-				printf( esc_html__( 'Proudly powered by %s', 'puppy' ), 'WordPress' );
-				?>
-			</a>
-			<span class="sep"> | </span>
-				<?php
-				/* translators: 1: Theme name, 2: Theme author. */
-				printf( esc_html__( 'Theme: %1$s by %2$s.', 'puppy' ), 'puppy', '<a href="http://underscores.me/">Underscores.me</a>' );
-				?>
-		</div><!-- .site-info -->
+		<div class="site-container js-site-footer">
+			<?php puppy_render_footer(); ?>
+		</div>
 	</footer><!-- #colophon -->
 </div><!-- #page -->
 

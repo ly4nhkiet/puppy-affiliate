@@ -41,7 +41,7 @@
 		},
 		"backgroundColor": {
 			"type": "string",
-			"default": "paper-white"
+			"default": "transparent"
 		},
 		"items": {
 			"type": "array",

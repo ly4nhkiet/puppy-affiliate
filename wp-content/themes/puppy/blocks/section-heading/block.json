@@ -27,10 +27,6 @@
 			"type": "number",
 			"default": 48
 		},
-		"backgroundColor": {
-			"type": "string",
-			"default": "paper-white"
-		},
 		"headingLevel": {
 			"type": "number",
 			"default": 2
@@ -58,6 +54,34 @@
 		"description": {
 			"type": "string",
 			"default": "Select the exact challenge you’re dealing with right now to see why it happens biologically—and what to change tonight."
+		},
+		"showLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"linkText": {
+			"type": "string",
+			"default": "Browse All Free Guides"
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"linkNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"headingColor": {
+			"type": "string",
+			"default": ""
+		},
+		"descriptionColor": {
+			"type": "string",
+			"default": ""
+		},
+		"linkColor": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"example": {

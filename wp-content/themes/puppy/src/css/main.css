@@ -9,10 +9,16 @@
 @import "./typography.css";
 @import "./buttons.css";
 @import "./header.css";
+@import "./footer.css";
 @import "./badges.css";
 @import "./links.css";
 @import "./forms.css";
 @import "./notices.css";
+@import "./breadcrumb.css";
+@import "./post-header.css";
+@import "./toc.css";
+@import "./post-body.css";
+@import "./content.css";
 @import "./blocks/section.css";
 @import "./blocks/hero-banner.css";
 @import "./blocks/problem.css";
@@ -20,6 +26,11 @@
 @import "./blocks/schedule-planner.css";
 @import "./blocks/badge.css";
 @import "./blocks/page-listing.css";
+@import "./blocks/post-list.css";
+@import "./blocks/faq.css";
+@import "./blocks/button.css";
+@import "./blocks/promo-card.css";
+@import "./blocks/do-dont.css";
 
 @layer base {
 	/* clip (không phải hidden) để không làm hỏng header sticky; chặn thanh cuộn ngang do section tràn 100vw. */

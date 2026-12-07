@@ -5,14 +5,16 @@
 	"title": "Puppy Notice Bar",
 	"category": "puppy",
 	"icon": "info-outline",
-	"description": "Hộp ghi chú / thông báo: nhãn đậm + nội dung, vạch màu bên trái. Nhiều kiểu màu theo token của theme (stone, xanh, amber, trắng, đậm, lỗi), kiểu viền, bo góc, cỡ chữ, icon.",
+	"description": "Hộp ghi chú / callout: tiêu đề tùy chọn (đậm hoặc eyebrow màu nhấn), nhãn đậm + nội dung, danh sách ✓; 6 màu theo token, viền vạch trái / quanh / không. Dùng cho Editorial Note, Key Takeaways, Treat Timing Rule…",
 	"keywords": [
 		"notice",
 		"note",
 		"alert",
 		"callout",
 		"ghi chú",
-		"puppy"
+		"puppy",
+		"takeaways",
+		"tip"
 	],
 	"textdomain": "puppy",
 	"supports": {
@@ -74,6 +76,49 @@
 		"text": {
 			"type": "string",
 			"default": "Program cards below use representative sample placeholders for design review. Real third-party partner courses, verified pricing, and full hands-on reviews populate here in production."
+		},
+		"showTitle": {
+			"type": "boolean",
+			"default": false
+		},
+		"title": {
+			"type": "string",
+			"default": "Key Takeaways"
+		},
+		"titleStyle": {
+			"type": "string",
+			"enum": [
+				"heading",
+				"eyebrow"
+			],
+			"default": "heading"
+		},
+		"titleTag": {
+			"type": "string",
+			"enum": [
+				"h2",
+				"h3",
+				"h4",
+				"p"
+			],
+			"default": "p"
+		},
+		"showText": {
+			"type": "boolean",
+			"default": true
+		},
+		"showList": {
+			"type": "boolean",
+			"default": false
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": [
+				"<strong>First point:</strong> Short explanation of the takeaway."
+			]
 		}
 	},
 	"editorScript": "file:./index.js",

@@ -6,7 +6,7 @@
  * get_template_part( 'template-parts/components/button', null, array(
  *     'text'    => 'Explore Courses',
  *     'url'     => '/courses/',
- *     'variant' => 'primary',   // primary | secondary
+ *     'variant' => 'primary',   // primary | secondary | white (secondary nền trắng, dùng trên nền màu)
  *     'size'    => 'default',   // default | md | sm
  *     'pill'    => false,
  *     'new_tab' => false,
@@ -44,6 +44,7 @@ if ( '' === trim( (string) $puppy_args['text'] ) ) {
 $puppy_variants = array(
 	'primary'   => 'btn-primary',
 	'secondary' => 'btn-secondary',
+	'white'     => 'btn-secondary btn-filled',
 );
 $puppy_sizes    = array(
 	'default' => '',

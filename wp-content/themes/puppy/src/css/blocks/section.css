@@ -26,6 +26,20 @@
 		margin-inline: 0;
 	}
 
+	/*
+	 * Nằm trong nội dung bài viết (cột 42rem của single-body.php): không tràn màn hình,
+	 * bỏ padding ngang của site-container bên trong (cột nội dung đã nằm trong container).
+	 */
+	.post-body__content .block-section {
+		width: auto;
+		max-width: none;
+		margin-inline: 0;
+	}
+
+	.post-body__content .block-section .site-container {
+		padding-inline: 0;
+	}
+
 	/* Tiêu đề + mô tả đầu section. */
 	.block-section__header {
 		max-width: 37rem;
@@ -41,23 +55,84 @@
 		text-align: center;
 	}
 
+	/*
+	 * Header có CTA link (link_text + link_url): text bên trái, link bên phải căn đáy (từ md);
+	 * mobile link xuống dưới mô tả. Căn giữa thì link nằm dưới, giữa.
+	 */
+	.block-section__header--with-link {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+		max-width: none;
+
+		@variant md {
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 2rem;
+		}
+	}
+
+	.block-section__header--with-link.block-section__header--center {
+		align-items: center;
+
+		@variant md {
+			flex-direction: column;
+			justify-content: flex-start;
+			gap: 1.25rem;
+		}
+	}
+
+	.block-section__header-main {
+		max-width: 37rem;
+		min-width: 0;
+	}
+
+	.block-section__link {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+
+		@variant md {
+			flex-shrink: 0;
+			max-width: 50%;
+		}
+	}
+
 	/* Block độc lập puppy/section-heading: khoảng cách với block bên dưới = padding dưới của block (mặc định 48px). */
 	.section-heading .block-section__header {
 		margin-bottom: 0;
 	}
 
+	/* Màu chữ tùy chỉnh qua biến (section-header.php / SectionHeader): --section-title-color,
+	   --section-desc-color, --section-link-color; không có thì dùng màu mặc định. */
 	.block-section__title {
 		@apply text-h2;
 
 		margin: 0;
-		color: var(--color-ink-primary);
+		color: var(--section-title-color, var(--color-ink-primary));
 	}
 
 	.block-section__desc {
 		@apply text-body;
 
 		margin: 0.75rem 0 0;
-		color: var(--color-ink-body);
+		color: var(--section-desc-color, var(--color-ink-body));
+	}
+
+	/* Link màu tùy chỉnh: giữ màu khi hover, báo hover bằng gạch chân. */
+	.block-section__link--custom,
+	.block-section__link--custom:hover {
+		color: var(--section-link-color);
+	}
+
+	.block-section__link--custom:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.block-section__link--custom:focus-visible {
+		outline-color: currentColor;
 	}
 }
 

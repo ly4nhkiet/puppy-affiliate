@@ -5,7 +5,7 @@
 	"title": "Puppy List Card Grid",
 	"category": "puppy",
 	"icon": "grid-view",
-	"description": "Lưới thẻ có số thứ tự, tiêu đề và mô tả (2–4 cột), có đường chia giữa các cột. Thêm / xóa / sửa / sắp xếp thẻ.",
+	"description": "Thẻ có số thứ tự, tiêu đề và mô tả; chế độ cột (2–4 cột, đường chia dọc) hoặc hàng (mỗi thẻ một hàng, đường kẻ ngang). Chọn màu số / tiêu đề / mô tả. Thêm / xóa / sửa / sắp xếp thẻ.",
 	"keywords": [
 		"card",
 		"grid",
@@ -19,6 +19,22 @@
 		"anchor": true
 	},
 	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"columns",
+				"rows"
+			],
+			"default": "columns"
+		},
+		"rowStyle": {
+			"type": "string",
+			"enum": [
+				"default",
+				"steps"
+			],
+			"default": "default"
+		},
 		"columns": {
 			"type": "number",
 			"enum": [
@@ -35,6 +51,10 @@
 		"showDividers": {
 			"type": "boolean",
 			"default": true
+		},
+		"rowSpacing": {
+			"type": "number",
+			"default": 24
 		},
 		"showBottomDivider": {
 			"type": "boolean",
@@ -54,7 +74,19 @@
 		},
 		"backgroundColor": {
 			"type": "string",
-			"default": "paper-stone"
+			"default": "transparent"
+		},
+		"numberColor": {
+			"type": "string",
+			"default": ""
+		},
+		"titleColor": {
+			"type": "string",
+			"default": ""
+		},
+		"textColor": {
+			"type": "string",
+			"default": ""
 		},
 		"items": {
 			"type": "array",

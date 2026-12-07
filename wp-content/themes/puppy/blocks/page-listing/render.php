@@ -216,7 +216,7 @@ if ( '' === $puppy_list ) {
 $puppy_wrapper = get_block_wrapper_attributes(
 	array(
 		'class' => 'block-section page-listing',
-		'style' => puppy_block_section_style( $puppy_listing, 'paper-white' ),
+		'style' => puppy_block_section_style( $puppy_listing ),
 	)
 );
 ?>

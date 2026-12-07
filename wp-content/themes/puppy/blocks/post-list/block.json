@@ -1,0 +1,92 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/post-list",
+	"title": "Puppy Post List",
+	"category": "puppy",
+	"icon": "excerpt-view",
+	"description": "Danh sách bài viết: bài đầu nổi bật (ảnh + tiêu đề + mô tả + link cố định) bên trái, các bài còn lại xếp cột bên phải. Chuyên mục, thời gian đọc (ACF min_read), tiêu đề, excerpt lấy động từ bài viết.",
+	"keywords": [
+		"post",
+		"posts",
+		"list",
+		"guide",
+		"bài viết",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"source": {
+			"type": "string",
+			"enum": [
+				"latest",
+				"manual"
+			],
+			"default": "latest"
+		},
+		"categoryId": {
+			"type": "number",
+			"default": 0
+		},
+		"postsToShow": {
+			"type": "number",
+			"default": 4
+		},
+		"postIds": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"showCategory": {
+			"type": "boolean",
+			"default": true
+		},
+		"showReadTime": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showFeaturedImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showFeaturedLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"featuredLinkText": {
+			"type": "string",
+			"default": "Read the First-Week Guide"
+		},
+		"titleLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"paddingTop": {
+			"type": "number",
+			"default": 0
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "transparent"
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

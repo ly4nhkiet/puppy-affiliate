@@ -40,13 +40,20 @@ require get_template_directory() . '/inc/enqueue.php';
  * Header: nút CTA chỉnh trong Customizer.
  */
 require get_template_directory() . '/inc/header-cta.php';
+require get_template_directory() . '/inc/footer.php';
 
 /**
  * Gutenberg blocks của theme (blocks/*).
  */
+require get_template_directory() . '/inc/post-meta.php';
+require get_template_directory() . '/inc/post-disclosure.php';
+require get_template_directory() . '/inc/post-header.php';
+require get_template_directory() . '/inc/post-toc.php';
+require get_template_directory() . '/inc/acf/post-fields.php';
 require get_template_directory() . '/inc/block-helpers.php';
 require get_template_directory() . '/inc/blocks.php';
 require get_template_directory() . '/inc/group-section.php';
+require get_template_directory() . '/inc/group-grid-gap.php';
 
 /**
  * Ẩn / hiện tiêu đề mặc định của page.

@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/button",
+	"title": "Puppy Button",
+	"category": "puppy",
+	"icon": "button",
+	"description": "Một hoặc nhiều button theo design system: Primary (nền xanh) / Secondary (viền, có thể nền trắng), 3 kích thước, bo tròn, mũi tên, mở tab mới, link affiliate (rel=\"sponsored\"), căn trái / giữa / phải, full width trên mobile.",
+	"keywords": [
+		"button",
+		"cta",
+		"link",
+		"nút",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"size": {
+			"type": "string",
+			"enum": [
+				"default",
+				"md",
+				"sm"
+			],
+			"default": "md"
+		},
+		"pill": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "left"
+		},
+		"fullWidthMobile": {
+			"type": "boolean",
+			"default": false
+		},
+		"items": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": [
+				{
+					"text": "Explore Courses",
+					"url": "#",
+					"variant": "primary",
+					"arrow": false,
+					"newTab": false,
+					"sponsored": false
+				}
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -135,7 +135,7 @@
 						],
 						onChange: ( value ) => setAttributes( { tabsPosition: value } ),
 					} ),
-				el( SectionControls, { attributes, setAttributes, defaultBg: 'paper-white' } ),
+				el( SectionControls, { attributes, setAttributes } ),
 				el( SelectControl, {
 					label: __( 'Thẻ tiêu đề trong panel', 'puppy' ),
 					help: __( 'H3 khi phía trên là Puppy Section Heading (H2).', 'puppy' ),

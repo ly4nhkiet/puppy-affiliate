@@ -127,7 +127,7 @@ $puppy_strings = array(
 $puppy_wrapper = get_block_wrapper_attributes(
 	array(
 		'class' => 'block-section schedule-planner',
-		'style' => puppy_block_section_style( $puppy_plan, 'paper-stone' ),
+		'style' => puppy_block_section_style( $puppy_plan ),
 	)
 );
 

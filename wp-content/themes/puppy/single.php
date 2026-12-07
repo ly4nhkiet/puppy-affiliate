@@ -1,6 +1,7 @@
 <?php
 /**
- * The template for displaying all single posts
+ * Bài viết đơn: header (template-parts/post/single-header.php) + thân bài 2 cột
+ * (template-parts/post/single-body.php: nội dung bên trái; mục lục + widget area "Sidebar bài viết" bên phải).
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#single-post
  *
@@ -8,27 +9,42 @@
  */
 
 get_header();
+
+get_template_part( 'template-parts/post/single-header', null, puppy_get_post_header_args( get_queried_object_id() ) );
 ?>
 
-	<main id="primary" class="site-main site-container">
+	<main id="primary" class="site-main">
 
 		<?php
 		while ( have_posts() ) :
 			the_post();
 
-			get_template_part( 'template-parts/content', get_post_type() );
-
-			the_post_navigation(
+			// Render nội dung một lần, gắn id cho heading và lấy danh sách mục lục.
+			ob_start();
+			the_content();
+			wp_link_pages(
 				array(
-					'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous:', 'puppy' ) . '</span> <span class="nav-title">%title</span>',
-					'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next:', 'puppy' ) . '</span> <span class="nav-title">%title</span>',
+					'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'puppy' ),
+					'after'  => '</div>',
 				)
 			);
+			$puppy_content = ob_get_clean();
+			$puppy_toc     = array( 'items' => array() );
 
-			// If comments are open or we have at least one comment, load up the comment template.
-			if ( comments_open() || get_comments_number() ) :
-				comments_template();
-			endif;
+			if ( puppy_toc_enabled_for( get_post() ) ) {
+				$puppy_toc     = puppy_toc_process( $puppy_content );
+				$puppy_content = $puppy_toc['html'];
+			}
+
+			get_template_part(
+				'template-parts/post/single-body',
+				null,
+				array(
+					'post_id' => get_the_ID(),
+					'content' => $puppy_content,
+					'toc'     => puppy_toc_args( $puppy_toc['items'] ),
+				)
+			);
 
 		endwhile; // End of the loop.
 		?>
@@ -36,5 +52,4 @@ get_header();
 	</main><!-- #main -->
 
 <?php
-get_sidebar();
 get_footer();

@@ -1,0 +1,153 @@
+/*
+ * Block puppy/faq — accordion câu hỏi thường gặp (blocks/faq/).
+ *
+ * Frontend: <details class="faq__item"> + <summary class="faq__summary">.
+ * Editor: <div class="faq__item is-open"> — mọi rule "đang mở" viết cho cả [open] và .is-open.
+ * Đường kẻ `line-soft` trên mỗi câu + dưới câu cuối. Icon: vòng tròn viền "+" (đóng),
+ * nền brand-green "×" (mở — dấu + xoay 45°).
+ */
+
+@layer components {
+	.faq__list {
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.faq__item {
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.faq__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-block: 1.5rem;
+		cursor: pointer;
+		list-style: none;
+
+		@variant lg {
+			padding-block: 1.75rem;
+		}
+	}
+
+	/* Ẩn tam giác mặc định của <summary>. */
+	.faq__summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq__summary:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 4px;
+		border-radius: 4px;
+	}
+
+	.faq__question {
+		@apply text-h4;
+
+		min-width: 0;
+		margin: 0;
+		color: var(--color-ink-primary);
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	.faq__summary:hover .faq__question {
+		color: var(--color-brand-green);
+	}
+
+	.faq__icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background-color: var(--color-paper-white);
+		color: var(--color-ink-primary);
+		transition:
+			background-color 150ms ease,
+			border-color 150ms ease,
+			color 150ms ease;
+	}
+
+	.faq__icon svg {
+		transition: transform 200ms ease;
+	}
+
+	.faq__summary:hover .faq__icon {
+		border-color: var(--color-ink-primary);
+	}
+
+	/* Đang mở: nền brand-green, dấu + xoay thành ×. */
+	.faq__item[open] .faq__icon,
+	.faq__item.is-open .faq__icon {
+		border-color: var(--color-brand-green);
+		background-color: var(--color-brand-green);
+		color: var(--color-paper-white);
+	}
+
+	.faq__item[open] .faq__icon svg,
+	.faq__item.is-open .faq__icon svg {
+		transform: rotate(45deg);
+	}
+
+	.faq__answer {
+		padding-bottom: 1.5rem;
+
+		@variant md {
+			padding-right: 3.5rem;
+		}
+
+		@variant lg {
+			padding-bottom: 1.75rem;
+		}
+	}
+
+	.faq__answer p {
+		@apply text-body;
+
+		margin: 0;
+		color: var(--color-ink-body);
+	}
+
+	/* Hiệu ứng mở / đóng mượt (trình duyệt hỗ trợ ::details-content; không hỗ trợ thì mở ngay). */
+	@supports selector(::details-content) {
+		.faq__item {
+			interpolate-size: allow-keywords;
+		}
+
+		.faq__item::details-content {
+			height: 0;
+			overflow: clip;
+			transition:
+				height 250ms ease,
+				content-visibility 250ms allow-discrete;
+		}
+
+		.faq__item[open]::details-content {
+			height: auto;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq__icon,
+		.faq__icon svg,
+		.faq__item::details-content {
+			transition: none;
+		}
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.faq__tools {
+		display: flex;
+		gap: 0.125rem;
+		margin-bottom: 1rem;
+	}
+
+	.faq__add {
+		margin-top: 1.5rem;
+	}
+}

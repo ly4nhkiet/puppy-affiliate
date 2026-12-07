@@ -14,7 +14,9 @@
 		ColorPalette,
 		BaseControl,
 		SelectControl,
+		TextControl,
 		ToggleControl,
+		Button,
 		__experimentalToggleGroupControl: ToggleGroupControl,
 		__experimentalToggleGroupControlOption: ToggleGroupControlOption,
 	} = wp.components;
@@ -80,11 +82,16 @@
 	}
 
 	/**
-	 * Padding trên/dưới + màu nền (chỉ palette theme.json) cho block có class `block-section`.
+	 * Padding trên/dưới + màu nền (palette theme.json + "Transparent") cho block có class `block-section`.
+	 * Mặc định / bỏ chọn = transparent (khớp puppy_block_section_style()).
 	 */
-	function SectionControls( { attributes, setAttributes, defaultBg = 'paper-white' } ) {
-		const [ palette = [] ] = useSettings( 'color.palette' );
-		const current = palette.find( ( color ) => color.slug === attributes.backgroundColor );
+	function SectionControls( { attributes, setAttributes, defaultBg = 'transparent', background = true } ) {
+		const [ themePalette = [] ] = useSettings( 'color.palette' );
+		const palette = [
+			{ name: __( 'Transparent', 'puppy' ), slug: 'transparent', color: 'transparent' },
+			...themePalette,
+		];
+		const current = palette.find( ( color ) => color.slug === ( attributes.backgroundColor || defaultBg ) );
 
 		const padding = ( key, label ) =>
 			el( RangeControl, {
@@ -104,6 +111,7 @@
 			null,
 			padding( 'paddingTop', __( 'Padding trên (px)', 'puppy' ) ),
 			padding( 'paddingBottom', __( 'Padding dưới (px)', 'puppy' ) ),
+			background &&
 			el(
 				BaseControl,
 				{ label: __( 'Màu nền', 'puppy' ), __nextHasNoMarginBottom: true },
@@ -111,7 +119,7 @@
 					colors: palette,
 					value: current ? current.color : undefined,
 					disableCustomColors: true,
-					clearable: false,
+					clearable: true,
 					onChange: ( value ) => {
 						const picked = palette.find( ( color ) => color.color === value );
 						setAttributes( { backgroundColor: picked ? picked.slug : defaultBg } );
@@ -122,25 +130,106 @@
 	}
 
 	/**
+	 * Biến CSS màu từ attributes lưu slug palette (khớp puppy_block_color_vars() trong PHP).
+	 * map: { attributeKey: '--css-var' }.
+	 */
+	const colorVars = ( attributes, map ) => {
+		const style = {};
+		Object.keys( map ).forEach( ( key ) => {
+			if ( attributes[ key ] ) {
+				style[ map[ key ] ] = `var(--wp--preset--color--${ attributes[ key ] })`;
+			}
+		} );
+		return style;
+	};
+
+	/**
+	 * Biến CSS màu chữ của header (khớp section-header.php): headingColor, descriptionColor, linkColor
+	 * là slug palette; rỗng = màu mặc định.
+	 */
+	const headerColorStyle = ( attributes ) => {
+		const style = {};
+		const map = {
+			headingColor: '--section-title-color',
+			descriptionColor: '--section-desc-color',
+			linkColor: '--section-link-color',
+		};
+		Object.keys( map ).forEach( ( key ) => {
+			if ( attributes[ key ] ) {
+				style[ map[ key ] ] = `var(--wp--preset--color--${ attributes[ key ] })`;
+			}
+		} );
+		return style;
+	};
+
+	/**
+	 * Chọn một màu trong palette theme.json, lưu slug; bỏ chọn = '' (màu mặc định).
+	 */
+	function PaletteColorControl( { label, value, onChange } ) {
+		const [ palette = [] ] = useSettings( 'color.palette' );
+		const current = palette.find( ( color ) => color.slug === value );
+
+		return el(
+			BaseControl,
+			{ label, __nextHasNoMarginBottom: true },
+			el( ColorPalette, {
+				colors: palette,
+				value: current ? current.color : undefined,
+				disableCustomColors: true,
+				clearable: true,
+				onChange: ( next ) => {
+					const picked = palette.find( ( color ) => color.color === next );
+					onChange( picked ? picked.slug : '' );
+				},
+			} )
+		);
+	}
+
+	/**
+	 * Màu chữ tiêu đề / mô tả / link của SectionHeader (attributes headingColor, descriptionColor, linkColor).
+	 */
+	function SectionHeaderColorControls( { attributes, setAttributes } ) {
+		const control = ( key, label ) =>
+			el( PaletteColorControl, {
+				label,
+				value: attributes[ key ] || '',
+				onChange: ( slug ) => setAttributes( { [ key ]: slug } ),
+			} );
+
+		return el(
+			Fragment,
+			null,
+			control( 'headingColor', __( 'Màu tiêu đề', 'puppy' ) ),
+			control( 'descriptionColor', __( 'Màu mô tả', 'puppy' ) ),
+			attributes.showLink && control( 'linkColor', __( 'Màu link', 'puppy' ) ),
+			el( 'p', { className: 'components-base-control__help' }, __( 'Bỏ chọn để dùng màu mặc định.', 'puppy' ) )
+		);
+	}
+
+	/**
 	 * Tiêu đề + mô tả đầu section (khớp template-parts/components/section-header.php).
-	 * Đọc attributes: showHeading, showDescription, heading, description, headingLevel, headerAlign.
+	 * Đọc attributes: showHeading, showDescription, heading, description, headingLevel, headerAlign
+	 * và (tùy chọn) showLink, linkText — CTA link bên phải, URL nhập ở sidebar.
 	 */
 	function SectionHeader( { attributes, setAttributes } ) {
 		const showHeading = attributes.showHeading !== false;
 		const showDescription = attributes.showDescription !== false;
+		const showLink = !! attributes.showLink;
 
-		if ( ! showHeading && ! showDescription ) {
+		if ( ! showHeading && ! showDescription && ! showLink ) {
 			return null;
 		}
 
 		const className =
-			'block-section__header' + ( attributes.headerAlign === 'center' ? ' block-section__header--center' : '' );
+			'block-section__header' +
+			( attributes.headerAlign === 'center' ? ' block-section__header--center' : '' ) +
+			( showLink ? ' block-section__header--with-link' : '' );
+		const style = headerColorStyle( attributes );
 
-		return el(
-			'div',
-			{ className },
+		const text = [
 			showHeading &&
 				el( RichText, {
+					key: 'heading',
 					tagName: attributes.headingLevel === 3 ? 'h3' : 'h2',
 					className: 'block-section__title',
 					value: attributes.heading,
@@ -150,12 +239,70 @@
 				} ),
 			showDescription &&
 				el( RichText, {
+					key: 'description',
 					tagName: 'p',
 					className: 'block-section__desc',
 					value: attributes.description,
 					onChange: ( value ) => setAttributes( { description: value } ),
 					placeholder: __( 'Mô tả section…', 'puppy' ),
 					allowedFormats: [ 'core/bold', 'core/italic', 'core/link' ],
+				} ),
+		];
+
+		if ( ! showLink ) {
+			return el( 'div', { className, style }, text );
+		}
+
+		return el(
+			'div',
+			{ className, style },
+			el( 'div', { className: 'block-section__header-main' }, text ),
+			el(
+				'span',
+				{ className: 'link-cta block-section__link' + ( attributes.linkColor ? ' block-section__link--custom' : '' ) },
+				el( RichText, {
+					tagName: 'span',
+					value: attributes.linkText,
+					onChange: ( value ) => setAttributes( { linkText: value } ),
+					placeholder: __( 'Text link…', 'puppy' ),
+					allowedFormats: [],
+					withoutInteractiveFormatting: true,
+				} ),
+				arrowIcon( 'link-cta__icon' )
+			)
+		);
+	}
+
+	/**
+	 * Cài đặt link của SectionHeader (showLink, linkUrl, linkNewTab).
+	 * Chỉ block có các attribute này mới gọi.
+	 */
+	function SectionHeaderLinkControls( { attributes, setAttributes } ) {
+		return el(
+			Fragment,
+			null,
+			el( ToggleControl, {
+				label: __( 'Hiện link', 'puppy' ),
+				checked: !! attributes.showLink,
+				onChange: ( value ) => setAttributes( { showLink: value } ),
+				__nextHasNoMarginBottom: true,
+			} ),
+			attributes.showLink &&
+				el( TextControl, {
+					label: __( 'URL link', 'puppy' ),
+					type: 'url',
+					value: attributes.linkUrl || '',
+					onChange: ( value ) => setAttributes( { linkUrl: value } ),
+					help: __( 'Link chỉ hiện trên trang khi có cả text và URL.', 'puppy' ),
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
+				} ),
+			attributes.showLink &&
+				el( ToggleControl, {
+					label: __( 'Mở link trong tab mới', 'puppy' ),
+					checked: !! attributes.linkNewTab,
+					onChange: ( value ) => setAttributes( { linkNewTab: value } ),
+					__nextHasNoMarginBottom: true,
 				} )
 		);
 	}
@@ -208,10 +355,95 @@
 	const sectionStyle = ( attributes ) => ( {
 		'--section-pt': `${ attributes.paddingTop }px`,
 		'--section-pb': `${ attributes.paddingBottom }px`,
-		'--section-bg': `var(--wp--preset--color--${ attributes.backgroundColor })`,
+		// Không có attribute backgroundColor (vd. puppy/section-heading) hoặc `transparent`: nền trong suốt.
+		'--section-bg':
+			attributes.backgroundColor && attributes.backgroundColor !== 'transparent'
+				? `var(--wp--preset--color--${ attributes.backgroundColor })`
+				: 'transparent',
 	} );
 
+	/**
+	 * Danh sách mục text (mảng chuỗi HTML) sửa trực tiếp trên canvas: mỗi mục một RichText;
+	 * khi block được chọn có nút ↑ ↓ / Xóa cạnh từng mục và nút "Thêm mục".
+	 * Markup: <ul|ol class={className}><li class={itemClassName}>…</li></ul> — khớp render.php của block.
+	 */
+	function RichList( {
+		items,
+		onChange,
+		isSelected,
+		tagName = 'ul',
+		className,
+		itemClassName,
+		placeholder,
+		formats = [ 'core/bold', 'core/italic', 'core/link' ],
+		max = 20,
+	} ) {
+		const list = Array.isArray( items ) ? items : [];
+
+		return el(
+			Fragment,
+			null,
+			el(
+				tagName,
+				{ className },
+				list.map( ( item, index ) =>
+					el(
+						'li',
+						{ key: index, className: itemClassName },
+						el( RichText, {
+							tagName: 'span',
+							value: item,
+							onChange: ( value ) => onChange( replaceAt( list, index, value ) ),
+							placeholder: placeholder || __( 'Nội dung mục…', 'puppy' ),
+							allowedFormats: formats,
+						} ),
+						isSelected &&
+							el(
+								'span',
+								{ className: 'puppy-rich-list__tools' },
+								el( Button, {
+									icon: 'arrow-up-alt2',
+									size: 'small',
+									label: __( 'Lên trước', 'puppy' ),
+									disabled: index === 0,
+									onClick: () => onChange( move( list, index, index - 1 ) ),
+								} ),
+								el( Button, {
+									icon: 'arrow-down-alt2',
+									size: 'small',
+									label: __( 'Ra sau', 'puppy' ),
+									disabled: index === list.length - 1,
+									onClick: () => onChange( move( list, index, index + 1 ) ),
+								} ),
+								el( Button, {
+									icon: 'trash',
+									size: 'small',
+									isDestructive: true,
+									label: __( 'Xóa mục', 'puppy' ),
+									onClick: () => onChange( removeAt( list, index ) ),
+								} )
+							)
+					)
+				)
+			),
+			isSelected &&
+				list.length < max &&
+				el(
+					Button,
+					{
+						className: 'puppy-rich-list__add',
+						variant: 'tertiary',
+						size: 'small',
+						icon: 'plus',
+						onClick: () => onChange( [ ...list, '' ] ),
+					},
+					__( 'Thêm mục', 'puppy' )
+				)
+		);
+	}
+
 	window.puppyBlockEditor = {
+		RichList,
 		updateAt,
 		replaceAt,
 		removeAt,
@@ -222,5 +454,9 @@
 		sectionStyle,
 		SectionHeader,
 		SectionHeaderControls,
+		SectionHeaderLinkControls,
+		SectionHeaderColorControls,
+		PaletteColorControl,
+		colorVars,
 	};
 } )( window.wp );

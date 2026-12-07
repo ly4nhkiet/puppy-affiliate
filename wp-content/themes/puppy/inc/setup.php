@@ -127,5 +127,18 @@ function puppy_widgets_init() {
 			'after_title'   => '</h2>',
 		)
 	);
+
+	// Cột phải của bài viết đơn, dưới mục lục (template-parts/post/single-body.php).
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Sidebar bài viết', 'puppy' ),
+			'id'            => 'sidebar-post',
+			'description'   => esc_html__( 'Cột phải của bài viết, dưới mục lục “On This Page”. Dùng block Puppy Promo Card cho card quảng bá khóa học.', 'puppy' ),
+			'before_widget' => '<div id="%1$s" class="post-widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h2 class="post-widget__title">',
+			'after_title'   => '</h2>',
+		)
+	);
 }
 add_action( 'widgets_init', 'puppy_widgets_init' );

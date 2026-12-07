@@ -2,7 +2,9 @@
  * Block puppy/card-grid — blocks/card-grid/.
  *
  * Lưới thẻ: số thứ tự (Fraunces, brand-green) + tiêu đề + mô tả.
- * Cột: mobile 1 · tablet 2 · desktop theo cài đặt (2/3/4).
+ * Chế độ cột: mobile 1 · tablet 2 · desktop theo cài đặt (2/3/4).
+ * Chế độ hàng (`card-grid__list--rows`): mỗi thẻ một hàng (tiêu đề trên, mô tả dưới), đường kẻ ngang
+ * trên / giữa / dưới các hàng.
  * Đường chia dọc giữa các cột: mỗi thẻ có border-left + padding; danh sách dịch sang trái
  * đúng bằng padding + 1px và khung ngoài overflow: hidden → đường chia của thẻ đầu mỗi hàng
  * bị ẩn, chữ thẳng mép trái container.
@@ -74,31 +76,108 @@
 		min-width: 0;
 	}
 
+	/* Màu chữ tùy chỉnh qua biến trên wrapper (--card-num-color…), không có thì dùng mặc định. */
 	.card-grid__num {
 		@apply text-h2-post;
 
 		display: block;
 		margin-bottom: 0.5rem;
-		color: var(--color-brand-green);
+		color: var(--card-num-color, var(--color-brand-green));
 	}
 
 	.card-grid__title {
 		@apply text-h3;
 
 		margin: 0 0 0.75rem;
-		color: var(--color-ink-primary);
+		color: var(--card-title-color, var(--color-ink-primary));
 	}
 
 	.card-grid__text {
 		@apply text-body;
 
 		margin: 0;
-		color: var(--color-ink-body);
+		color: var(--card-text-color, var(--color-ink-body));
+	}
+
+	/*
+	 * Chế độ hàng: mỗi thẻ một hàng full chiều ngang, tiêu đề trên, mô tả dưới (số thứ tự nếu bật
+	 * nằm trên tiêu đề). Có đường kẻ: kẻ ngang trên hàng đầu, giữa các hàng và dưới hàng cuối.
+	 */
+	.card-grid__list--rows {
+		row-gap: 0;
+
+		@variant md {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0;
+		}
+	}
+
+	/* Khoảng cách trên / dưới mỗi hàng: --card-row-space (attribute rowSpacing, mặc định 24px). */
+	.card-grid__list--rows .card-grid__item {
+		padding-block: var(--card-row-space, 1.5rem);
+	}
+
+	.card-grid__list--rows .card-grid__title {
+		margin-bottom: 0.5rem;
+	}
+
+	/* Đường kẻ ngang giữa các hàng. */
+	.card-grid__list--row-dividers .card-grid__item {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.card-grid__list--row-dividers .card-grid__item:first-child {
+		border-top: 1px solid var(--color-line);
+	}
+
+	/* Hàng đã có đường kẻ dưới hàng cuối: bỏ đường kẻ dưới lưới để không bị 2 đường. */
+	.card-grid--bottom-divider .card-grid__inner:has(.card-grid__list--row-dividers) {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	/*
+	 * Kiểu hàng "bước" (card-grid__list--steps): số thứ tự (text-h3, Fraunces) cột trái, tiêu đề
+	 * text-h4 (Plus Jakarta Sans) + mô tả bên phải; đường kẻ line-soft. Dùng cho timeline trong bài viết.
+	 */
+	.card-grid__list--steps .card-grid__item {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		column-gap: 0.75rem;
+		align-items: baseline;
+
+		@variant md {
+			grid-template-columns: 3.25rem minmax(0, 1fr);
+		}
+	}
+
+	.card-grid__list--steps .card-grid__num {
+		@apply text-h3;
+
+		grid-row: span 2;
+		margin: 0;
+	}
+
+	.card-grid__list--steps .card-grid__title {
+		@apply text-h4;
+
+		margin: 0 0 0.375rem;
+	}
+
+	.card-grid__list--steps .card-grid__title,
+	.card-grid__list--steps .card-grid__text,
+	.card-grid__list--steps .card-grid__tools {
+		grid-column: 2;
+	}
+
+	.card-grid__list--steps.card-grid__list--row-dividers .card-grid__item {
+		border-color: var(--color-line-soft);
 	}
 
 	/* ---------- Chỉ dùng trong editor ---------- */
 
 	.card-grid__tools {
+		grid-column: 1 / -1;
 		display: flex;
 		gap: 0.125rem;
 		margin-top: 0.75rem;

@@ -30,6 +30,7 @@
 			"enum": [
 				"green",
 				"amber",
+				"amber-solid",
 				"neutral",
 				"dark"
 			],

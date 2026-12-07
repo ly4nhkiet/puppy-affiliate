@@ -9,6 +9,11 @@
  * Màu (chỉ dùng token theme): notice--stone (mặc định) | --green | --amber | --neutral | --dark | --danger.
  * Viền: notice--bar (vạch 3px bên trái, mặc định) | notice--outline (viền 1px quanh + vạch trái) | notice--plain (không viền).
  * Khác: notice--rounded (bo 10px), notice--lg (chữ text-body thay cho text-meta).
+ *
+ * Tùy chọn trong .notice__content: tiêu đề phía trên (.notice__title--heading: đậm text-h5 ink-primary,
+ * .notice__title--eyebrow: nhỏ đậm màu nhấn của biến thể) và danh sách ✓ (.notice__list).
+ * Dùng cho "Key Takeaways…" (stone + tiêu đề + danh sách), "The Three-Second Treat Timing Rule"
+ * (amber + tiêu đề eyebrow + nhãn đậm + nội dung).
  */
 
 @layer components {
@@ -100,9 +105,75 @@
 		margin-top: 0.25rem;
 	}
 
+	.notice__content {
+		flex: 1;
+		min-width: 0;
+	}
+
 	.notice__body {
 		min-width: 0;
 		margin: 0;
+	}
+
+	.notice__title {
+		margin: 0 0 0.5rem;
+		color: var(--notice-label);
+	}
+
+	.notice__title--heading {
+		@apply text-h5;
+
+		margin-bottom: 0.75rem;
+	}
+
+	.notice__title--eyebrow {
+		@apply text-meta;
+
+		color: var(--notice-accent);
+		font-weight: 700;
+	}
+
+	.notice--dark .notice__title--eyebrow {
+		color: var(--notice-label);
+	}
+
+	.notice__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.notice__body + .notice__list {
+		margin-top: 0.75rem;
+	}
+
+	.notice__list-item {
+		position: relative;
+		padding-left: 1.5rem;
+	}
+
+	.notice__list-item + .notice__list-item {
+		margin-top: 0.625rem;
+	}
+
+	/* Dấu ✓ màu nhấn (mask SVG, màu lấy từ background-color). */
+	.notice__list-item::before {
+		content: "";
+		position: absolute;
+		top: 0.4em;
+		left: 0;
+		width: 0.875rem;
+		height: 0.875rem;
+		background-color: var(--notice-accent);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3L13 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	.notice__list-item strong {
+		color: var(--notice-label);
+	}
+
+	.notice--lg {
+		padding: 1.375rem 1.5rem;
 	}
 
 	.notice__label {

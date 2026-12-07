@@ -1,0 +1,176 @@
+/*
+ * Block puppy/post-list — bài nổi bật bên trái, danh sách bài bên phải.
+ *
+ * Mobile / tablet: xếp dọc (bài nổi bật trên, danh sách dưới, ngăn bằng đường kẻ).
+ * Desktop (lg): 2 cột, cột phải có đường chia dọc `line` bên trái.
+ * Excerpt cắt 3 dòng (line-clamp) + dấu "…".
+ */
+
+@layer components {
+	.post-list__grid {
+		display: grid;
+		gap: 2rem;
+
+		@variant lg {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			gap: 0;
+		}
+	}
+
+	.post-list--single .post-list__grid {
+		@variant lg {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* ---------- Bài nổi bật ---------- */
+
+	.post-list__featured {
+		min-width: 0;
+
+		@variant lg {
+			padding-right: 2.5rem;
+		}
+	}
+
+	.post-list--single .post-list__featured {
+		max-width: 46rem;
+		padding-right: 0;
+	}
+
+	.post-list__media {
+		display: block;
+		margin-bottom: 1.25rem;
+		overflow: hidden;
+		border-radius: var(--radius-ui);
+		background-color: var(--color-paper-white);
+		aspect-ratio: 16 / 10;
+	}
+
+	.post-list__img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 300ms ease;
+	}
+
+	.post-list__media:hover .post-list__img {
+		transform: scale(1.03);
+	}
+
+	/* ---------- Meta: chuyên mục + thời gian đọc ---------- */
+
+	.post-list__meta {
+		@apply text-meta;
+
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.75rem;
+		row-gap: 0.25rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.post-list__cat {
+		font-weight: 600;
+		color: var(--color-brand-green);
+	}
+
+	.post-list__read {
+		color: color-mix(in oklab, var(--color-ink-body) 80%, transparent);
+	}
+
+	/* ---------- Tiêu đề + excerpt ---------- */
+
+	.post-list__title {
+		@apply text-h3;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+		overflow-wrap: anywhere;
+	}
+
+	.post-list__featured .post-list__title {
+		@apply text-h2-post;
+	}
+
+	.post-list__title a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.post-list__title a:hover {
+		color: var(--color-brand-green);
+	}
+
+	.post-list__title a:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	.post-list__excerpt {
+		@apply text-body;
+
+		display: -webkit-box;
+		margin: 0.625rem 0 0;
+		overflow: hidden;
+		color: var(--color-ink-body);
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+	}
+
+	.post-list__featured .post-list__excerpt {
+		@apply text-lead;
+
+		margin-top: 0.875rem;
+	}
+
+	.post-list__link {
+		margin-top: 1.25rem;
+		max-width: 100%;
+	}
+
+	/* ---------- Danh sách bên phải ---------- */
+
+	.post-list__side {
+		min-width: 0;
+		margin: 0;
+		padding: 1.5rem 0 0;
+		list-style: none;
+		border-top: 1px solid var(--color-line);
+
+		@variant lg {
+			padding: 0 0 0 2rem;
+			border-top: 0;
+			border-left: 1px solid var(--color-line);
+		}
+	}
+
+	.post-list__item {
+		padding-block: 1.5rem;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.post-list__item:first-child {
+		padding-top: 0;
+	}
+
+	.post-list__item:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	/* Editor: cảnh báo + nút lên / xuống / bỏ (chỉ hiện khi soạn). */
+	.post-list__warning {
+		margin: 0 0 1rem;
+	}
+
+	.post-list__tools {
+		display: flex;
+		gap: 0.25rem;
+		margin-bottom: 0.5rem;
+	}
+}

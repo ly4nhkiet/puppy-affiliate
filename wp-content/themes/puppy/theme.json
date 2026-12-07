@@ -37,6 +37,16 @@
 					"slug": "accent-amber",
 					"name": "Accent Amber",
 					"color": "#C87D20"
+				},
+				{
+					"slug": "brand-green-tint",
+					"name": "Brand Green 14%",
+					"color": "#1F5C3E24"
+				},
+				{
+					"slug": "line-soft",
+					"name": "Line Soft",
+					"color": "#E5E3DC"
 				}
 			]
 		},
@@ -158,6 +168,15 @@
 					]
 				}
 			]
+		},
+		"blocks": {
+			"core/group": {
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"units": [ "px", "rem", "%" ]
+				}
+			}
 		},
 		"custom": {
 			"color": {

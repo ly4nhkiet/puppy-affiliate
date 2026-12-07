@@ -19,7 +19,7 @@ $puppy_hero = wp_parse_args(
 		'contentAlign'    => 'left',
 		'paddingTop'      => 68,
 		'paddingBottom'   => 68,
-		'backgroundColor' => 'paper-stone',
+		'backgroundColor' => 'transparent',
 		'headingLevel'    => 1,
 		'showEyebrow'     => true,
 		'showHeading'     => true,
@@ -40,7 +40,7 @@ $puppy_hero = wp_parse_args(
 	)
 );
 
-$puppy_style = puppy_block_section_style( $puppy_hero, 'paper-stone' );
+$puppy_style = puppy_block_section_style( $puppy_hero );
 
 // Button: bỏ button không có text.
 $puppy_buttons = array();

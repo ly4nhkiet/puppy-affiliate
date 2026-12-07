@@ -5,6 +5,8 @@
  * Màu (chọn 1):
  * class="badge"                 → nền brand-green/10, chữ brand-green (mặc định)
  * class="badge badge-highlight" → nền accent-amber/10, viền accent-amber/40, chữ accent-amber
+ * class="badge badge-highlight-solid" → như highlight nhưng nền/viền đặc (trộn với paper-white),
+ *                                      dùng trên nền tối (vd. "Editorial Integrity" trên nền ink)
  * class="badge badge-neutral"   → nền trong suốt, viền line, chữ ink-body
  * class="badge badge-dark"      → nền ink-primary, chữ paper-white
  *
@@ -34,6 +36,13 @@
 	.badge-highlight {
 		background-color: color-mix(in oklab, var(--color-accent-amber) 10%, transparent);
 		border-color: color-mix(in oklab, var(--color-accent-amber) 40%, transparent);
+		color: var(--color-accent-amber);
+	}
+
+	/* Nền tối: nền trong suốt của badge-highlight bị tối theo, nên trộn amber với paper-white. */
+	.badge-highlight-solid {
+		background-color: color-mix(in oklab, var(--color-accent-amber) 10%, var(--color-paper-white));
+		border-color: color-mix(in oklab, var(--color-accent-amber) 40%, var(--color-paper-white));
 		color: var(--color-accent-amber);
 	}
 

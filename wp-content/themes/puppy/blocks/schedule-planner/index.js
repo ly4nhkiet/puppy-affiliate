@@ -148,7 +148,7 @@
 			el(
 				PanelBody,
 				{ title: __( 'Khung & nền', 'puppy' ), initialOpen: false },
-				el( SectionControls, { attributes, setAttributes, defaultBg: 'paper-stone' } )
+				el( SectionControls, { attributes, setAttributes } )
 			),
 			items.length < MAX_ITEMS &&
 				el(

@@ -1,0 +1,192 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/promo-card",
+	"title": "Puppy Promo Card",
+	"category": "puppy",
+	"icon": "megaphone",
+	"description": "Card quảng bá / CTA với 3 kiểu: Card (cột phải bài viết — badge, tiêu đề, mô tả, button full width, ghi chú), Ngang có ảnh (Editor’s Course Match: badge + nhãn phải, ảnh trái, danh sách ✓, 2 button), Banner (nền xanh nhạt vạch trái: tiêu đề, mô tả, button).",
+	"keywords": [
+		"card",
+		"cta",
+		"widget",
+		"sidebar",
+		"promo",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"card",
+				"media",
+				"banner"
+			],
+			"default": "card"
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"badge": {
+			"type": "string",
+			"default": "Structured Video Help"
+		},
+		"badgeVariant": {
+			"type": "string",
+			"enum": [
+				"amber",
+				"green",
+				"neutral"
+			],
+			"default": "amber"
+		},
+		"showEyebrow": {
+			"type": "boolean",
+			"default": false
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "Partner Program Preview"
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": false
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"heading": {
+			"type": "string",
+			"default": "Prefer Watching Real Trainer Demos?"
+		},
+		"headingLevel": {
+			"type": "string",
+			"enum": [
+				"h2",
+				"h3",
+				"h4",
+				"p"
+			],
+			"default": "h3"
+		},
+		"showText": {
+			"type": "boolean",
+			"default": true
+		},
+		"text": {
+			"type": "string",
+			"default": "Compare vetted online puppy courses with step-by-step video lessons on crate comfort, outdoor cues, and biting relief."
+		},
+		"showFeatures": {
+			"type": "boolean",
+			"default": false
+		},
+		"features": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": [
+				"Structured week-by-week video lessons from pickup day through 6 months",
+				"100% fear-free troubleshooting for crate whining & indoor setbacks",
+				"Printable daily household checklists for couples, kids & pet sitters"
+			]
+		},
+		"showButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Explore Vetted Courses"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "#"
+		},
+		"buttonVariant": {
+			"type": "string",
+			"enum": [
+				"primary",
+				"secondary",
+				"white"
+			],
+			"default": "primary"
+		},
+		"buttonNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"buttonSponsored": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSecondary": {
+			"type": "boolean",
+			"default": false
+		},
+		"secondaryText": {
+			"type": "string",
+			"default": "Visit Official Site"
+		},
+		"secondaryUrl": {
+			"type": "string",
+			"default": "#"
+		},
+		"secondaryVariant": {
+			"type": "string",
+			"enum": [
+				"primary",
+				"secondary",
+				"white"
+			],
+			"default": "white"
+		},
+		"secondaryNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"secondarySponsored": {
+			"type": "boolean",
+			"default": false
+		},
+		"showNote": {
+			"type": "boolean",
+			"default": true
+		},
+		"note": {
+			"type": "string",
+			"default": "100% humane, positive-reinforcement picks"
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

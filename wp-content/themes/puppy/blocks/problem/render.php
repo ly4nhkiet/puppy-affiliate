@@ -58,7 +58,7 @@ $puppy_arrow = '<svg class="%s" width="14" height="14" viewBox="0 0 16 16" fill=
 $puppy_wrapper = get_block_wrapper_attributes(
 	array(
 		'class' => implode( ' ', $puppy_classes ),
-		'style' => puppy_block_section_style( $puppy_problem, 'paper-white' ),
+		'style' => puppy_block_section_style( $puppy_problem ),
 	)
 );
 ?>

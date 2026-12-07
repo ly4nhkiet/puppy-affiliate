@@ -198,7 +198,7 @@
 							],
 							onChange: ( value ) => setAttributes( { contentAlign: value } ),
 					  } ),
-				el( shared.SectionControls, { attributes, setAttributes, defaultBg: 'paper-stone' } ),
+				el( shared.SectionControls, { attributes, setAttributes } ),
 				el( SelectControl, {
 					label: __( 'Thẻ tiêu đề', 'puppy' ),
 					help: __( 'Mỗi trang chỉ nên có một H1. Dùng H2 nếu hero không phải phần đầu trang.', 'puppy' ),

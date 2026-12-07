@@ -1,0 +1,147 @@
+/*
+ * Nội dung bài viết (.prose — template-parts/post/single-body.php) + style cho core block dùng trong bài.
+ *
+ * Khoảng cách: đoạn / khối liền nhau cách 22px; heading → đoạn kế tiếp 16px; heading cách khối phía trên 40px.
+ * Block có margin chọn trong editor (inline style) vẫn được ưu tiên.
+ *
+ * core/quote, core/table: WordPress in CSS của core block NGOÀI layer nên các rule đó viết ngoài @layer
+ * với selector đủ mạnh (figure.wp-block-table …) để đè style mặc định.
+ */
+
+@layer components {
+	.prose > * {
+		margin-top: 0;
+		margin-bottom: 1.375rem;
+	}
+
+	.prose > :last-child {
+		margin-bottom: 0;
+	}
+
+	.prose > :is(h2, h3, h4, h5, h6) {
+		margin-top: 2.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.prose > :first-child {
+		margin-top: 0;
+	}
+
+	.prose :is(ul, ol):not([class]) {
+		padding-left: 1.375rem;
+	}
+
+	.prose :is(ul, ol):not([class]) > li + li {
+		margin-top: 0.5rem;
+	}
+
+	.prose a:not([class]) {
+		color: var(--color-brand-green);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.prose a:not([class]):hover {
+		color: var(--color-ink-primary);
+	}
+
+	.prose strong {
+		color: var(--color-ink-primary);
+	}
+}
+
+/* ---------- core/quote: trích dẫn nổi bật ---------- */
+
+blockquote.wp-block-quote {
+	margin-inline: 0;
+	padding: 0.25rem 0 0.25rem 1.5rem;
+	border: 0;
+	border-left: 2px solid var(--color-brand-green);
+}
+
+blockquote.wp-block-quote p {
+	@apply text-h3-post;
+
+	margin: 0;
+	color: var(--color-ink-primary);
+	font-style: italic;
+}
+
+blockquote.wp-block-quote p + p {
+	margin-top: 0.75rem;
+}
+
+blockquote.wp-block-quote cite {
+	@apply text-meta;
+
+	display: block;
+	margin-top: 1rem;
+	color: color-mix(in oklab, var(--color-ink-body) 80%, var(--color-paper-white));
+	font-style: normal;
+}
+
+blockquote.wp-block-quote cite::before {
+	content: "— ";
+}
+
+/* ---------- core/table: bảng dữ liệu ---------- */
+
+figure.wp-block-table {
+	overflow-x: auto;
+	margin-inline: 0;
+	border: 1px solid var(--color-line-soft);
+	border-radius: 0.875rem;
+	background-color: var(--color-paper-white);
+}
+
+figure.wp-block-table table {
+	@apply text-body;
+
+	width: 100%;
+	min-width: 32rem;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+}
+
+figure.wp-block-table :is(th, td) {
+	padding: 1rem;
+	border: 0;
+	border-top: 1px solid var(--color-line-soft);
+	text-align: left;
+	vertical-align: top;
+}
+
+figure.wp-block-table thead {
+	border: 0;
+}
+
+figure.wp-block-table thead th,
+figure.wp-block-table tr:first-child > :is(th, td) {
+	border-top: 0;
+}
+
+figure.wp-block-table thead th {
+	@apply text-h6;
+
+	background-color: var(--color-paper-stone);
+	color: var(--color-ink-primary);
+	vertical-align: middle;
+}
+
+figure.wp-block-table tbody td:first-child {
+	color: var(--color-ink-primary);
+	font-weight: 600;
+}
+
+figure.wp-block-table tfoot {
+	border: 0;
+}
+
+figure.wp-block-table figcaption {
+	@apply text-meta;
+
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-top: 1px solid var(--color-line-soft);
+}

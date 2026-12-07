@@ -1,0 +1,166 @@
+/*
+ * Site footer — footer.php, template-parts/footer/site-footer.php, inc/footer.php.
+ *
+ * Nền ink-primary, chữ sáng (paper-white pha trong suốt theo cấp độ), đường kẻ paper-white 12%.
+ * Bố cục: mobile xếp dọc · md 2 cột (brand chiếm cả hàng) · lg brand + tối đa 3 cột menu.
+ */
+
+@layer components {
+	.site-footer {
+		--footer-text: color-mix(in oklab, var(--color-paper-white) 72%, transparent);
+		--footer-muted: color-mix(in oklab, var(--color-paper-white) 58%, transparent);
+		--footer-line: color-mix(in oklab, var(--color-paper-white) 12%, transparent);
+
+		background-color: var(--color-ink-primary);
+		color: var(--footer-text);
+	}
+
+	.site-footer p {
+		margin: 0;
+	}
+
+	.site-footer a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+
+	.site-footer a:hover {
+		color: var(--color-paper-white);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.site-footer a:focus-visible {
+		outline: 2px solid var(--color-paper-white);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
+	/* ---------- Affiliate Disclosure ---------- */
+
+	.site-footer__disclosure {
+		@apply text-meta;
+
+		padding-block: 2.5rem 1.75rem;
+		border-bottom: 1px solid var(--footer-line);
+
+		@variant lg {
+			padding-top: 3.5rem;
+		}
+	}
+
+	.site-footer__disclosure strong,
+	.site-footer__disclosure b {
+		font-weight: 700;
+		color: var(--color-paper-white);
+	}
+
+	.site-footer__disclosure a {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	/* ---------- Logo + mô tả + cột menu ---------- */
+
+	.site-footer__main {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
+		padding-block: 2.5rem;
+
+		@variant md {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 2rem;
+		}
+
+		@variant lg {
+			grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+			padding-block: 2.25rem 3rem;
+		}
+	}
+
+	/* Không có Affiliate Disclosure: khoảng trên rộng như thiết kế. */
+	.site-footer__main:first-child {
+		@variant lg {
+			padding-top: 3.5rem;
+		}
+	}
+
+	.site-footer__brand {
+		min-width: 0;
+
+		@variant md {
+			grid-column: 1 / -1;
+		}
+
+		@variant lg {
+			grid-column: auto;
+			padding-right: 1rem;
+		}
+	}
+
+	.site-footer__logo {
+		display: inline-block;
+		max-width: 100%;
+	}
+
+	.site-footer__logo img {
+		display: block;
+		width: auto;
+		height: auto;
+		max-height: 1.75rem;
+		max-width: 100%;
+	}
+
+	.site-footer .site-footer__desc {
+		@apply text-body;
+
+		margin-top: 1rem;
+		max-width: 24rem;
+	}
+
+	.site-footer__col {
+		min-width: 0;
+	}
+
+	.site-footer__title {
+		@apply text-h6;
+
+		margin: 0 0 0.875rem;
+		color: var(--color-paper-white);
+	}
+
+	.site-footer__links {
+		display: grid;
+		gap: 0.625rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.site-footer__links a {
+		@apply text-body;
+
+		display: inline-block;
+		overflow-wrap: anywhere;
+	}
+
+	.site-footer__links .current-menu-item > a {
+		color: var(--color-paper-white);
+	}
+
+	/* ---------- Dòng cuối ---------- */
+
+	.site-footer__bottom {
+		@apply text-meta;
+
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-block: 1.5rem 2rem;
+		border-top: 1px solid var(--footer-line);
+		color: var(--footer-muted);
+	}
+}

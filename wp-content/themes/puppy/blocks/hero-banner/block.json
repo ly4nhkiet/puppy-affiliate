@@ -18,7 +18,7 @@
 		"contentAlign": { "type": "string", "enum": [ "left", "center" ], "default": "left" },
 		"paddingTop": { "type": "number", "default": 68 },
 		"paddingBottom": { "type": "number", "default": 68 },
-		"backgroundColor": { "type": "string", "default": "paper-stone" },
+		"backgroundColor": { "type": "string", "default": "transparent" },
 		"headingLevel": { "type": "number", "default": 1 },
 
 		"showEyebrow": { "type": "boolean", "default": true },

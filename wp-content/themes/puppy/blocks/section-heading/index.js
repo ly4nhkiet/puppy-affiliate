@@ -3,6 +3,7 @@
  *
  * Tiêu đề + mô tả dùng component chung puppyBlockEditor.SectionHeader (blocks/shared/editor.js),
  * khớp template-parts/components/section-header.php.
+ * Không có nền (trong suốt); màu chữ tiêu đề / mô tả / link chọn từ palette (lưu slug).
  */
 ( function ( wp ) {
 	const { registerBlockType } = wp.blocks;
@@ -10,7 +11,14 @@
 	const { __ } = wp.i18n;
 	const { useBlockProps, InspectorControls } = wp.blockEditor;
 	const { PanelBody } = wp.components;
-	const { SectionControls, sectionStyle, SectionHeader, SectionHeaderControls } = window.puppyBlockEditor;
+	const {
+		SectionControls,
+		sectionStyle,
+		SectionHeader,
+		SectionHeaderControls,
+		SectionHeaderLinkControls,
+		SectionHeaderColorControls,
+	} = window.puppyBlockEditor;
 
 	function Edit( { attributes, setAttributes } ) {
 		const blockProps = useBlockProps( {
@@ -31,8 +39,18 @@
 				),
 				el(
 					PanelBody,
-					{ title: __( 'Khung & nền', 'puppy' ), initialOpen: false },
-					el( SectionControls, { attributes, setAttributes, defaultBg: 'paper-white' } )
+					{ title: __( 'Link', 'puppy' ) },
+					el( SectionHeaderLinkControls, { attributes, setAttributes } )
+				),
+				el(
+					PanelBody,
+					{ title: __( 'Màu chữ', 'puppy' ), initialOpen: false },
+					el( SectionHeaderColorControls, { attributes, setAttributes } )
+				),
+				el(
+					PanelBody,
+					{ title: __( 'Khoảng cách', 'puppy' ), initialOpen: false },
+					el( SectionControls, { attributes, setAttributes, background: false } )
 				)
 			),
 			el(

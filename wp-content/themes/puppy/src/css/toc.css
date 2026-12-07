@@ -1,0 +1,150 @@
+/*
+ * Mục lục bài viết — component template-parts/components/toc.php, JS src/js/components/toc.js.
+ *
+ * Desktop (lg): tiêu đề + danh sách luôn hiện, vạch line-soft bên trái; mục đang đọc
+ * (aria-current="location") chữ brand-green + vạch 2px brand-green.
+ * Dưới lg (khi JS đã gắn .is-collapsible): khung viền, tiêu đề là nút mở / đóng danh sách.
+ * Không có JS: danh sách luôn hiện, không có nút.
+ */
+
+@layer base {
+	@media (prefers-reduced-motion: no-preference) {
+		html:has([data-toc]) {
+			scroll-behavior: smooth;
+		}
+	}
+}
+
+@layer components {
+	.toc {
+		--toc-muted: color-mix(in oklab, var(--color-ink-body) 80%, var(--color-paper-white));
+	}
+
+	.toc__title {
+		@apply text-h6;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+	}
+
+	/* Nút mở / đóng chỉ dùng dưới lg khi có JS. */
+	.toc__toggle {
+		display: none;
+	}
+
+	.toc__list {
+		margin: 0.875rem 0 0;
+		padding: 0;
+		border-left: 1px solid var(--color-line-soft);
+		list-style: none;
+	}
+
+	.toc__link {
+		@apply text-meta;
+
+		display: block;
+		margin-left: -1px;
+		padding: 0.375rem 0 0.375rem 0.875rem;
+		border-left: 2px solid transparent;
+		color: var(--toc-muted);
+		text-decoration: none;
+		transition: color 150ms ease, border-color 150ms ease;
+	}
+
+	.toc__item--depth-1 .toc__link {
+		padding-left: 1.75rem;
+	}
+
+	.toc__item--depth-2 .toc__link {
+		padding-left: 2.625rem;
+	}
+
+	.toc__link:hover {
+		color: var(--color-ink-primary);
+	}
+
+	.toc__link:focus-visible {
+		border-radius: 0.125rem;
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	.toc__link[aria-current="location"] {
+		border-left-color: var(--color-brand-green);
+		color: var(--color-brand-green);
+		font-weight: 500;
+	}
+
+	/* ---------- Dưới lg: khung thu gọn ---------- */
+
+	.toc.is-collapsible {
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-ui);
+		background-color: var(--color-paper-white);
+	}
+
+	.toc.is-collapsible .toc__heading {
+		display: none;
+	}
+
+	.toc.is-collapsible .toc__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		width: 100%;
+		min-height: 2.875rem;
+		padding: 0.625rem 1rem;
+		border: 0;
+		border-radius: var(--radius-ui);
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.toc.is-collapsible .toc__toggle:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	.toc__chevron {
+		flex-shrink: 0;
+		transition: transform 150ms ease;
+	}
+
+	.toc__toggle[aria-expanded="true"] .toc__chevron {
+		transform: rotate(180deg);
+	}
+
+	.toc.is-collapsible .toc__list {
+		margin: 0 1rem 1rem;
+	}
+
+	.toc.is-collapsible:not(.is-open) .toc__list {
+		display: none;
+	}
+
+	@variant lg {
+		.toc.is-collapsible {
+			border: 0;
+			border-radius: 0;
+			background: none;
+		}
+
+		.toc.is-collapsible .toc__heading {
+			display: inline;
+		}
+
+		.toc.is-collapsible .toc__toggle {
+			display: none;
+		}
+
+		.toc.is-collapsible .toc__list,
+		.toc.is-collapsible:not(.is-open) .toc__list {
+			display: block;
+			margin: 0.875rem 0 0;
+		}
+	}
+}

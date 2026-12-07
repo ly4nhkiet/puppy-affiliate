@@ -1,0 +1,99 @@
+/*
+ * Thân bài viết đơn — template-parts/post/single-body.php.
+ *
+ * Dưới lg: 1 cột — mục lục (thu gọn) → nội dung → widget (aside dùng display: contents để sắp thứ tự).
+ * Từ lg: nội dung tối đa 42rem bên trái, cột phải 18rem dính khi cuộn (dưới header sticky).
+ */
+
+@layer components {
+	.post-body {
+		--post-sticky-top: calc(var(--wp-admin--admin-bar--height, 0px) + 6rem);
+
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 2rem;
+		padding-block: 2rem 3.5rem;
+	}
+
+	.post-body__main {
+		min-width: 0;
+		max-width: 42rem;
+	}
+
+	.post-body__aside {
+		display: contents;
+	}
+
+	.post-body__toc {
+		order: -1;
+	}
+
+	.post-body__widgets {
+		order: 1;
+	}
+
+	/* Điểm neo của mục lục không bị header sticky che. */
+	.post-body__content :is(h2, h3, h4)[id] {
+		scroll-margin-top: var(--post-sticky-top);
+	}
+
+	.post-body__media {
+		margin: 0 0 2rem;
+	}
+
+	.post-body__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-ui);
+	}
+
+	.post-body__caption {
+		@apply text-meta;
+
+		margin-top: 0.75rem;
+		color: color-mix(in oklab, var(--color-ink-body) 80%, var(--color-paper-white));
+	}
+
+	/* Widget trong "Sidebar bài viết". */
+	.post-widget + .post-widget {
+		margin-top: 1.5rem;
+	}
+
+	.post-widget__title {
+		@apply text-h6;
+
+		margin: 0 0 0.75rem;
+		color: var(--color-ink-primary);
+	}
+
+	@variant lg {
+		.post-body {
+			padding-block: 3rem 5rem;
+		}
+
+		.post-body--has-aside {
+			grid-template-columns: minmax(0, 42rem) 18rem;
+			justify-content: space-between;
+			column-gap: 3rem;
+		}
+
+		.post-body__main {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.post-body__aside {
+			position: sticky;
+			top: var(--post-sticky-top);
+			display: block;
+			grid-column: 2;
+			grid-row: 1;
+			align-self: start;
+		}
+
+		.post-body__toc + .post-body__widgets {
+			margin-top: 2rem;
+		}
+	}
+}
