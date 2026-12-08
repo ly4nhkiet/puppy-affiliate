@@ -15,8 +15,20 @@
 	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
 	const { PanelBody, ToggleControl, SelectControl, RangeControl, Button } = wp.components;
 
-	const { updateAt, removeAt, move, Choice, SectionControls, sectionStyle, colorVars, PaletteColorControl } =
-		window.puppyBlockEditor;
+	const {
+		updateAt,
+		removeAt,
+		move,
+		Choice,
+		SectionControls,
+		sectionStyle,
+		colorVars,
+		PaletteColorControl,
+		RichListPanel,
+		iconSvg,
+		iconOptions,
+		ImagePicker,
+	} = window.puppyBlockEditor;
 
 	// Khớp $puppy_color_vars trong render.php.
 	const COLOR_VARS = {
@@ -34,8 +46,19 @@
 		const TitleTag = attributes.titleLevel === 4 ? 'h4' : 'h3';
 
 		const rows = attributes.layout === 'rows';
+		// Khớp $puppy_style trong render.php: kiểu thẻ chỉ áp dụng cho chế độ cột.
+		const cardStyle = ! rows && [ 'boxed', 'bordered', 'facts' ].includes( attributes.cardStyle ) ? attributes.cardStyle : 'plain';
+		const plain = cardStyle === 'plain';
+		const showImage = attributes.showImage && ! rows;
 		const blockProps = useBlockProps( {
-			className: 'block-section card-grid' + ( attributes.showBottomDivider ? ' card-grid--bottom-divider' : '' ),
+			className: [
+				'block-section card-grid',
+				plain && attributes.showBottomDivider ? 'card-grid--bottom-divider' : '',
+				plain ? '' : `card-grid--style-${ cardStyle }`,
+				attributes.cardSize === 'compact' ? 'card-grid--compact' : '',
+			]
+				.filter( Boolean )
+				.join( ' ' ),
 			style: {
 				...sectionStyle( attributes ),
 				...colorVars( attributes, COLOR_VARS ),
@@ -54,7 +77,7 @@
 				: [
 						'card-grid__list',
 						`card-grid__list--cols-${ attributes.columns }`,
-						attributes.showDividers ? 'card-grid__list--dividers' : '',
+						plain && attributes.showDividers ? 'card-grid__list--dividers' : '',
 				  ]
 		)
 			.filter( Boolean )
@@ -119,9 +142,35 @@
 						__next40pxDefaultSize: true,
 						__nextHasNoMarginBottom: true,
 					} ),
+				! rows &&
+					el( SelectControl, {
+						label: __( 'Kiểu thẻ', 'puppy' ),
+						value: cardStyle,
+						options: [
+							{ label: __( 'Đường chia dọc (mặc định)', 'puppy' ), value: 'plain' },
+							{ label: __( 'Hộp riêng (nền paper-stone)', 'puppy' ), value: 'boxed' },
+							{ label: __( 'Lưới kẻ ô', 'puppy' ), value: 'bordered' },
+							{ label: __( 'Bảng thông số (nhãn + giá trị đậm)', 'puppy' ), value: 'facts' },
+						],
+						onChange: ( value ) => setAttributes( { cardStyle: value } ),
+						__next40pxDefaultSize: true,
+						__nextHasNoMarginBottom: true,
+					} ),
+				! rows &&
+					cardStyle !== 'facts' &&
+					el( ToggleControl, {
+						label: __( 'Cỡ chữ gọn', 'puppy' ),
+						help: __( 'Tiêu đề nhỏ, mô tả text-meta màu nhạt (thẻ có ảnh, lưới tính năng).', 'puppy' ),
+						checked: attributes.cardSize === 'compact',
+						onChange: ( value ) => setAttributes( { cardSize: value ? 'compact' : 'default' } ),
+						__nextHasNoMarginBottom: true,
+					} ),
 				toggle( 'showNumber', __( 'Hiện số thứ tự (01, 02…)', 'puppy' ) ),
-				toggle( 'showDividers', rows ? __( 'Đường kẻ giữa các hàng', 'puppy' ) : __( 'Đường chia giữa các cột', 'puppy' ) ),
-				toggle( 'showBottomDivider', __( 'Đường kẻ dưới lưới', 'puppy' ) ),
+				toggle( 'showIcon', __( 'Hiện icon (chọn ở panel “Icon & ảnh”)', 'puppy' ) ),
+				! rows && toggle( 'showImage', __( 'Hiện ảnh đầu thẻ', 'puppy' ) ),
+				( plain || rows ) &&
+					toggle( 'showDividers', rows ? __( 'Đường kẻ giữa các hàng', 'puppy' ) : __( 'Đường chia giữa các cột', 'puppy' ) ),
+				plain && toggle( 'showBottomDivider', __( 'Đường kẻ dưới lưới', 'puppy' ) ),
 				el( SelectControl, {
 					label: __( 'Thẻ tiêu đề', 'puppy' ),
 					value: String( attributes.titleLevel ),
@@ -160,12 +209,31 @@
 				{ title: __( 'Khung & nền', 'puppy' ), initialOpen: false },
 				el( SectionControls, { attributes, setAttributes } )
 			),
-			items.length < MAX_ITEMS &&
+			attributes.showIcon &&
 				el(
 					PanelBody,
-					{ title: __( 'Thẻ', 'puppy' ), initialOpen: false },
-					el( Button, { variant: 'secondary', icon: 'plus', onClick: addItem }, __( 'Thêm thẻ', 'puppy' ) )
-				)
+					{ title: __( 'Icon & ảnh', 'puppy' ), initialOpen: false },
+					items.map( ( item, index ) =>
+						el( SelectControl, {
+							key: index,
+							label: `${ index + 1 }. ${ String( item.title || '' ).replace( /<[^>]*>/g, '' ) || __( '(chưa có tiêu đề)', 'puppy' ) }`,
+							value: item.icon || '',
+							options: iconOptions(),
+							onChange: ( value ) => setItems( updateAt( items, index, { icon: value } ) ),
+							__next40pxDefaultSize: true,
+							__nextHasNoMarginBottom: true,
+						} )
+					)
+				),
+			el( RichListPanel, {
+				title: __( 'Thẻ', 'puppy' ),
+				items,
+				onChange: setItems,
+				max: MAX_ITEMS,
+				getLabel: ( item ) => item.title || item.text,
+				newItem: { title: '', text: '' },
+				addLabel: __( 'Thêm thẻ', 'puppy' ),
+			} )
 		);
 
 		const list = el(
@@ -174,7 +242,25 @@
 			items.map( ( item, index ) =>
 				el(
 					'li',
-					{ key: index, className: 'card-grid__item' },
+					{
+						key: index,
+						className: 'card-grid__item' + ( attributes.showIcon && iconSvg( item.icon ) ? ' card-grid__item--has-icon' : '' ),
+					},
+					showImage &&
+						el(
+							'div',
+							{ className: 'card-grid__media' },
+							el( ImagePicker, {
+								item,
+								isSelected,
+								imgClassName: 'card-grid__image',
+								placeholderClassName: 'card-grid__placeholder',
+								onChange: ( patch ) => setItems( updateAt( items, index, patch ) ),
+							} )
+						),
+					attributes.showIcon &&
+						iconSvg( item.icon ) &&
+						el( 'span', { className: 'card-grid__icon' }, iconSvg( item.icon ) ),
 					attributes.showNumber && el( 'span', { className: 'card-grid__num', 'aria-hidden': true }, pad( index + 1 ) ),
 					el( RichText, {
 						tagName: TitleTag,

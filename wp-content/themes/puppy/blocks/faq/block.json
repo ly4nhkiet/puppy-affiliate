@@ -5,14 +5,17 @@
 	"title": "Puppy FAQs",
 	"category": "puppy",
 	"icon": "editor-help",
-	"description": "Danh sách câu hỏi thường gặp dạng accordion (bấm để mở / đóng câu trả lời), đường kẻ giữa các câu, kèm dữ liệu FAQPage (schema.org) cho Google.",
+	"description": "Danh sách câu hỏi thường gặp dạng accordion (bấm để mở / đóng câu trả lời). Kiểu mặc định (đường kẻ, icon tròn) hoặc khung viền (danh sách module / chương: nhãn \"Module 01\" trước tiêu đề). Kèm dữ liệu FAQPage (schema.org) cho Google.",
 	"keywords": [
 		"faq",
 		"faqs",
 		"accordion",
 		"question",
 		"câu hỏi",
-		"puppy"
+		"puppy",
+		"module",
+		"curriculum",
+		"accordion"
 	],
 	"textdomain": "puppy",
 	"supports": {
@@ -20,6 +23,18 @@
 		"anchor": true
 	},
 	"attributes": {
+		"variant": {
+			"type": "string",
+			"enum": [
+				"default",
+				"boxed"
+			],
+			"default": "default"
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": false
+		},
 		"openFirst": {
 			"type": "boolean",
 			"default": true

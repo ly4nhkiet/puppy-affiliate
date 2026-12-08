@@ -1,0 +1,30 @@
+/*
+ * Cuối bài viết — template-parts/post/related.php + CTA (inc/post-related.php).
+ *
+ * .post-related: nền paper-stone tràn màn hình, kẻ trên line-soft; header (section-header) rộng hết,
+ * đường kẻ line-soft dưới header; thẻ bài = block puppy/post-list kiểu lưới (padding 0).
+ * .post-cta: bọc Synced Pattern — Group dạng <section> trong pattern tự tràn màn hình (block-section).
+ */
+
+@layer components {
+	.post-related {
+		padding-block: 3.5rem;
+		border-top: 1px solid var(--color-line-soft);
+		background-color: var(--color-paper-stone);
+
+		@variant lg {
+			padding-block: 4.5rem;
+		}
+	}
+
+	.post-related .post-related__header {
+		max-width: none;
+		margin-bottom: 2rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.post-related__header .block-section__header-main {
+		max-width: 33rem;
+	}
+}

@@ -5,7 +5,7 @@
 	"title": "Puppy Section Heading",
 	"category": "puppy",
 	"icon": "heading",
-	"description": "Tiêu đề + mô tả đầu section, đặt phía trên bất kỳ block nào. Dùng chung giao diện với tiêu đề trong các block Puppy.",
+	"description": "Eyebrow + tiêu đề + mô tả đầu section, đặt phía trên bất kỳ block nào. Tùy chọn cỡ tiêu đề nhỏ (trong cột nội dung), rộng theo cột, đường kẻ phía trên. Dùng chung giao diện với tiêu đề trong các block Puppy.",
 	"keywords": [
 		"heading",
 		"title",
@@ -38,6 +38,14 @@
 				"center"
 			],
 			"default": "left"
+		},
+		"showEyebrow": {
+			"type": "boolean",
+			"default": false
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "01 • Section Label"
 		},
 		"showHeading": {
 			"type": "boolean",
@@ -82,6 +90,22 @@
 		"linkColor": {
 			"type": "string",
 			"default": ""
+		},
+		"headingSize": {
+			"type": "string",
+			"enum": [
+				"default",
+				"sm"
+			],
+			"default": "default"
+		},
+		"wide": {
+			"type": "boolean",
+			"default": false
+		},
+		"showDivider": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"example": {

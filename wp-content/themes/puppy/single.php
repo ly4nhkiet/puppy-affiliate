@@ -1,7 +1,8 @@
 <?php
 /**
  * Bài viết đơn: header (template-parts/post/single-header.php) + thân bài 2 cột
- * (template-parts/post/single-body.php: nội dung bên trái; mục lục + widget area "Sidebar bài viết" bên phải).
+ * (template-parts/post/single-body.php: nội dung bên trái; mục lục + widget area "Sidebar bài viết" bên phải)
+ * + bài liên quan + CTA (inc/post-related.php). Không có link bài trước / bài sau.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#single-post
  *
@@ -52,4 +53,8 @@ get_template_part( 'template-parts/post/single-header', null, puppy_get_post_hea
 	</main><!-- #main -->
 
 <?php
+// Cuối bài: bài liên quan + CTA (inc/post-related.php).
+puppy_render_related_posts( get_queried_object_id() );
+puppy_render_post_cta( get_queried_object_id() );
+
 get_footer();

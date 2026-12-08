@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/breadcrumb",
+	"title": "Puppy Breadcrumb",
+	"category": "puppy",
+	"icon": "admin-links",
+	"description": "Breadcrumb tự động theo trang đang xem: Home / trang cha / trang hiện tại.",
+	"keywords": [
+		"breadcrumb",
+		"đường dẫn",
+		"navigation",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"multiple": false,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"homeLabel": {
+			"type": "string",
+			"default": "Home"
+		},
+		"align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			],
+			"default": "left"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/package-options",
+	"title": "Puppy Package Options",
+	"category": "puppy",
+	"icon": "products",
+	"description": "Các gói / lựa chọn đăng ký (Option 1, Option 2…) trong một khung nền paper-stone: mỗi gói có nhãn, tên, danh sách quyền lợi; gói nổi bật viền xanh + nhãn badge. Bên dưới: ghi chú (nhãn đậm + nội dung) và button đến trang checkout.",
+	"keywords": [ "package", "pricing", "plan", "option", "checkout", "gói", "puppy" ],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"attributes": {
+		"titleTag": { "type": "string", "enum": [ "h3", "h4", "p" ], "default": "h3" },
+		"options": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"label": "Option 1 • Self-Study",
+					"title": "Core Video Curriculum",
+					"features": [ "Full access to all 6 home-training modules", "Printable potty, crate & nap fridge checklists" ],
+					"highlight": false
+				},
+				{
+					"label": "Option 2 • Guided Support",
+					"title": "Curriculum + Trainer Q&A",
+					"features": [ "Everything in the Core Video Curriculum", "Scheduled trainer Q&A office hours" ],
+					"highlight": true
+				}
+			]
+		},
+		"showNote": { "type": "boolean", "default": true },
+		"note": {
+			"type": "string",
+			"default": "<strong>Direct Provider Checkout:</strong> View current tuition, seasonal bundles, and official refund policy terms directly on the provider’s enrollment page before purchasing."
+		},
+		"showButton": { "type": "boolean", "default": true },
+		"buttonText": { "type": "string", "default": "See Current Price & Enroll on Official Site" },
+		"buttonUrl": { "type": "string", "default": "#" },
+		"buttonVariant": { "type": "string", "enum": [ "primary", "secondary", "white" ], "default": "primary" },
+		"buttonArrow": { "type": "boolean", "default": true },
+		"buttonNewTab": { "type": "boolean", "default": true },
+		"buttonSponsored": { "type": "boolean", "default": true }
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

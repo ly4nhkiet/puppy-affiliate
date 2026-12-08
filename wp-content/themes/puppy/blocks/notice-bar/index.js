@@ -6,19 +6,19 @@
  *
  * - Sửa tiêu đề, nhãn, nội dung, các mục danh sách ✓ trực tiếp trên canvas.
  * - Sidebar: màu (token theme), kiểu viền, bo góc, cỡ chữ, icon; ẩn/hiện tiêu đề / nhãn / nội dung / danh sách;
- *   kiểu tiêu đề (đậm hoặc eyebrow màu nhấn) + thẻ HTML.
+ *   kiểu tiêu đề (đậm hoặc eyebrow màu nhấn) + thẻ HTML; button tùy chọn (link, loại, cỡ, tab mới, sponsored).
  */
 ( function ( wp ) {
 	const { registerBlockType } = wp.blocks;
 	const { createElement: el, Fragment } = wp.element;
 	const { __ } = wp.i18n;
 	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
-	const { PanelBody, ToggleControl, SelectControl } = wp.components;
+	const { PanelBody, ToggleControl, SelectControl, TextControl } = wp.components;
 
-	const { Choice, RichList } = window.puppyBlockEditor;
+	const { Choice, RichList, RichListPanel, LinkListPanel, arrowIcon } = window.puppyBlockEditor;
 
 	const VARIANTS = [ 'stone', 'green', 'amber', 'neutral', 'dark', 'danger' ];
-	const BORDERS = [ 'bar', 'outline', 'plain' ];
+	const BORDERS = [ 'bar', 'outline', 'box', 'plain' ];
 
 	const infoIcon = () =>
 		el(
@@ -85,15 +85,18 @@
 					__next40pxDefaultSize: true,
 					__nextHasNoMarginBottom: true,
 				} ),
-				el( Choice, {
+				el( SelectControl, {
 					label: __( 'Viền', 'puppy' ),
 					value: border,
 					options: [
 						{ label: __( 'Vạch trái', 'puppy' ), value: 'bar' },
-						{ label: __( 'Viền quanh', 'puppy' ), value: 'outline' },
-						{ label: __( 'Không', 'puppy' ), value: 'plain' },
+						{ label: __( 'Viền quanh + vạch trái', 'puppy' ), value: 'outline' },
+						{ label: __( 'Khung đều (không vạch)', 'puppy' ), value: 'box' },
+						{ label: __( 'Không viền', 'puppy' ), value: 'plain' },
 					],
 					onChange: ( value ) => setAttributes( { border: value } ),
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
 				} ),
 				el( Choice, {
 					label: __( 'Cỡ chữ', 'puppy' ),
@@ -133,8 +136,62 @@
 						__nextHasNoMarginBottom: true,
 					} ),
 				toggle( 'showText', __( 'Nhãn + nội dung', 'puppy' ) ),
-				toggle( 'showList', __( 'Danh sách ✓', 'puppy' ) )
-			)
+				toggle( 'showList', __( 'Danh sách ✓', 'puppy' ) ),
+				toggle( 'showLinks', __( 'Hàng link CTA (→)', 'puppy' ) ),
+				toggle( 'showButton', __( 'Button', 'puppy' ) )
+			),
+			attributes.showButton &&
+				el(
+					PanelBody,
+					{ title: __( 'Button', 'puppy' ) },
+					el( TextControl, {
+						label: __( 'Link (URL)', 'puppy' ),
+						type: 'url',
+						value: attributes.buttonUrl || '',
+						onChange: ( value ) => setAttributes( { buttonUrl: value } ),
+						help: ! String( attributes.buttonUrl || '' ).trim() ? __( 'Chưa có link — button sẽ không hiện trên trang.', 'puppy' ) : undefined,
+						__next40pxDefaultSize: true,
+						__nextHasNoMarginBottom: true,
+					} ),
+					el( SelectControl, {
+						label: __( 'Loại', 'puppy' ),
+						value: attributes.buttonVariant,
+						options: [
+							{ label: __( 'Primary — nền xanh', 'puppy' ), value: 'primary' },
+							{ label: __( 'Secondary — viền, nền trong suốt', 'puppy' ), value: 'secondary' },
+							{ label: __( 'Trắng — viền, nền trắng', 'puppy' ), value: 'white' },
+						],
+						onChange: ( value ) => setAttributes( { buttonVariant: value } ),
+						__next40pxDefaultSize: true,
+						__nextHasNoMarginBottom: true,
+					} ),
+					el( Choice, {
+						label: __( 'Kích thước', 'puppy' ),
+						value: attributes.buttonSize || 'md',
+						options: [
+							{ label: __( 'Lớn', 'puppy' ), value: 'default' },
+							{ label: __( 'Vừa', 'puppy' ), value: 'md' },
+							{ label: __( 'Nhỏ', 'puppy' ), value: 'sm' },
+						],
+						onChange: ( value ) => setAttributes( { buttonSize: value } ),
+					} ),
+					toggle( 'buttonArrow', __( 'Hiện mũi tên', 'puppy' ) ),
+					toggle( 'buttonNewTab', __( 'Mở link trong tab mới', 'puppy' ) ),
+					toggle( 'buttonSponsored', __( 'Link affiliate (rel="sponsored")', 'puppy' ) )
+				),
+			attributes.showLinks &&
+				el( LinkListPanel, {
+					title: __( 'Link CTA', 'puppy' ),
+					items: attributes.links,
+					onChange: ( value ) => setAttributes( { links: value } ),
+					initialOpen: true,
+				} ),
+			attributes.showList &&
+				el( RichListPanel, {
+					title: __( 'Danh sách ✓', 'puppy' ),
+					items: attributes.items,
+					onChange: ( value ) => setAttributes( { items: value } ),
+				} )
 		);
 
 		return el(
@@ -190,7 +247,45 @@
 								className: 'notice__list',
 								itemClassName: 'notice__list-item',
 								placeholder: __( 'Mục danh sách…', 'puppy' ),
-							} )
+							} ),
+						attributes.showLinks &&
+							el(
+								'ul',
+								{ className: 'notice__links' },
+								( Array.isArray( attributes.links ) ? attributes.links : [] ).map( ( link, index ) =>
+									el(
+										'li',
+										{ key: index },
+										el( 'span', { className: 'link-cta' }, link.text || __( '(Link trống)', 'puppy' ), arrowIcon( 'link-cta__icon' ) )
+									)
+								)
+							),
+						attributes.showButton &&
+							el(
+								'div',
+								{ className: 'notice__actions' },
+								el(
+									'span',
+									{
+										className: [
+											'btn',
+											{ primary: 'btn-primary', secondary: 'btn-secondary', white: 'btn-secondary btn-filled' }[ attributes.buttonVariant ] ||
+												'btn-primary',
+											{ default: '', md: 'btn-md', sm: 'btn-sm' }[ attributes.buttonSize || 'md' ],
+										]
+											.filter( Boolean )
+											.join( ' ' ),
+									},
+									el( RichText, {
+										tagName: 'span',
+										value: attributes.buttonText,
+										onChange: ( value ) => setAttributes( { buttonText: value } ),
+										placeholder: __( 'Text button…', 'puppy' ),
+										allowedFormats: [],
+									} ),
+									attributes.buttonArrow && arrowIcon()
+								)
+							)
 					)
 				)
 			)

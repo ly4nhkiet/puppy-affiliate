@@ -47,6 +47,11 @@
 					"slug": "line-soft",
 					"name": "Line Soft",
 					"color": "#E5E3DC"
+				},
+				{
+					"slug": "ink-muted",
+					"name": "Ink Muted",
+					"color": "#5C6B63"
 				}
 			]
 		},
@@ -171,6 +176,12 @@
 		},
 		"blocks": {
 			"core/group": {
+				"border": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true
+				},
 				"spacing": {
 					"margin": true,
 					"padding": true,

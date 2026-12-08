@@ -1,0 +1,76 @@
+/*
+ * Phân trang — component template-parts/components/pagination.php.
+ *
+ * Chữ tổng kết bên trái (text-meta, ink-muted) | Previous 1 2 3 Next bên phải.
+ * Ô số: viền `line`, nền paper-white, cao 38px; trang hiện tại nền brand-green chữ paper-white;
+ * Previous / Next ở trang đầu / cuối mờ (aria-disabled).
+ */
+
+@layer components {
+	.pagination {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.pagination__summary {
+		@apply text-meta;
+
+		margin: 0;
+		color: var(--color-ink-muted);
+	}
+
+	.pagination__nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+	}
+
+	.pagination__item {
+		@apply text-meta;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.375rem;
+		min-height: 2.375rem;
+		padding-inline: 0.75rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-ui);
+		background-color: var(--color-paper-white);
+		color: var(--color-ink-primary);
+		font-weight: 600;
+		text-decoration: none;
+		transition: background-color 150ms ease, border-color 150ms ease;
+	}
+
+	a.pagination__item:hover {
+		border-color: var(--color-ink-primary);
+		background-color: var(--color-paper-stone);
+	}
+
+	a.pagination__item:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	.pagination__item.current {
+		border-color: var(--color-brand-green);
+		background-color: var(--color-brand-green);
+		color: var(--color-paper-white);
+	}
+
+	.pagination__item.dots {
+		min-width: auto;
+		padding-inline: 0.25rem;
+		border-color: transparent;
+		background-color: transparent;
+	}
+
+	.pagination__item[aria-disabled="true"] {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+}

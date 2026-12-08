@@ -19,6 +19,7 @@
 $puppy_dd = wp_parse_args(
 	$attributes,
 	array(
+		'variant'   => 'default',
 		'titleTag'  => 'p',
 		'showDo'    => true,
 		'doTitle'   => '',
@@ -59,7 +60,13 @@ if ( ! $puppy_cols ) {
 	return;
 }
 
-$puppy_wrapper = get_block_wrapper_attributes( array( 'class' => 'do-dont' . ( 1 === count( $puppy_cols ) ? ' do-dont--single' : '' ) ) );
+$puppy_variant = in_array( $puppy_dd['variant'], array( 'proscons', 'fit' ), true ) ? $puppy_dd['variant'] : '';
+
+$puppy_wrapper = get_block_wrapper_attributes(
+	array(
+		'class' => 'do-dont' . ( $puppy_variant ? ' do-dont--' . $puppy_variant : '' ) . ( 1 === count( $puppy_cols ) ? ' do-dont--single' : '' ),
+	)
+);
 ?>
 <div <?php echo $puppy_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() đã escape. ?>>
 	<?php foreach ( $puppy_cols as $puppy_key => $puppy_col ) : ?>

@@ -16,7 +16,7 @@
 	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
 	const { PanelBody, ToggleControl, SelectControl, Button } = wp.components;
 
-	const { updateAt, removeAt, move, SectionControls, sectionStyle } = window.puppyBlockEditor;
+	const { updateAt, removeAt, move, SectionControls, sectionStyle, Choice } = window.puppyBlockEditor;
 
 	const MAX_ITEMS = 30;
 	const plainText = ( value ) => String( value || '' ).replace( /<[^>]*>/g, '' ).trim();
@@ -50,7 +50,7 @@
 		};
 
 		const blockProps = useBlockProps( {
-			className: 'block-section faq',
+			className: 'block-section faq' + ( attributes.variant === 'boxed' ? ' faq--boxed' : '' ),
 			style: sectionStyle( attributes ),
 		} );
 
@@ -117,6 +117,16 @@
 			el(
 				PanelBody,
 				{ title: __( 'Cài đặt FAQ', 'puppy' ) },
+				el( Choice, {
+					label: __( 'Kiểu', 'puppy' ),
+					value: attributes.variant === 'boxed' ? 'boxed' : 'default',
+					options: [
+						{ label: __( 'Đường kẻ', 'puppy' ), value: 'default' },
+						{ label: __( 'Khung viền', 'puppy' ), value: 'boxed' },
+					],
+					onChange: ( value ) => setAttributes( { variant: value } ),
+				} ),
+				toggle( 'showLabel', __( 'Nhãn trước câu hỏi (vd. “Module 01”)', 'puppy' ) ),
 				toggle( 'openFirst', __( 'Mở sẵn câu đầu tiên', 'puppy' ) ),
 				toggle( 'allowMultiple', __( 'Cho mở nhiều câu cùng lúc', 'puppy' ), __( 'Tắt: mở câu này thì câu khác tự đóng.', 'puppy' ) ),
 				toggle(
@@ -176,14 +186,27 @@
 					el(
 						'div',
 						{ className: 'faq__summary' },
-						el( RichText, {
-							tagName: QuestionTag,
-							className: 'faq__question',
-							value: item.question,
-							onChange: ( value ) => setItems( updateAt( items, index, { question: value } ) ),
-							placeholder: __( 'Câu hỏi…', 'puppy' ),
-							allowedFormats: [ 'core/italic' ],
-						} ),
+						el(
+							QuestionTag,
+							{ className: 'faq__question' },
+							attributes.showLabel &&
+								el( RichText, {
+									tagName: 'span',
+									className: 'faq__label',
+									value: item.label || '',
+									onChange: ( value ) => setItems( updateAt( items, index, { label: value } ) ),
+									placeholder: __( 'Nhãn…', 'puppy' ),
+									allowedFormats: [],
+								} ),
+							el( RichText, {
+								tagName: 'span',
+								className: 'faq__question-text',
+								value: item.question,
+								onChange: ( value ) => setItems( updateAt( items, index, { question: value } ) ),
+								placeholder: __( 'Câu hỏi…', 'puppy' ),
+								allowedFormats: [ 'core/italic' ],
+							} )
+						),
 						el(
 							'button',
 							{

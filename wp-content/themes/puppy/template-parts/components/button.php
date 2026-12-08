@@ -14,9 +14,10 @@
  *     'icon'    => '',          // '' | arrow-right (icon sau text)
  *     'aria_label' => '',       // nhãn đầy đủ cho trình đọc màn hình (phải chứa text hiển thị)
  *     'rel'        => '',       // thêm vào rel của link, ví dụ 'sponsored'
+ *     'type'       => 'button', // button | submit — chỉ dùng khi không có url (render <button>)
  * ) );
  *
- * Có `url` → render <a>, không có → render <button type="button">.
+ * Có `url` → render <a>, không có → render <button type="button|submit">.
  *
  * @package puppy
  */
@@ -34,6 +35,7 @@ $puppy_args = wp_parse_args(
 		'icon'       => '',
 		'aria_label' => '',
 		'rel'        => '',
+		'type'       => 'button',
 	)
 );
 
@@ -93,6 +95,6 @@ if ( $puppy_args['url'] ) :
 	<?php
 else :
 	?>
-	<button type="button" class="<?php echo esc_attr( $puppy_class ); ?>"><?php echo $puppy_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text đã escape, icon là SVG tĩnh. ?></button>
+	<button type="<?php echo 'submit' === $puppy_args['type'] ? 'submit' : 'button'; ?>" class="<?php echo esc_attr( $puppy_class ); ?>"><?php echo $puppy_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text đã escape, icon là SVG tĩnh. ?></button>
 	<?php
 endif;

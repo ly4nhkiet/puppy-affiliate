@@ -5,7 +5,7 @@
 	"title": "Puppy Do & Don't",
 	"category": "puppy",
 	"icon": "yes-alt",
-	"description": "So sánh 2 cột trong bài viết: nên làm (dấu ✓ xanh, nền trắng) và nên tránh (icon amber, nền paper-stone). Mỗi cột có tiêu đề + danh sách, ẩn / hiện từng cột.",
+	"description": "So sánh 2 cột. Kiểu: Nên làm / nên tránh (✓ xanh, icon amber), Ưu / nhược điểm (dấu + xanh / − amber, chung một khung), Phù hợp / không phù hợp (2 hộp riêng: nền xanh nhạt / paper-stone, không dấu). Mỗi cột có tiêu đề + danh sách, ẩn / hiện từng cột.",
 	"keywords": [
 		"do",
 		"dont",
@@ -28,6 +28,15 @@
 		}
 	},
 	"attributes": {
+		"variant": {
+			"type": "string",
+			"enum": [
+				"default",
+				"proscons",
+				"fit"
+			],
+			"default": "default"
+		},
 		"titleTag": {
 			"type": "string",
 			"enum": [

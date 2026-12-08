@@ -173,4 +173,68 @@
 		gap: 0.25rem;
 		margin-bottom: 0.5rem;
 	}
+
+	/*
+	 * ---------- Kiểu lưới (post-list--grid) ----------
+	 * Thẻ: ảnh 16:10 bo 10px → chuyên mục + thời gian đọc → tiêu đề (Fraunces, cỡ text-h5) → excerpt text-meta.
+	 * Mobile 1 cột · md 2 cột · lg theo `columns`. Đường chia dọc line-soft giữa các cột: mỗi thẻ border-left,
+	 * danh sách dịch trái (padding + 1px), khung ngoài overflow hidden → ẩn đường chia của thẻ đầu hàng.
+	 */
+	.post-list__cards-wrap {
+		overflow: hidden;
+	}
+
+	.post-list__cards {
+		--post-card-gap: 1rem;
+
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@variant md {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			margin-inline-start: calc(-1 * var(--post-card-gap) - 1px);
+		}
+	}
+
+	.post-list--cols-3 .post-list__cards {
+		@variant lg {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.post-list--cols-4 .post-list__cards {
+		@variant lg {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.post-list__card {
+		min-width: 0;
+
+		@variant md {
+			padding-inline: var(--post-card-gap);
+			border-inline-start: 1px solid var(--color-line-soft);
+		}
+	}
+
+	.post-list--grid .post-list__media {
+		margin-bottom: 1rem;
+	}
+
+	.post-list--grid .post-list__title {
+		@apply text-h5;
+
+		font-family: var(--font-heading);
+		font-weight: 600;
+	}
+
+	.post-list--grid .post-list__excerpt {
+		@apply text-meta;
+
+		margin-top: 0.5rem;
+	}
 }

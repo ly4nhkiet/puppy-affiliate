@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/toc",
+	"title": "Puppy Table of Contents",
+	"category": "puppy",
+	"icon": "list-view",
+	"description": "Mục lục trong trang (\"On This Review\"): danh sách mục nhập tay, mỗi mục trỏ tới HTML anchor của một block (vd. Puppy Section Heading → Advanced → HTML anchor). Đánh số, đánh dấu mục đang đọc khi cuộn, thu gọn trên mobile. Dùng chung component với mục lục bài viết.",
+	"keywords": [ "toc", "mục lục", "table of contents", "anchor", "puppy" ],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"attributes": {
+		"title": { "type": "string", "default": "On This Review" },
+		"numbered": { "type": "boolean", "default": true },
+		"frame": { "type": "string", "enum": [ "card", "plain" ], "default": "card" },
+		"items": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{ "text": "Problems Solved", "anchor": "problems" },
+				{ "text": "Curriculum", "anchor": "curriculum" }
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

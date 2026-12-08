@@ -2,8 +2,10 @@
 /**
  * Render block puppy/post-list (frontend).
  *
- * Bài đầu tiên = bài nổi bật (ảnh đại diện + chuyên mục + thời gian đọc + tiêu đề + excerpt + CTA link
- * cố định), các bài còn lại xếp cột bên phải. Mọi nội dung lấy động từ bài viết lúc render:
+ * Kiểu `featured` (mặc định): bài đầu tiên = bài nổi bật (ảnh đại diện + chuyên mục + thời gian đọc + tiêu đề
+ * + excerpt + CTA link cố định), các bài còn lại xếp cột bên phải.
+ * Kiểu `grid`: mọi bài là thẻ (ảnh + meta + tiêu đề + excerpt), 2–4 cột (`columns`) có đường chia dọc —
+ * dùng cho "Continue Reading…" (bài liên quan, inc/post-related.php). Mọi nội dung lấy động từ bài viết lúc render:
  * - chuyên mục: chuyên mục đầu tiên (get_the_category), bỏ qua chuyên mục mặc định (Uncategorized);
  *   bài chỉ thuộc chuyên mục mặc định thì không hiện nhãn chuyên mục,
  * - thời gian đọc: ACF field `min_read` (puppy_get_min_read(), inc/post-meta.php),
@@ -20,6 +22,8 @@
 $puppy_list = wp_parse_args(
 	$attributes,
 	array(
+		'layout'            => 'featured',
+		'columns'           => 3,
 		'source'            => 'latest',
 		'categoryId'        => 0,
 		'postsToShow'       => 4,
@@ -124,6 +128,50 @@ $puppy_render_text = static function ( $post, $settings, $title_tag ) {
 	<?php endif; ?>
 	<?php
 };
+
+// ---------- Kiểu lưới ----------
+if ( 'grid' === $puppy_list['layout'] ) {
+	$puppy_columns = in_array( (int) $puppy_list['columns'], array( 2, 3, 4 ), true ) ? (int) $puppy_list['columns'] : 3;
+	$puppy_wrapper = get_block_wrapper_attributes(
+		array(
+			'class' => 'block-section post-list post-list--grid post-list--cols-' . $puppy_columns,
+			'style' => puppy_block_section_style( $puppy_list ),
+		)
+	);
+	?>
+	<section <?php echo $puppy_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() đã escape. ?>>
+		<div class="site-container">
+			<div class="post-list__cards-wrap">
+				<ul class="post-list__cards">
+					<?php foreach ( $puppy_query->posts as $puppy_post ) : ?>
+						<li class="post-list__card">
+							<article>
+								<?php if ( $puppy_list['showFeaturedImage'] && has_post_thumbnail( $puppy_post ) ) : ?>
+									<a class="post-list__media" href="<?php echo esc_url( get_permalink( $puppy_post ) ); ?>" tabindex="-1" aria-hidden="true">
+										<?php
+										echo get_the_post_thumbnail( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_the_post_thumbnail() đã escape.
+											$puppy_post,
+											'medium_large',
+											array(
+												'class'   => 'post-list__img',
+												'loading' => 'lazy',
+												'sizes'   => '(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw',
+											)
+										);
+										?>
+									</a>
+								<?php endif; ?>
+								<?php $puppy_render_text( $puppy_post, $puppy_list, $puppy_title_tag ); ?>
+							</article>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</div>
+	</section>
+	<?php
+	return;
+}
 
 $puppy_image = '';
 if ( $puppy_list['showFeaturedImage'] && has_post_thumbnail( $puppy_featured ) ) {

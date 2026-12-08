@@ -2,7 +2,7 @@
  * Thân bài viết đơn — template-parts/post/single-body.php.
  *
  * Dưới lg: 1 cột — mục lục (thu gọn) → nội dung → widget (aside dùng display: contents để sắp thứ tự).
- * Từ lg: nội dung tối đa 42rem bên trái, cột phải 18rem dính khi cuộn (dưới header sticky).
+ * Từ lg: nội dung tối đa 48rem (bằng cột chữ của header bài) bên trái, cột phải 18rem dính khi cuộn (dưới header sticky).
  */
 
 @layer components {
@@ -17,7 +17,7 @@
 
 	.post-body__main {
 		min-width: 0;
-		max-width: 42rem;
+		max-width: 48rem;
 	}
 
 	.post-body__aside {
@@ -52,7 +52,7 @@
 		@apply text-meta;
 
 		margin-top: 0.75rem;
-		color: color-mix(in oklab, var(--color-ink-body) 80%, var(--color-paper-white));
+		color: var(--color-ink-muted);
 	}
 
 	/* Widget trong "Sidebar bài viết". */
@@ -73,7 +73,7 @@
 		}
 
 		.post-body--has-aside {
-			grid-template-columns: minmax(0, 42rem) 18rem;
+			grid-template-columns: minmax(0, 48rem) 18rem;
 			justify-content: space-between;
 			column-gap: 3rem;
 		}

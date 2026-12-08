@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/author-box",
+	"title": "Puppy Author Box",
+	"category": "puppy",
+	"icon": "id",
+	"description": "Hộp giới thiệu người (người hướng dẫn khóa học, chuyên gia, tác giả) nhập tay: ảnh, tên, chức danh, giới thiệu, hàng nhãn (chữ thường / badge), link tùy chọn. Dùng chung component với hộp tác giả cuối bài.",
+	"keywords": [ "author", "instructor", "profile", "expert", "tác giả", "puppy" ],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"attributes": {
+		"variant": { "type": "string", "enum": [ "card", "default" ], "default": "card" },
+		"nameTag": { "type": "string", "enum": [ "h2", "h3", "h4" ], "default": "h3" },
+		"name": { "type": "string", "default": "Dr. Clara Vance, DVM, CPDT-KA" },
+		"showHeadline": { "type": "boolean", "default": true },
+		"headline": { "type": "string", "default": "Veterinary Behavior Clinician (Cornell DVM) • Fear-Free Certified Trainer" },
+		"showBio": { "type": "boolean", "default": true },
+		"bio": {
+			"type": "string",
+			"default": "Over 14 years running early puppy socialization clinics in Seattle, Dr. Vance has coached more than 18,400 first-time households through stress-free housebreaking, crate comfort, and bite inhibition."
+		},
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageAlt": { "type": "string", "default": "" },
+		"showTags": { "type": "boolean", "default": true },
+		"tags": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{ "text": "Cornell DVM", "variant": "plain" },
+				{ "text": "18,400+ Graduates", "variant": "amber" }
+			]
+		},
+		"showLink": { "type": "boolean", "default": false },
+		"linkText": { "type": "string", "default": "Read Our Editorial & Review Standards" },
+		"linkUrl": { "type": "string", "default": "" }
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

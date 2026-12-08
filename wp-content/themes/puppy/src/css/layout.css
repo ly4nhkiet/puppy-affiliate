@@ -17,3 +17,14 @@
 		padding-inline: 1.5rem;
 	}
 }
+
+/*
+ * Columns (core/columns) đặt trong Stack (core/group dạng flex dọc): WordPress mặc định Stack
+ * `align-items: flex-start` nên Columns co theo nội dung → cột đặt % (vd. 60%) tính trên bề ngang
+ * rất nhỏ (thấy rõ trong editor khi cột còn ít nội dung). Columns luôn chiếm hết chiều ngang của Stack.
+ */
+@layer components {
+	.is-layout-flex.is-vertical > .wp-block-columns {
+		align-self: stretch;
+	}
+}

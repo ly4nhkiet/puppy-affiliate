@@ -1,0 +1,156 @@
+/*
+ * Block puppy/compare-table — bảng so sánh (blocks/compare-table/).
+ *
+ * Khung nền paper-white, viền line-soft, bo 14px; hàng cách nhau bằng đường kẻ line-soft.
+ * Cột nổi bật (.is-highlight) nền brand-green rất nhạt. Hàng tiêu đề: ảnh 16:10 bo 10px, badge, tên đậm.
+ * Mobile / tablet: bảng giữ độ rộng tối thiểu và cuộn ngang trong .compare-table__scroll; cột tiêu chí
+ * dính bên trái khi cuộn.
+ */
+
+@layer components {
+	.compare-table {
+		--ct-highlight: color-mix(in oklab, var(--color-brand-green) 5%, var(--color-paper-white));
+
+		max-width: 100%;
+		overflow: hidden;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 0.875rem;
+		background-color: var(--color-paper-white);
+	}
+
+	.compare-table__scroll {
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+
+	.compare-table__scroll:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: -2px;
+	}
+
+	.compare-table__table {
+		@apply text-meta;
+
+		width: 100%;
+		min-width: 44rem;
+		border-collapse: collapse;
+		table-layout: fixed;
+		color: var(--color-ink-body);
+	}
+
+	.compare-table__table--cols-1 {
+		min-width: 26rem;
+	}
+
+	.compare-table__table--cols-2 {
+		min-width: 36rem;
+	}
+
+	.compare-table__table :is(th, td) {
+		padding: 1rem 1.125rem;
+		border-top: 1px solid var(--color-line-soft);
+		text-align: left;
+		vertical-align: top;
+		overflow-wrap: anywhere;
+	}
+
+	.compare-table__table thead th {
+		border-top: 0;
+	}
+
+	/* Cột tiêu chí: hẹp hơn, dính trái khi cuộn ngang. */
+	.compare-table__table :is(tbody th, .compare-table__corner) {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		width: 11rem;
+		background-color: var(--color-paper-white);
+		color: var(--color-ink-primary);
+		font-weight: 600;
+
+		@variant lg {
+			width: 13rem;
+		}
+	}
+
+	.compare-table__table .is-highlight {
+		background-color: var(--ct-highlight);
+	}
+
+	.compare-table__head {
+		font-weight: 400;
+	}
+
+	.compare-table__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 7;
+		margin-bottom: 0.875rem;
+		object-fit: cover;
+		border-radius: var(--radius-ui);
+	}
+
+	.compare-table__badge {
+		margin-bottom: 0.5rem;
+	}
+
+	.compare-table__tag {
+		display: block;
+		color: var(--color-ink-primary);
+		font-weight: 500;
+	}
+
+	.compare-table__name {
+		@apply text-h6;
+
+		display: block;
+		color: var(--color-ink-primary);
+	}
+
+	.compare-table__actions .btn {
+		margin-bottom: 0.5rem;
+	}
+
+	.compare-table__note {
+		display: block;
+		color: var(--color-ink-muted);
+	}
+
+	.compare-table__note--link {
+		color: var(--color-brand-green);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.compare-table__note--link:hover {
+		color: var(--color-ink-primary);
+		text-decoration: underline;
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.compare-table__pick {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 7;
+		margin-bottom: 0.875rem;
+		border: 1px dashed var(--color-line);
+		border-radius: var(--radius-ui);
+	}
+
+	.compare-table__tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin-top: 0.5rem;
+	}
+
+	.compare-table__add {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding: 0.75rem 1.125rem;
+		border-top: 1px solid var(--color-line-soft);
+	}
+}

@@ -18,6 +18,8 @@
 $puppy_faq = wp_parse_args(
 	$attributes,
 	array(
+		'variant'       => 'default',
+		'showLabel'     => false,
 		'openFirst'     => true,
 		'allowMultiple' => false,
 		'showSchema'    => true,
@@ -49,7 +51,7 @@ $puppy_q_tag = in_array( (int) $puppy_faq['questionLevel'], array( 2, 3, 4 ), tr
 
 $puppy_wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => 'block-section faq',
+		'class' => 'block-section faq' . ( 'boxed' === $puppy_faq['variant'] ? ' faq--boxed' : '' ),
 		'style' => puppy_block_section_style( $puppy_faq ),
 	)
 );
@@ -68,7 +70,13 @@ $puppy_wrapper = get_block_wrapper_attributes(
 					<?php endif; ?>
 				>
 					<summary class="faq__summary">
-						<<?php echo esc_html( $puppy_q_tag ); ?> class="faq__question"><?php echo wp_kses_post( $puppy_item['question'] ); ?></<?php echo esc_html( $puppy_q_tag ); ?>>
+						<?php $puppy_label = $puppy_faq['showLabel'] ? trim( (string) ( $puppy_item['label'] ?? '' ) ) : ''; ?>
+						<<?php echo esc_html( $puppy_q_tag ); ?> class="faq__question">
+							<?php if ( '' !== wp_strip_all_tags( $puppy_label ) ) : ?>
+								<span class="faq__label"><?php echo wp_kses_post( $puppy_label ); ?></span>
+							<?php endif; ?>
+							<span class="faq__question-text"><?php echo wp_kses_post( $puppy_item['question'] ); ?></span>
+						</<?php echo esc_html( $puppy_q_tag ); ?>>
 						<span class="faq__icon" aria-hidden="true">
 							<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" focusable="false"><path class="faq__icon-v" d="M6 1.5v9"/><path d="M1.5 6h9"/></svg>
 						</span>

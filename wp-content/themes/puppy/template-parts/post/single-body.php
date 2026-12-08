@@ -38,7 +38,7 @@ $puppy_caption     = $puppy_thumb_id ? wp_get_attachment_caption( $puppy_thumb_i
 							'class'         => 'post-body__image',
 							'fetchpriority' => 'high',
 							'loading'       => 'eager',
-							'sizes'         => '(min-width: 1024px) 42rem, 100vw',
+							'sizes'         => '(min-width: 1024px) 48rem, 100vw',
 						)
 					);
 					?>
@@ -53,13 +53,8 @@ $puppy_caption     = $puppy_thumb_id ? wp_get_attachment_caption( $puppy_thumb_i
 			</div>
 
 			<?php
-			the_post_navigation(
-				array(
-					'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous:', 'puppy' ) . '</span> <span class="nav-title">%title</span>',
-					'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next:', 'puppy' ) . '</span> <span class="nav-title">%title</span>',
-				)
-			);
-
+			// Hộp tác giả cuối bài (inc/post-author-box.php).
+			puppy_render_author_box( $puppy_post_id );
 			if ( comments_open( $puppy_post_id ) || get_comments_number( $puppy_post_id ) ) :
 				comments_template();
 			endif;

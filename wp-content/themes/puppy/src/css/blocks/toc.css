@@ -1,0 +1,48 @@
+/*
+ * Block puppy/toc — mục lục trong trang (blocks/toc/). Phần mục lục dùng chung src/css/toc.css.
+ *
+ * toc-block--card: khung trắng viền line-soft bo 14px (cột phải sticky của trang review).
+ * Dưới lg mục lục tự thu gọn (toc.js thêm .is-collapsible) — khung card thay cho khung riêng của .toc.
+ */
+
+@layer components {
+	.toc-block--card {
+		padding: 1.25rem 1.25rem 1.375rem;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 0.875rem;
+		background-color: var(--color-paper-white);
+	}
+
+	.toc-block .toc__title {
+		@apply text-meta;
+
+		color: var(--color-ink-muted);
+		font-weight: 600;
+	}
+
+	.toc-block .toc__link {
+		@apply text-meta;
+	}
+
+	/* Thu gọn dưới lg: dùng khung card, bỏ khung riêng của .toc. */
+	.toc-block--card .toc.is-collapsible {
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	.toc-block--card .toc.is-collapsible .toc__toggle {
+		min-height: 2.375rem;
+		padding: 0;
+	}
+
+	.toc-block--card .toc.is-collapsible .toc__list {
+		margin: 0.875rem 0 0;
+	}
+
+	@variant lg {
+		.toc-block--card .toc.is-collapsible .toc__list {
+			margin: 0.875rem 0 0;
+		}
+	}
+}

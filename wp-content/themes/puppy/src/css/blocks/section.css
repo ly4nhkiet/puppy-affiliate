@@ -27,17 +27,14 @@
 	}
 
 	/*
-	 * Nằm trong nội dung bài viết (cột 42rem của single-body.php): không tràn màn hình,
+	 * Nằm trong nội dung bài viết (cột 48rem của single-body.php): không tràn màn hình,
 	 * bỏ padding ngang của site-container bên trong (cột nội dung đã nằm trong container).
 	 */
-	.post-body__content .block-section {
+	.post-body__content .block-section,
+	.post-related .block-section {
 		width: auto;
 		max-width: none;
 		margin-inline: 0;
-	}
-
-	.post-body__content .block-section .site-container {
-		padding-inline: 0;
 	}
 
 	/* Tiêu đề + mô tả đầu section. */
@@ -99,6 +96,41 @@
 		}
 	}
 
+	/* Eyebrow phía trên tiêu đề ("01 • Why This Course Exists"). */
+	.block-section__eyebrow {
+		@apply text-meta;
+
+		margin: 0 0 0.5rem;
+		color: var(--color-brand-green);
+		font-weight: 600;
+	}
+
+	/* Rộng theo cột (bỏ giới hạn 37rem), dùng cho section trong cột nội dung. */
+	.block-section__header--wide,
+	.block-section__header--wide .block-section__header-main {
+		max-width: none;
+	}
+
+	/* Tiêu đề nhỏ (text-h2-post): section nằm trong cột nội dung ~48rem. */
+	.block-section__header--sm .block-section__title {
+		@apply text-h2-post;
+	}
+
+	.block-section__header--sm .block-section__desc {
+		margin-top: 0.625rem;
+	}
+
+	/* Điểm neo (HTML anchor) của section không bị header sticky che khi nhảy từ mục lục. */
+	.block-section[id] {
+		scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 5rem);
+	}
+
+	/* puppy/section-heading có đường kẻ phía trên: padding trên của block ở trên đường kẻ, dưới đường kẻ cách 48px. */
+	.section-heading--divider > .site-container {
+		padding-top: 3rem;
+		border-top: 1px solid var(--color-line-soft);
+	}
+
 	/* Block độc lập puppy/section-heading: khoảng cách với block bên dưới = padding dưới của block (mặc định 48px). */
 	.section-heading .block-section__header {
 		margin-bottom: 0;
@@ -139,10 +171,17 @@
 /*
  * block-section lồng trong block-section (ví dụ block Puppy đặt trong Group <section>, Group đã có
  * site-container): container bên trong không thêm max-width / padding lần nữa.
- * Đặt trong layer utilities để thắng utility `site-container`.
+ * Đặt trong layer utilities để thắng utility `site-container` (rule ở layer components sẽ thua).
  */
 @layer utilities {
 	.block-section .block-section > .site-container {
+		max-width: none;
+		padding-inline: 0;
+	}
+
+	/* Trong cột nội dung bài / section bài liên quan (đã nằm trong container). */
+	.post-body__content .block-section > .site-container,
+	.post-related .block-section > .site-container {
 		max-width: none;
 		padding-inline: 0;
 	}

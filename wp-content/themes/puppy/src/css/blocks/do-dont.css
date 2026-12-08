@@ -98,4 +98,97 @@
 			border-left: 1px solid var(--color-line-soft);
 		}
 	}
+
+	/*
+	 * Kiểu "Ưu / nhược" (do-dont--proscons): chung khung như mặc định; dấu "+" xanh / "−" amber trước mục,
+	 * tiêu đề không icon.
+	 */
+	.do-dont--proscons {
+		--dd-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M8 4v8M4 8h8'/%3E%3C/svg%3E");
+		--dd-avoid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E");
+	}
+
+	.do-dont--proscons .do-dont__title::before,
+	.do-dont--fit .do-dont__title::before,
+	.do-dont--fit .do-dont__item::before {
+		content: none;
+	}
+
+	.do-dont--proscons .do-dont__title {
+		@apply text-meta;
+
+		font-weight: 600;
+	}
+
+	.do-dont--proscons .do-dont__item {
+		padding-left: 1.25rem;
+	}
+
+	.do-dont--proscons .do-dont__item::before {
+		width: 0.75rem;
+		height: 0.75rem;
+		top: 0.45em;
+	}
+
+	.do-dont__item strong {
+		color: var(--color-ink-primary);
+	}
+
+	/*
+	 * Kiểu "Phù hợp / không phù hợp" (do-dont--fit): 2 hộp riêng cách nhau (cột "do" nền brand-green nhạt,
+	 * cột "dont" nền paper-stone), tiêu đề text-h5 ink-primary, mục text-meta thụt vào, không dấu.
+	 */
+	.do-dont--fit {
+		gap: 1rem 1.125rem;
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.do-dont--fit .do-dont__col {
+		padding: 1.25rem;
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-ui);
+	}
+
+	.do-dont--fit .do-dont__col--do {
+		border-color: color-mix(in oklab, var(--color-brand-green) 22%, transparent);
+		background-color: color-mix(in oklab, var(--color-brand-green) 9%, var(--color-paper-white));
+	}
+
+	.do-dont--fit .do-dont__col + .do-dont__col {
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.do-dont--fit .do-dont__title {
+		@apply text-h5;
+
+		margin-bottom: 0.75rem;
+		color: var(--color-ink-primary);
+	}
+
+	.do-dont--fit .do-dont__item {
+		@apply text-meta;
+
+		padding-left: 1.125rem;
+	}
+
+	.do-dont--fit .do-dont__item + .do-dont__item {
+		margin-top: 0.5rem;
+	}
+
+	.do-dont--fit .do-dont__item a {
+		color: var(--color-brand-green);
+		text-decoration: underline;
+	}
+
+	@variant md {
+		.do-dont--fit:not(.do-dont--single) .do-dont__col + .do-dont__col {
+			border-left: 1px solid var(--color-line-soft);
+		}
+
+		.do-dont--fit .do-dont__col {
+			padding: 1.25rem 1.375rem 1.5rem;
+		}
+	}
 }

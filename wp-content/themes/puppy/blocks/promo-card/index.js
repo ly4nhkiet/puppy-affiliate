@@ -4,6 +4,7 @@
  * JS thuần + global `wp` (không cần build). Frontend render bằng render.php; preview phải khớp class.
  * - 3 kiểu: Card (cột phải), Ngang có ảnh (Editor’s Course Match), Banner (nền xanh nhạt vạch trái).
  * - Canvas: sửa trực tiếp badge, nhãn phải, tiêu đề, mô tả, danh sách ✓, text button, ghi chú.
+ * - Danh sách ✓: thêm / xóa / đổi thứ tự trên canvas (khi chọn block) và ở panel sidebar "Danh sách ✓".
  * - Sidebar: kiểu, ẩn / hiện từng phần, ảnh, màu badge, thẻ tiêu đề, link + loại của 2 button, tab mới, rel="sponsored".
  */
 ( function ( wp ) {
@@ -13,7 +14,7 @@
 	const { useBlockProps, InspectorControls, RichText, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const { PanelBody, ToggleControl, TextControl, SelectControl, Button } = wp.components;
 
-	const { RichList } = window.puppyBlockEditor;
+	const { RichList, RichListPanel } = window.puppyBlockEditor;
 
 	const BADGE_CLASS = { amber: 'badge badge-highlight', green: 'badge', neutral: 'badge badge-neutral' };
 	const BUTTON_CLASS = { primary: 'btn-primary', secondary: 'btn-secondary', white: 'btn-secondary btn-filled' };
@@ -122,6 +123,8 @@
 						),
 					el( 'p', { className: 'components-base-control__help' }, __( 'Alt text lấy từ Media Library.', 'puppy' ) )
 				),
+			a.showFeatures &&
+				el( RichListPanel, { title: __( 'Danh sách ✓', 'puppy' ), items: a.features, onChange: set( 'features' ) } ),
 			buttonPanel( 'button', __( 'Button chính', 'puppy' ), 'showButton' ),
 			buttonPanel( 'secondary', __( 'Button phụ', 'puppy' ), 'showSecondary' )
 		);

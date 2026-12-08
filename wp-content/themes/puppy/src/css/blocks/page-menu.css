@@ -1,0 +1,235 @@
+/*
+ * Block puppy/page-menu — blocks/page-menu/, component template-parts/components/page-menu.php.
+ *
+ * Mobile: nhãn + hàng tab cuộn ngang (không hiện thanh cuộn), mục hiện tại nền paper-stone,
+ *         chữ brand-green, gạch chân 2px brand-green.
+ * md+:    danh sách dọc, chữ text-body 500 màu ink-body, vạch trái 3px line-soft, các mục ngăn (cả trên / dưới
+ *         cùng) bằng đường kẻ line-soft; mục hiện tại nền paper-stone chữ brand-green 500.
+ *         `--sticky`: dính khi cuộn (dưới header).
+ * Nhãn ("Information Pages"): text-h6 (label 700) màu ink-muted.
+ *
+ * Màu link viết thêm NGOÀI @layer (cuối file) để Link color của Group / Column (.wp-elements-N a,
+ * ngoài layer) không đè màu menu.
+ */
+
+@layer components {
+	.page-menu-block {
+		min-width: 0;
+	}
+
+	/*
+	 * Mobile: hàng tab nowrap có bề ngang nội dung lớn (vd. 584px) → đẩy Column / Columns / Stack phía trên
+	 * rộng theo, vượt màn hình (bị overflow-x: clip của body cắt) nên không cuộn được.
+	 * contain: inline-size = block không góp bề ngang nội dung lên khối cha; width 100% theo khối chứa
+	 * → danh sách bằng màn hình và cuộn ngang (overflow-x: auto) đúng.
+	 */
+	@media (width < 48rem) {
+		.page-menu-block {
+			width: 100%;
+			contain: inline-size;
+		}
+	}
+
+	.page-menu {
+		min-width: 0;
+	}
+
+	.page-menu__label {
+		@apply text-h6;
+
+		margin: 0 0 0.5rem;
+		color: var(--color-ink-muted);
+	}
+
+	.page-menu__list {
+		position: relative;
+		display: flex;
+		margin: 0;
+		padding: 0;
+		overflow-x: auto;
+		list-style: none;
+		border-bottom: 1px solid var(--color-line-soft);
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+
+	.page-menu__list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.page-menu__item {
+		flex: none;
+		margin: 0;
+	}
+
+	.page-menu__link {
+		@apply text-meta;
+
+		display: flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0.625rem 0.75rem;
+		color: var(--color-ink-body);
+		white-space: nowrap;
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
+		transition: color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.page-menu__link:hover {
+		color: var(--color-brand-green);
+	}
+
+	.page-menu__link:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: -2px;
+	}
+
+	.page-menu__link[aria-current="page"] {
+		color: var(--color-brand-green);
+		background-color: var(--color-paper-stone);
+		border-bottom-color: var(--color-brand-green);
+	}
+
+	/*
+	 * Cuộn ngang (< md) — src/js/components/page-menu.js bọc danh sách trong .page-menu__scroller:
+	 * - mép mờ (màu --page-menu-fade, mặc định paper-white) ở phía còn mục bị khuất,
+	 * - nút ‹ › cho chuột (chỉ hiện khi thiết bị có chuột: hover + pointer fine), cao bằng hàng tab.
+	 */
+	.page-menu__scroller {
+		--page-menu-fade: var(--color-paper-white);
+
+		position: relative;
+	}
+
+	.page-menu__scroller::before,
+	.page-menu__scroller::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 1px;
+		z-index: 1;
+		width: 2.5rem;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.15s ease;
+	}
+
+	.page-menu__scroller::before {
+		left: 0;
+		background: linear-gradient(to right, var(--page-menu-fade), transparent);
+	}
+
+	.page-menu__scroller::after {
+		right: 0;
+		background: linear-gradient(to left, var(--page-menu-fade), transparent);
+	}
+
+	.page-menu__scroller[data-overflow-start]::before,
+	.page-menu__scroller[data-overflow-end]::after {
+		opacity: 1;
+	}
+
+	.page-menu__arrow {
+		position: absolute;
+		top: 0;
+		bottom: 1px;
+		z-index: 2;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 2.375rem; /* vùng bấm 38px */
+		padding: 0;
+		border: 0;
+		background-color: var(--page-menu-fade);
+		color: var(--color-ink-body);
+		cursor: pointer;
+		transition: color 0.15s ease;
+	}
+
+	.page-menu__arrow:hover {
+		color: var(--color-brand-green);
+	}
+
+	.page-menu__arrow--prev {
+		left: 0;
+	}
+
+	.page-menu__arrow--prev svg {
+		transform: scaleX(-1);
+	}
+
+	.page-menu__arrow--next {
+		right: 0;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.page-menu__scroller[data-overflow-start] .page-menu__arrow--prev,
+		.page-menu__scroller[data-overflow-end] .page-menu__arrow--next {
+			display: flex;
+		}
+
+		/* Mép mờ nằm cạnh nút (nút che mép danh sách). */
+		.page-menu__scroller::before {
+			left: 2.375rem;
+		}
+
+		.page-menu__scroller::after {
+			right: 2.375rem;
+		}
+	}
+
+	@media (width >= 48rem) {
+		.page-menu__scroller::before,
+		.page-menu__scroller::after,
+		.page-menu__scroller .page-menu__arrow {
+			display: none;
+		}
+
+		.page-menu-block--sticky {
+			position: sticky;
+			top: calc(var(--wp-admin--admin-bar--height, 0px) + 6rem);
+		}
+
+		.page-menu__label {
+			margin-bottom: 1rem;
+		}
+
+		.page-menu__list {
+			flex-direction: column;
+			overflow: visible;
+			border-top: 1px solid var(--color-line-soft);
+			border-bottom: 1px solid var(--color-line-soft);
+			border-left: 3px solid var(--color-line-soft);
+		}
+
+		.page-menu__item + .page-menu__item {
+			border-top: 1px solid var(--color-line-soft);
+		}
+
+		.page-menu__link {
+			@apply text-body;
+
+			min-height: 3.5rem;
+			padding: 0.875rem 1rem;
+			white-space: normal;
+			border-bottom: 0;
+		}
+	}
+}
+
+/*
+ * Màu + weight link ngoài layer: không bị Link color của Group / Column (Gutenberg) đè.
+ * Mục thường ink-body (#2E3B34), hover / trang hiện tại brand-green (#1F5C3E); mọi mục weight 500 (medium)
+ * — đặt ở đây vì @apply text-meta / text-body trong layer đặt lại weight 400.
+ */
+.page-menu a.page-menu__link {
+	color: var(--color-ink-body);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.page-menu a.page-menu__link:hover,
+.page-menu a.page-menu__link[aria-current="page"] {
+	color: var(--color-brand-green);
+}

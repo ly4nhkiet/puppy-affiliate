@@ -27,12 +27,39 @@
 		margin-top: 0;
 	}
 
-	.prose :is(ul, ol):not([class]) {
+	/*
+	 * Danh sách trong bài (core/list = ul/ol.wp-block-list, hoặc ul/ol không class): cỡ chữ kế thừa
+	 * (.prose), line-height 170%, mục cách nhau 10px, chấm / số màu ink-primary.
+	 * Tailwind preflight đặt list-style: none cho ul/ol nên phải khai báo lại bullet.
+	 */
+	.prose :is(ul, ol):is(.wp-block-list, :not([class])) {
 		padding-left: 1.375rem;
+		line-height: 1.7;
 	}
 
-	.prose :is(ul, ol):not([class]) > li + li {
-		margin-top: 0.5rem;
+	.prose ul:is(.wp-block-list, :not([class])) {
+		list-style: disc;
+	}
+
+	.prose ol:is(.wp-block-list, :not([class])) {
+		list-style: decimal;
+	}
+
+	.prose ul:is(.wp-block-list, :not([class])) ul {
+		list-style: circle;
+	}
+
+	.prose :is(ul, ol):is(.wp-block-list, :not([class])) > li + li {
+		margin-top: 0.625rem;
+	}
+
+	.prose :is(ul, ol):is(.wp-block-list, :not([class])) > li::marker {
+		color: var(--color-ink-primary);
+	}
+
+	/* Danh sách lồng nhau: cách mục cha 10px. */
+	.prose li > :is(ul, ol) {
+		margin-top: 0.625rem;
 	}
 
 	.prose a:not([class]) {
@@ -48,6 +75,17 @@
 	.prose strong {
 		color: var(--color-ink-primary);
 	}
+}
+
+/* ---------- Caption ảnh trong bài (core/image, gallery, video, embed…): ink-muted, text-meta (14px desktop) ---------- */
+
+.prose figure .wp-element-caption,
+.prose figure > figcaption {
+	@apply text-meta;
+
+	margin: 0.75rem 0 0;
+	color: var(--color-ink-muted);
+	text-align: left;
 }
 
 /* ---------- core/quote: trích dẫn nổi bật ---------- */

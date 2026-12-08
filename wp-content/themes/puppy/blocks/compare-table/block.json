@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/compare-table",
+	"title": "Puppy Compare Table",
+	"category": "puppy",
+	"icon": "editor-table",
+	"description": "Bảng so sánh sản phẩm / khóa học: mỗi cột có ảnh, badge, tên, button + ghi chú / link phụ; cột nổi bật nền xanh nhạt; các hàng tiêu chí nhập tay. Bảng <table> thật, cuộn ngang trên mobile (cột tiêu chí dính bên trái).",
+	"keywords": [ "compare", "comparison", "table", "versus", "so sánh", "puppy" ],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"attributes": {
+		"caption": { "type": "string", "default": "Course comparison" },
+		"featureLabel": { "type": "string", "default": "Feature" },
+		"showImages": { "type": "boolean", "default": true },
+		"showActions": { "type": "boolean", "default": true },
+		"actionLabel": { "type": "string", "default": "Official Offer" },
+		"columns": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"title": "Puppy Start Right Academy",
+					"badge": "Best Overall",
+					"badgeVariant": "green",
+					"highlight": true,
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": "",
+					"buttonText": "Check Price & Site",
+					"buttonUrl": "#",
+					"buttonVariant": "primary",
+					"buttonNewTab": true,
+					"buttonSponsored": true,
+					"noteText": "Viewing this review",
+					"noteUrl": ""
+				},
+				{
+					"title": "Daily Pup Foundations",
+					"badge": "Best Self-Study",
+					"badgeVariant": "plain",
+					"highlight": false,
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": "",
+					"buttonText": "Check Price & Site",
+					"buttonUrl": "#",
+					"buttonVariant": "secondary",
+					"buttonNewTab": true,
+					"buttonSponsored": true,
+					"noteText": "or read our review",
+					"noteUrl": "#"
+				}
+			]
+		},
+		"rows": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{ "label": "Best For", "values": [ "First-time families wanting weekly structure", "Busy owners wanting quick self-paced clips" ] },
+				{ "label": "Instructor", "values": [ "Dr. Clara Vance, DVM, CPDT-KA", "Liam Mercer, KPA-CTP" ] }
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

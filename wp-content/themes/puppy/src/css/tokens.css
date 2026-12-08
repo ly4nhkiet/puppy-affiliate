@@ -18,6 +18,7 @@
 	--color-accent-amber: var(--wp--preset--color--accent-amber);
 	--color-brand-green-tint: var(--wp--preset--color--brand-green-tint);
 	--color-line-soft: var(--wp--preset--color--line-soft);
+	--color-ink-muted: var(--wp--preset--color--ink-muted);
 	--color-brand-green-hover: var(--wp--custom--color--brand-green-hover);
 	--color-line: var(--wp--custom--color--line);
 	--color-danger: var(--wp--custom--color--danger);
@@ -49,6 +50,7 @@
 	--accent-amber: var(--wp--preset--color--accent-amber);
 	--brand-green-tint: var(--wp--preset--color--brand-green-tint);
 	--line-soft: var(--wp--preset--color--line-soft);
+	--ink-muted: var(--wp--preset--color--ink-muted);
 	--brand-green-hover: var(--wp--custom--color--brand-green-hover);
 	--line: var(--wp--custom--color--line);
 	--danger: var(--wp--custom--color--danger);

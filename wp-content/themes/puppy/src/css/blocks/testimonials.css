@@ -1,0 +1,109 @@
+/*
+ * Block puppy/testimonials — thẻ cảm nhận (blocks/testimonials/).
+ *
+ * Thẻ nền paper-stone, viền line-soft, bo 10px: ảnh nhỏ 3rem + tên (đậm) + dòng phụ (text-meta, ink-muted),
+ * trích dẫn text-meta có dấu “ ” (CSS). Mobile 1 cột, từ md theo số cột (tối đa 3 từ lg).
+ */
+
+@layer components {
+	.testimonials {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem 1.125rem;
+	}
+
+	.testimonials--cols-2,
+	.testimonials--cols-3 {
+		@variant md {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.testimonials--cols-3 {
+		@variant lg {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.testimonial {
+		min-width: 0;
+		margin: 0;
+		padding: 1.25rem;
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-ui);
+		background-color: var(--color-paper-stone);
+	}
+
+	.testimonial__person {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+	}
+
+	.testimonial__avatar {
+		flex-shrink: 0;
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--radius-ui);
+		object-fit: cover;
+	}
+
+	.testimonial__who {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+
+	.testimonial__name {
+		@apply text-h6;
+
+		color: var(--color-ink-primary);
+	}
+
+	.testimonial__meta {
+		@apply text-meta;
+
+		color: var(--color-ink-muted);
+	}
+
+	.testimonial__quote {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.testimonial__quote p {
+		@apply text-meta;
+
+		margin: 0;
+		color: var(--color-ink-body);
+		line-height: 1.6;
+	}
+
+	.testimonial__quote p::before {
+		content: "“";
+	}
+
+	.testimonial__quote p::after {
+		content: "”";
+	}
+
+	/* ---------- Chỉ dùng trong editor ---------- */
+
+	.testimonial__pick {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border: 1px dashed var(--color-line);
+		border-radius: var(--radius-ui);
+	}
+
+	.testimonial__pick .components-button {
+		min-width: 0;
+		padding: 0 0.25rem;
+	}
+}

@@ -230,8 +230,12 @@
 			warnings.push( warning( __( 'Không có bài viết đã xuất bản phù hợp — block không hiển thị trên frontend.', 'puppy' ) ) );
 		}
 
+		const grid = attributes.layout === 'grid';
+		const columns = [ 2, 3, 4 ].includes( Number( attributes.columns ) ) ? Number( attributes.columns ) : 3;
 		const blockProps = useBlockProps( {
-			className: 'block-section post-list' + ( rest.length ? '' : ' post-list--single' ),
+			className: grid
+				? `block-section post-list post-list--grid post-list--cols-${ columns }`
+				: 'block-section post-list' + ( rest.length ? '' : ' post-list--single' ),
 			style: sectionStyle( attributes ),
 		} );
 
@@ -240,7 +244,34 @@
 				? el( ItemTools, { index: indexOf( post ), total: ids.length, onMove: moveId, onRemove: removeId } )
 				: null;
 
-		const preview = featured
+		// Kiểu lưới: mọi bài là thẻ — khớp nhánh `grid` trong render.php.
+		const gridPreview = visible.length
+			? el(
+					'div',
+					{ className: 'post-list__cards-wrap' },
+					el(
+						'ul',
+						{ className: 'post-list__cards' },
+						visible.map( ( post ) =>
+							el(
+								'li',
+								{ key: post.id, className: 'post-list__card' },
+								el(
+									'article',
+									null,
+									tools( post ),
+									attributes.showFeaturedImage !== false && el( FeaturedImage, { post } ),
+									el( PostText, { post, attributes, categories, defaultCategory } )
+								)
+							)
+						)
+					)
+			  )
+			: null;
+
+		const preview = grid
+			? gridPreview
+			: featured
 			? el(
 					'div',
 					{ className: 'post-list__grid' },
@@ -293,6 +324,30 @@
 				null,
 				el(
 					PanelBody,
+					{ title: __( 'Bố cục', 'puppy' ) },
+					el( Choice, {
+						label: __( 'Kiểu', 'puppy' ),
+						value: grid ? 'grid' : 'featured',
+						options: [
+							{ label: __( 'Bài nổi bật + danh sách', 'puppy' ), value: 'featured' },
+							{ label: __( 'Lưới thẻ', 'puppy' ), value: 'grid' },
+						],
+						onChange: ( value ) => setAttributes( { layout: value } ),
+					} ),
+					grid &&
+						el( Choice, {
+							label: __( 'Số cột (desktop)', 'puppy' ),
+							value: String( columns ),
+							options: [
+								{ label: '2', value: '2' },
+								{ label: '3', value: '3' },
+								{ label: '4', value: '4' },
+							],
+							onChange: ( value ) => setAttributes( { columns: Number( value ) } ),
+						} )
+				),
+				el(
+					PanelBody,
 					{ title: __( 'Bài viết', 'puppy' ) },
 					el( Choice, {
 						label: __( 'Nguồn', 'puppy' ),
@@ -314,7 +369,7 @@
 						} ),
 					! manual &&
 						el( RangeControl, {
-							label: __( 'Số bài (gồm bài nổi bật)', 'puppy' ),
+							label: grid ? __( 'Số bài', 'puppy' ) : __( 'Số bài (gồm bài nổi bật)', 'puppy' ),
 							value: attributes.postsToShow,
 							onChange: ( value ) => setAttributes( { postsToShow: value ?? 4 } ),
 							min: 1,
@@ -347,12 +402,12 @@
 					PanelBody,
 					{ title: __( 'Hiển thị', 'puppy' ), initialOpen: false },
 					[
-						[ 'showFeaturedImage', __( 'Ảnh bài nổi bật', 'puppy' ) ],
+						[ 'showFeaturedImage', grid ? __( 'Ảnh đại diện', 'puppy' ) : __( 'Ảnh bài nổi bật', 'puppy' ) ],
 						[ 'showCategory', __( 'Chuyên mục', 'puppy' ) ],
 						[ 'showReadTime', __( 'Thời gian đọc (min_read)', 'puppy' ) ],
 						[ 'showExcerpt', __( 'Mô tả (Excerpt, tối đa 3 dòng)', 'puppy' ) ],
-						[ 'showFeaturedLink', __( 'Link dưới bài nổi bật', 'puppy' ) ],
-					].map( ( [ key, label ] ) =>
+						! grid && [ 'showFeaturedLink', __( 'Link dưới bài nổi bật', 'puppy' ) ],
+					].filter( Boolean ).map( ( [ key, label ] ) =>
 						el( ToggleControl, {
 							key,
 							label,

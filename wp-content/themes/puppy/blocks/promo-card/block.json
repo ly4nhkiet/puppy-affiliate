@@ -112,9 +112,7 @@
 				"type": "string"
 			},
 			"default": [
-				"Structured week-by-week video lessons from pickup day through 6 months",
-				"100% fear-free troubleshooting for crate whining & indoor setbacks",
-				"Printable daily household checklists for couples, kids & pet sitters"
+				"Structured week-by-week video lessons from pickup day through 6 months"
 			]
 		},
 		"showButton": {

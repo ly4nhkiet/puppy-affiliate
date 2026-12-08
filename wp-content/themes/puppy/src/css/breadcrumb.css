@@ -43,12 +43,6 @@
 		text-decoration: none;
 	}
 
-	a.breadcrumb__link:hover {
-		color: var(--color-brand-green);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
 	a.breadcrumb__link:focus-visible {
 		border-radius: 0.125rem;
 		outline: 2px solid var(--color-brand-green);
@@ -60,4 +54,21 @@
 		font-weight: 500;
 		overflow-wrap: anywhere;
 	}
+}
+
+/*
+ * Màu link viết NGOÀI @layer: Group / Column có "Link color" (Gutenberg) sinh rule
+ * `.wp-elements-N a:where(:not(.wp-element-button)) { color: … }` ngoài layer, đè .breadcrumb__link
+ * (vd. Group nền paper-stone chọn link paper-stone → "Home" chìm vào nền). Breadcrumb luôn giữ màu
+ * của design system, giống breadcrumb bài viết / trang hub.
+ */
+.breadcrumb a.breadcrumb__link {
+	color: var(--color-ink-body);
+	text-decoration: none;
+}
+
+.breadcrumb a.breadcrumb__link:hover {
+	color: var(--color-brand-green);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }

@@ -49,11 +49,30 @@ require get_template_directory() . '/inc/post-meta.php';
 require get_template_directory() . '/inc/post-disclosure.php';
 require get_template_directory() . '/inc/post-header.php';
 require get_template_directory() . '/inc/post-toc.php';
+require get_template_directory() . '/inc/post-author-box.php';
+require get_template_directory() . '/inc/post-related.php';
+require get_template_directory() . '/inc/archive-hub.php';
+require get_template_directory() . '/inc/breadcrumb.php';
+require get_template_directory() . '/inc/page-menu.php';
 require get_template_directory() . '/inc/acf/post-fields.php';
+require get_template_directory() . '/inc/acf/term-fields.php';
 require get_template_directory() . '/inc/block-helpers.php';
 require get_template_directory() . '/inc/blocks.php';
 require get_template_directory() . '/inc/group-section.php';
 require get_template_directory() . '/inc/group-grid-gap.php';
+require get_template_directory() . '/inc/columns-gap.php';
+require get_template_directory() . '/inc/prose-style.php';
+require get_template_directory() . '/inc/block-styles.php';
+
+/**
+ * Form builder: Forms (admin) + shortcode [puppy_form id="…"] + xử lý gửi / entries.
+ */
+require get_template_directory() . '/inc/forms/forms.php';
+require get_template_directory() . '/inc/forms/submit.php';
+require get_template_directory() . '/inc/forms/shortcode.php';
+if ( is_admin() ) {
+	require get_template_directory() . '/inc/forms/admin.php';
+}
 
 /**
  * Ẩn / hiện tiêu đề mặc định của page.

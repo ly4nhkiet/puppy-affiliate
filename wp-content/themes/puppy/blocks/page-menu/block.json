@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/page-menu",
+	"title": "Puppy Page Menu",
+	"category": "puppy",
+	"icon": "menu",
+	"description": "Menu điều hướng giữa các trang (ví dụ Information Pages): danh sách dọc trên desktop, hàng tab cuộn ngang trên mobile. Mục lấy từ menu ở Appearance → Menus, trang đang xem được đánh dấu.",
+	"keywords": [
+		"menu",
+		"navigation",
+		"sidebar",
+		"information pages",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"usesContext": [
+		"postId"
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+		"menuId": {
+			"type": "number",
+			"default": 0
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		},
+		"label": {
+			"type": "string",
+			"default": "Information Pages"
+		},
+		"sticky": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

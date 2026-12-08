@@ -207,30 +207,53 @@
 	}
 
 	/**
+	 * Cấp thẻ tiêu đề section: 1–6, sai / trống = 2 (khớp section-header.php).
+	 * Chỉ đổi thẻ HTML (SEO / outline), cỡ chữ giữ text-h2 theo vai trò.
+	 */
+	function headingLevel( value ) {
+		const level = parseInt( value, 10 );
+		return level >= 1 && level <= 6 ? level : 2;
+	}
+
+	/**
 	 * Tiêu đề + mô tả đầu section (khớp template-parts/components/section-header.php).
-	 * Đọc attributes: showHeading, showDescription, heading, description, headingLevel, headerAlign
+	 * Đọc attributes: (tùy chọn) showEyebrow, eyebrow, headingSize ('sm'), wide;
+	 * showHeading, showDescription, heading, description, headingLevel, headerAlign
 	 * và (tùy chọn) showLink, linkText — CTA link bên phải, URL nhập ở sidebar.
 	 */
 	function SectionHeader( { attributes, setAttributes } ) {
+		const showEyebrow = !! attributes.showEyebrow;
 		const showHeading = attributes.showHeading !== false;
 		const showDescription = attributes.showDescription !== false;
 		const showLink = !! attributes.showLink;
 
-		if ( ! showHeading && ! showDescription && ! showLink ) {
+		if ( ! showEyebrow && ! showHeading && ! showDescription && ! showLink ) {
 			return null;
 		}
 
 		const className =
 			'block-section__header' +
 			( attributes.headerAlign === 'center' ? ' block-section__header--center' : '' ) +
-			( showLink ? ' block-section__header--with-link' : '' );
+			( showLink ? ' block-section__header--with-link' : '' ) +
+			( attributes.headingSize === 'sm' ? ' block-section__header--sm' : '' ) +
+			( attributes.wide ? ' block-section__header--wide' : '' );
 		const style = headerColorStyle( attributes );
 
 		const text = [
+			showEyebrow &&
+				el( RichText, {
+					key: 'eyebrow',
+					tagName: 'p',
+					className: 'block-section__eyebrow',
+					value: attributes.eyebrow,
+					onChange: ( value ) => setAttributes( { eyebrow: value } ),
+					placeholder: __( 'Eyebrow…', 'puppy' ),
+					allowedFormats: [ 'core/bold', 'core/italic' ],
+				} ),
 			showHeading &&
 				el( RichText, {
 					key: 'heading',
-					tagName: attributes.headingLevel === 3 ? 'h3' : 'h2',
+					tagName: 'h' + headingLevel( attributes.headingLevel ),
 					className: 'block-section__title',
 					value: attributes.heading,
 					onChange: ( value ) => setAttributes( { heading: value } ),
@@ -328,11 +351,9 @@
 			} ),
 			el( SelectControl, {
 				label: __( 'Thẻ tiêu đề', 'puppy' ),
-				value: String( attributes.headingLevel || 2 ),
-				options: [
-					{ label: 'H2', value: '2' },
-					{ label: 'H3', value: '3' },
-				],
+				value: String( headingLevel( attributes.headingLevel ) ),
+				options: [ 1, 2, 3, 4, 5, 6 ].map( ( level ) => ( { label: 'H' + level, value: String( level ) } ) ),
+				help: __( 'Chỉ đổi thẻ HTML (cấu trúc heading / SEO), cỡ chữ giữ nguyên. Mỗi trang chỉ nên có một H1.', 'puppy' ),
 				onChange: ( value ) => setAttributes( { headingLevel: Number( value ) } ),
 				__next40pxDefaultSize: true,
 				__nextHasNoMarginBottom: true,
@@ -442,8 +463,247 @@
 		);
 	}
 
+	/**
+	 * Panel sidebar quản lý danh sách của RichList: mỗi mục một dòng (xem trước text) + ↑ ↓ / Xóa, nút "Thêm mục".
+	 * Dùng kèm RichList để xóa / đổi thứ tự được cả khi không thao tác trên canvas.
+	 * Danh sách object (vd. thẻ { title, text }): truyền getLabel + newItem.
+	 */
+	function RichListPanel( {
+		title,
+		items,
+		onChange,
+		max = 20,
+		initialOpen = true,
+		getLabel = null, // mục dạng object: hàm trả về text xem trước (mặc định: chính mục là chuỗi HTML)
+		newItem = '', // giá trị mục mới khi bấm "Thêm mục"
+		addLabel = null,
+	} ) {
+		const { PanelBody, Flex, FlexItem } = wp.components;
+		const list = Array.isArray( items ) ? items : [];
+		const plain = ( value ) => String( value || '' ).replace( /<[^>]*>/g, '' ).trim();
+
+		return el(
+			PanelBody,
+			{ title: `${ title } (${ list.length })`, initialOpen },
+			list.map( ( item, index ) =>
+				el(
+					Flex,
+					{ key: index, align: 'center', gap: 1, style: { marginBottom: '8px' } },
+					el(
+						FlexItem,
+						{ isBlock: true, style: { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } },
+						`${ index + 1 }. ${ plain( getLabel ? getLabel( item ) : item ) || __( '(trống)', 'puppy' ) }`
+					),
+					el( Button, {
+						icon: 'arrow-up-alt2',
+						size: 'small',
+						label: __( 'Lên trước', 'puppy' ),
+						disabled: index === 0,
+						onClick: () => onChange( move( list, index, index - 1 ) ),
+					} ),
+					el( Button, {
+						icon: 'arrow-down-alt2',
+						size: 'small',
+						label: __( 'Ra sau', 'puppy' ),
+						disabled: index === list.length - 1,
+						onClick: () => onChange( move( list, index, index + 1 ) ),
+					} ),
+					el( Button, {
+						icon: 'trash',
+						size: 'small',
+						isDestructive: true,
+						label: __( 'Xóa mục', 'puppy' ),
+						onClick: () => onChange( removeAt( list, index ) ),
+					} )
+				)
+			),
+			list.length < max &&
+				el(
+					Button,
+					{
+						variant: 'secondary',
+						icon: 'plus',
+						onClick: () => onChange( [ ...list, typeof newItem === 'object' ? { ...newItem } : newItem ] ),
+					},
+					addLabel || __( 'Thêm mục', 'puppy' )
+				)
+		);
+	}
+
+	/* ---------- Icon dùng chung (dữ liệu từ puppy_block_icons() — inc/block-helpers.php) ---------- */
+
+	const blockIcons = () => window.puppyBlockIcons || {};
+
+	/** SVG icon trang trí theo slug (khớp puppy_block_icon_svg()); slug lạ = null. */
+	const iconSvg = ( slug, className ) => {
+		const icon = blockIcons()[ slug ];
+		if ( ! icon ) {
+			return null;
+		}
+		return el(
+			'svg',
+			{
+				className,
+				width: 20,
+				height: 20,
+				viewBox: '0 0 24 24',
+				fill: 'none',
+				stroke: 'currentColor',
+				strokeWidth: 1.6,
+				strokeLinecap: 'round',
+				strokeLinejoin: 'round',
+				'aria-hidden': true,
+			},
+			icon.paths.map( ( d, i ) => el( 'path', { key: i, d } ) )
+		);
+	};
+
+	/** Options cho SelectControl chọn icon. */
+	const iconOptions = () => [
+		{ label: __( '— Không có icon —', 'puppy' ), value: '' },
+		...Object.keys( blockIcons() ).map( ( slug ) => ( { label: blockIcons()[ slug ].label, value: slug } ) ),
+	];
+
+	/* ---------- Ảnh của một mục (imageId / imageUrl / imageAlt) ---------- */
+
+	/** Chuẩn hóa media chọn từ Media Library thành patch { imageId, imageUrl, imageAlt }. */
+	const mediaPatch = ( media ) => ( {
+		imageId: media.id,
+		imageUrl: media.sizes?.large?.url || media.url,
+		imageAlt: media.alt || '',
+	} );
+
+	const EMPTY_IMAGE = { imageId: 0, imageUrl: '', imageAlt: '' };
+
+	/**
+	 * Ảnh trên canvas: có ảnh thì hiện <img>, chưa có thì ô placeholder với nút "Chọn ảnh".
+	 * Khi block đang chọn và đã có ảnh: nút Đổi / Xóa ảnh nhỏ bên dưới.
+	 * onChange nhận patch { imageId, imageUrl, imageAlt }.
+	 */
+	function ImagePicker( { item, onChange, isSelected, imgClassName, placeholderClassName, label } ) {
+		const { MediaUpload, MediaUploadCheck } = wp.blockEditor;
+		const url = item && item.imageUrl;
+
+		const picker = ( render ) =>
+			el(
+				MediaUploadCheck,
+				null,
+				el( MediaUpload, {
+					onSelect: ( media ) => onChange( mediaPatch( media ) ),
+					allowedTypes: [ 'image' ],
+					value: item && item.imageId,
+					render,
+				} )
+			);
+
+		if ( ! url ) {
+			return picker( ( { open } ) =>
+				el(
+					'div',
+					{ className: placeholderClassName || 'puppy-image-placeholder' },
+					el( Button, { variant: 'secondary', size: 'small', onClick: open }, label || __( 'Chọn ảnh', 'puppy' ) )
+				)
+			);
+		}
+
+		return el(
+			Fragment,
+			null,
+			el( 'img', { className: imgClassName, src: url, alt: item.imageAlt || '' } ),
+			isSelected &&
+				el(
+					'span',
+					{ className: 'puppy-image-tools' },
+					picker( ( { open } ) => el( Button, { size: 'small', variant: 'secondary', onClick: open }, __( 'Đổi ảnh', 'puppy' ) ) ),
+					el(
+						Button,
+						{ size: 'small', variant: 'secondary', isDestructive: true, onClick: () => onChange( { ...EMPTY_IMAGE } ) },
+						__( 'Xóa ảnh', 'puppy' )
+					)
+				)
+		);
+	}
+
+	/** Danh sách link { text, url, newTab } sửa ở sidebar (dùng cho notice-bar…). */
+	function LinkListPanel( { title, items, onChange, max = 6, initialOpen = false } ) {
+		const { PanelBody, Card, CardBody } = wp.components;
+		const list = Array.isArray( items ) ? items : [];
+
+		return el(
+			PanelBody,
+			{ title: `${ title } (${ list.length })`, initialOpen },
+			list.map( ( item, index ) =>
+				el(
+					Card,
+					{ key: index, size: 'small', style: { marginBottom: 12 } },
+					el(
+						CardBody,
+						null,
+						el( TextControl, {
+							label: __( 'Text', 'puppy' ) + ` #${ index + 1 }`,
+							value: item.text || '',
+							onChange: ( value ) => onChange( updateAt( list, index, { text: value } ) ),
+							__next40pxDefaultSize: true,
+							__nextHasNoMarginBottom: true,
+						} ),
+						el( TextControl, {
+							label: __( 'URL', 'puppy' ),
+							type: 'url',
+							value: item.url || '',
+							onChange: ( value ) => onChange( updateAt( list, index, { url: value } ) ),
+							__next40pxDefaultSize: true,
+							__nextHasNoMarginBottom: true,
+						} ),
+						el( ToggleControl, {
+							label: __( 'Mở trong tab mới', 'puppy' ),
+							checked: !! item.newTab,
+							onChange: ( value ) => onChange( updateAt( list, index, { newTab: value } ) ),
+							__nextHasNoMarginBottom: true,
+						} ),
+						el(
+							'div',
+							{ style: { display: 'flex', gap: 4 } },
+							el( Button, {
+								icon: 'arrow-up-alt2',
+								size: 'small',
+								label: __( 'Lên trước', 'puppy' ),
+								disabled: index === 0,
+								onClick: () => onChange( move( list, index, index - 1 ) ),
+							} ),
+							el( Button, {
+								icon: 'arrow-down-alt2',
+								size: 'small',
+								label: __( 'Ra sau', 'puppy' ),
+								disabled: index === list.length - 1,
+								onClick: () => onChange( move( list, index, index + 1 ) ),
+							} ),
+							el(
+								Button,
+								{ variant: 'link', isDestructive: true, onClick: () => onChange( removeAt( list, index ) ) },
+								__( 'Xóa', 'puppy' )
+							)
+						)
+					)
+				)
+			),
+			list.length < max &&
+				el(
+					Button,
+					{ variant: 'secondary', icon: 'plus', onClick: () => onChange( [ ...list, { text: '', url: '#', newTab: false } ] ) },
+					__( 'Thêm link', 'puppy' )
+				)
+		);
+	}
+
 	window.puppyBlockEditor = {
+		iconSvg,
+		iconOptions,
+		mediaPatch,
+		EMPTY_IMAGE,
+		ImagePicker,
+		LinkListPanel,
 		RichList,
+		RichListPanel,
 		updateAt,
 		replaceAt,
 		removeAt,

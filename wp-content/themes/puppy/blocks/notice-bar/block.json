@@ -5,7 +5,7 @@
 	"title": "Puppy Notice Bar",
 	"category": "puppy",
 	"icon": "info-outline",
-	"description": "Hộp ghi chú / callout: tiêu đề tùy chọn (đậm hoặc eyebrow màu nhấn), nhãn đậm + nội dung, danh sách ✓; 6 màu theo token, viền vạch trái / quanh / không. Dùng cho Editorial Note, Key Takeaways, Treat Timing Rule…",
+	"description": "Hộp ghi chú / callout: tiêu đề tùy chọn (đậm hoặc eyebrow màu nhấn), nhãn đậm + nội dung, danh sách ✓, hàng link CTA, button tùy chọn; 6 màu theo token, viền vạch trái / quanh + vạch / khung đều / không. Dùng cho Editorial Note, Key Takeaways, Treat Timing Rule, hộp CTA, hộp link tài nguyên…",
 	"keywords": [
 		"notice",
 		"note",
@@ -45,6 +45,7 @@
 			"enum": [
 				"bar",
 				"outline",
+				"box",
 				"plain"
 			],
 			"default": "bar"
@@ -118,6 +119,65 @@
 			},
 			"default": [
 				"<strong>First point:</strong> Short explanation of the takeaway."
+			]
+		},
+		"showButton": {
+			"type": "boolean",
+			"default": false
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Compare Top Courses"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "#"
+		},
+		"buttonVariant": {
+			"type": "string",
+			"enum": [
+				"primary",
+				"secondary",
+				"white"
+			],
+			"default": "primary"
+		},
+		"buttonSize": {
+			"type": "string",
+			"enum": [
+				"default",
+				"md",
+				"sm"
+			],
+			"default": "md"
+		},
+		"buttonNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"buttonSponsored": {
+			"type": "boolean",
+			"default": false
+		},
+		"buttonArrow": {
+			"type": "boolean",
+			"default": false
+		},
+		"showLinks": {
+			"type": "boolean",
+			"default": false
+		},
+		"links": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			},
+			"default": [
+				{
+					"text": "All Free Guides",
+					"url": "#",
+					"newTab": false
+				}
 			]
 		}
 	},

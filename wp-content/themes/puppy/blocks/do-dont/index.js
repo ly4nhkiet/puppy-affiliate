@@ -12,13 +12,16 @@
 	const { useBlockProps, InspectorControls, RichText } = wp.blockEditor;
 	const { PanelBody, ToggleControl, SelectControl } = wp.components;
 
-	const { RichList } = window.puppyBlockEditor;
+	const { RichList, RichListPanel } = window.puppyBlockEditor;
 	const TAGS = [ 'h2', 'h3', 'h4', 'p' ];
 
 	function Edit( { attributes: a, setAttributes, isSelected } ) {
 		const tag = TAGS.includes( a.titleTag ) ? a.titleTag : 'p';
 		const cols = [ 'do', 'dont' ].filter( ( key ) => a[ key === 'do' ? 'showDo' : 'showDont' ] );
-		const blockProps = useBlockProps( { className: 'do-dont' + ( cols.length === 1 ? ' do-dont--single' : '' ) } );
+		const variant = [ 'proscons', 'fit' ].includes( a.variant ) ? a.variant : '';
+		const blockProps = useBlockProps( {
+			className: 'do-dont' + ( variant ? ` do-dont--${ variant }` : '' ) + ( cols.length === 1 ? ' do-dont--single' : '' ),
+		} );
 
 		const inspector = el(
 			InspectorControls,
@@ -26,6 +29,18 @@
 			el(
 				PanelBody,
 				{ title: __( 'Hiển thị', 'puppy' ) },
+				el( SelectControl, {
+					label: __( 'Kiểu', 'puppy' ),
+					value: variant || 'default',
+					options: [
+						{ label: __( 'Nên làm / nên tránh (✓ / icon amber)', 'puppy' ), value: 'default' },
+						{ label: __( 'Ưu / nhược điểm (+ / −)', 'puppy' ), value: 'proscons' },
+						{ label: __( 'Phù hợp / không phù hợp (2 hộp)', 'puppy' ), value: 'fit' },
+					],
+					onChange: ( value ) => setAttributes( { variant: value } ),
+					__next40pxDefaultSize: true,
+					__nextHasNoMarginBottom: true,
+				} ),
 				el( ToggleControl, {
 					label: __( 'Cột “Nên làm” (✓ xanh)', 'puppy' ),
 					checked: !! a.showDo,
@@ -47,7 +62,21 @@
 					__next40pxDefaultSize: true,
 					__nextHasNoMarginBottom: true,
 				} )
-			)
+			),
+			a.showDo &&
+				el( RichListPanel, {
+					title: __( 'Nên làm', 'puppy' ),
+					items: a.doItems,
+					onChange: ( value ) => setAttributes( { doItems: value } ),
+					initialOpen: false,
+				} ),
+			a.showDont &&
+				el( RichListPanel, {
+					title: __( 'Nên tránh', 'puppy' ),
+					items: a.dontItems,
+					onChange: ( value ) => setAttributes( { dontItems: value } ),
+					initialOpen: false,
+				} )
 		);
 
 		const column = ( key ) =>

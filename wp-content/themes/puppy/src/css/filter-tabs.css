@@ -1,0 +1,78 @@
+/*
+ * Filter tab — xem mục "Các pattern khác" trong CLAUDE.md.
+ *
+ * Tab là link (lọc bằng URL): <nav class="filter-tabs"><ul class="filter-tabs__list"><li class="filter-tabs__item">
+ * <a class="filter-tabs__link" aria-current="page">Label <span class="filter-tabs__count">14</span></a>…
+ * Active: chữ brand-green + gạch chân 2px brand-green; thường ink-body, số đếm nhạt; divider `line` dưới cả hàng.
+ * Hàng tab cuộn ngang khi không đủ chỗ (mobile), không xuống dòng.
+ */
+
+@layer components {
+	.filter-tabs {
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.filter-tabs::-webkit-scrollbar {
+		display: none;
+	}
+
+	.filter-tabs__list {
+		display: flex;
+		gap: 1.75rem;
+		width: max-content;
+		min-width: 100%;
+		margin: 0;
+		padding: 0;
+		box-shadow: inset 0 -1px 0 var(--color-line);
+		list-style: none;
+	}
+
+	.filter-tabs__link {
+		@apply text-ui;
+
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.375rem;
+		min-height: 2.75rem;
+		padding-block: 0.75rem;
+		border-bottom: 2px solid transparent;
+		color: var(--color-ink-body);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color 150ms ease, border-color 150ms ease;
+	}
+
+	.filter-tabs__link:hover {
+		color: var(--color-ink-primary);
+		border-bottom-color: var(--color-line);
+	}
+
+	.filter-tabs__link:focus-visible {
+		border-radius: 0.25rem;
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: -2px;
+	}
+
+	.filter-tabs__link[aria-current="page"],
+	.filter-tabs__link[aria-selected="true"] {
+		border-bottom-color: var(--color-brand-green);
+		color: var(--color-brand-green);
+		font-weight: 600;
+	}
+
+	.filter-tabs__count {
+		@apply text-meta;
+
+		color: var(--color-ink-muted);
+		font-weight: 500;
+	}
+
+	.filter-tabs__link[aria-current="page"] .filter-tabs__count,
+	.filter-tabs__link[aria-selected="true"] .filter-tabs__count {
+		color: inherit;
+	}
+}

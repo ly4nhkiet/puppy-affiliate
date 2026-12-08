@@ -1,0 +1,28 @@
+/*
+ * Block puppy/breadcrumb — blocks/breadcrumb/.
+ *
+ * Khung căn lề quanh component breadcrumb (src/css/breadcrumb.css).
+ */
+
+@layer components {
+	.breadcrumb-block {
+		display: flex;
+		min-width: 0;
+	}
+
+	.breadcrumb-block--center {
+		justify-content: center;
+	}
+
+	.breadcrumb-block--right {
+		justify-content: flex-end;
+	}
+
+	.breadcrumb-block--center .breadcrumb__list {
+		justify-content: center;
+	}
+
+	.breadcrumb-block--right .breadcrumb__list {
+		justify-content: flex-end;
+	}
+}

@@ -1,0 +1,142 @@
+/*
+ * Form builder — component template-parts/components/form.php (shortcode [puppy_form id="…"]).
+ *
+ * Field dùng class chung của forms.css (field, field__label, field__control, field__select, field__error,
+ * has-error, form-error-box). File này: khung form, lưới field, radio / checkbox, help, honeypot.
+ *
+ * --card: nền paper-stone, viền line-soft, bo 14px, padding 24px (mobile) / 28px (md+).
+ * Lưới: 1 cột; từ md field "half" chiếm nửa hàng. Field cách nhau 24px, label → field 8px.
+ */
+
+@layer components {
+	.puppy-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.puppy-form--card {
+		padding: 1.5rem;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 0.875rem;
+		background-color: var(--color-paper-stone);
+
+		@variant md {
+			padding: 1.75rem;
+		}
+	}
+
+	.puppy-form__status:not(:has(> :not([hidden]))) {
+		display: none;
+	}
+
+	.puppy-form__status > * + * {
+		margin-top: 0.75rem;
+	}
+
+	.puppy-form__errors:focus,
+	.puppy-form__success:focus {
+		outline: none;
+	}
+
+	.puppy-form__errors a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.puppy-form__fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+
+		@variant md {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.puppy-form__fields > .field {
+		grid-column: 1 / -1;
+		margin: 0;
+	}
+
+	@variant md {
+		.puppy-form__fields > .puppy-form__field--half {
+			grid-column: auto;
+		}
+	}
+
+	/* fieldset (radio / checkbox nhiều lựa chọn): bỏ khung mặc định. */
+	.puppy-form__group {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.puppy-form__group > legend {
+		margin-bottom: 0.5rem;
+		padding: 0;
+	}
+
+	.field__choices {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.field__choice {
+		@apply text-ui;
+
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		min-height: 2.375rem; /* vùng bấm 38px */
+		color: var(--color-ink-body);
+		font-weight: 400;
+		cursor: pointer;
+	}
+
+	.field__choice input {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin: 0;
+		accent-color: var(--color-brand-green);
+		cursor: pointer;
+	}
+
+	.field__choice input:focus-visible {
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	.has-error .field__choice input {
+		outline: 1px solid var(--color-danger);
+		outline-offset: 1px;
+	}
+
+	.field__help {
+		@apply text-meta;
+
+		margin: 0;
+		color: var(--color-ink-muted);
+	}
+
+	/* Honeypot chống spam: ẩn khỏi người dùng và trình đọc màn hình. */
+	.puppy-form__hp {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.puppy-form__submit[disabled] {
+		opacity: 0.7;
+		cursor: progress;
+	}
+}

@@ -5,7 +5,7 @@
 	"title": "Puppy Post List",
 	"category": "puppy",
 	"icon": "excerpt-view",
-	"description": "Danh sách bài viết: bài đầu nổi bật (ảnh + tiêu đề + mô tả + link cố định) bên trái, các bài còn lại xếp cột bên phải. Chuyên mục, thời gian đọc (ACF min_read), tiêu đề, excerpt lấy động từ bài viết.",
+	"description": "Danh sách bài viết: bài đầu nổi bật (ảnh + tiêu đề + mô tả + link cố định) bên trái, các bài còn lại xếp cột bên phải. Chuyên mục, thời gian đọc (ACF min_read), tiêu đề, excerpt lấy động từ bài viết. Kiểu Lưới: thẻ ảnh + chuyên mục + thời gian đọc + tiêu đề + excerpt, 2–4 cột có đường chia dọc.",
 	"keywords": [
 		"post",
 		"posts",
@@ -20,6 +20,23 @@
 		"anchor": true
 	},
 	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"featured",
+				"grid"
+			],
+			"default": "featured"
+		},
+		"columns": {
+			"type": "number",
+			"enum": [
+				2,
+				3,
+				4
+			],
+			"default": 3
+		},
 		"source": {
 			"type": "string",
 			"enum": [

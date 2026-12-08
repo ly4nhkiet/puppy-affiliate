@@ -27,6 +27,13 @@ function puppy_register_blocks() {
 		true
 	);
 
+	// Bộ icon dùng chung (nguồn: puppy_block_icons()) cho puppyBlockEditor.iconSvg().
+	wp_add_inline_script(
+		'puppy-block-editor',
+		'window.puppyBlockIcons = ' . wp_json_encode( puppy_block_icons() ) . ';',
+		'before'
+	);
+
 	$block_dirs = glob( get_template_directory() . '/blocks/*', GLOB_ONLYDIR );
 
 	foreach ( (array) $block_dirs as $block_dir ) {
@@ -36,6 +43,17 @@ function puppy_register_blocks() {
 	}
 }
 add_action( 'init', 'puppy_register_blocks' );
+
+/**
+ * Pattern category for the theme's page templates (patterns/*.php).
+ */
+function puppy_register_pattern_categories() {
+	register_block_pattern_category(
+		'puppy-pages',
+		array( 'label' => __( 'Puppy – Trang mẫu', 'puppy' ) )
+	);
+}
+add_action( 'init', 'puppy_register_pattern_categories', 9 );
 
 /**
  * Nhóm block "Puppy" trong bảng chèn block.

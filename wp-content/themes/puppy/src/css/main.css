@@ -13,11 +13,17 @@
 @import "./badges.css";
 @import "./links.css";
 @import "./forms.css";
+@import "./puppy-form.css";
 @import "./notices.css";
 @import "./breadcrumb.css";
 @import "./post-header.css";
 @import "./toc.css";
 @import "./post-body.css";
+@import "./author-box.css";
+@import "./post-related.css";
+@import "./filter-tabs.css";
+@import "./pagination.css";
+@import "./archive-hub.css";
 @import "./content.css";
 @import "./blocks/section.css";
 @import "./blocks/hero-banner.css";
@@ -25,12 +31,19 @@
 @import "./blocks/card-grid.css";
 @import "./blocks/schedule-planner.css";
 @import "./blocks/badge.css";
+@import "./blocks/breadcrumb.css";
+@import "./blocks/page-menu.css";
 @import "./blocks/page-listing.css";
 @import "./blocks/post-list.css";
 @import "./blocks/faq.css";
 @import "./blocks/button.css";
 @import "./blocks/promo-card.css";
 @import "./blocks/do-dont.css";
+@import "./blocks/toc.css";
+@import "./blocks/testimonials.css";
+@import "./blocks/package-options.css";
+@import "./blocks/compare-table.css";
+@import "./block-styles.css";
 
 @layer base {
 	/* clip (không phải hidden) để không làm hỏng header sticky; chặn thanh cuộn ngang do section tràn 100vw. */

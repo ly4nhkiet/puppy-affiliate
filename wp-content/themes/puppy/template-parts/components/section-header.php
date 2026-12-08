@@ -6,10 +6,13 @@
  * Editor tương ứng: puppyBlockEditor.SectionHeader (blocks/shared/editor.js).
  *
  * get_template_part( 'template-parts/components/section-header', null, array(
+ *     'eyebrow'     => '01 • Why This Course Exists', // dòng nhỏ màu nhấn phía trên tiêu đề (HTML), rỗng = không có
  *     'heading'     => 'Sound Familiar? …',   // HTML từ RichText
  *     'description' => 'Select the exact…',   // HTML từ RichText
- *     'level'       => 2,                     // 2 | 3
+ *     'level'       => 2,                     // 1–6 (sai / trống = 2); chỉ đổi thẻ, cỡ chữ giữ text-h2
  *     'align'       => 'left',                // left | center
+ *     'size'        => 'default',             // default (text-h2) | sm (text-h2-post — section trong cột nội dung)
+ *     'wide'        => false,                 // true = bỏ giới hạn 37rem, rộng theo cột
  *     'link_text'   => 'Browse All Free Guides', // CTA link (tùy chọn): cần cả text + url mới render
  *     'link_url'    => '/guides/',
  *     'link_new_tab' => false,
@@ -25,10 +28,13 @@
 $puppy_args = wp_parse_args(
 	$args ?? array(),
 	array(
+		'eyebrow'           => '',
 		'heading'           => '',
 		'description'       => '',
 		'level'             => 2,
 		'align'             => 'left',
+		'size'              => 'default',
+		'wide'              => false,
 		'link_text'         => '',
 		'link_url'          => '',
 		'link_new_tab'      => false,
@@ -39,13 +45,14 @@ $puppy_args = wp_parse_args(
 	)
 );
 
+$puppy_eyebrow     = trim( (string) $puppy_args['eyebrow'] );
 $puppy_heading     = trim( (string) $puppy_args['heading'] );
 $puppy_description = trim( (string) $puppy_args['description'] );
 $puppy_link_text   = trim( wp_strip_all_tags( (string) $puppy_args['link_text'] ) );
 $puppy_link_url    = trim( (string) $puppy_args['link_url'] );
 $puppy_has_link    = '' !== $puppy_link_text && '' !== $puppy_link_url;
 
-if ( '' === $puppy_heading && '' === $puppy_description && ! $puppy_has_link ) {
+if ( '' === $puppy_eyebrow && '' === $puppy_heading && '' === $puppy_description && ! $puppy_has_link ) {
 	return;
 }
 
@@ -64,12 +71,15 @@ foreach (
 	}
 }
 
-$puppy_tag     = 3 === (int) $puppy_args['level'] ? 'h3' : 'h2';
+$puppy_level   = (int) $puppy_args['level'];
+$puppy_tag     = 'h' . ( $puppy_level >= 1 && $puppy_level <= 6 ? $puppy_level : 2 );
 $puppy_classes = array_filter(
 	array(
 		'block-section__header',
 		'center' === $puppy_args['align'] ? 'block-section__header--center' : '',
 		$puppy_has_link ? 'block-section__header--with-link' : '',
+		'sm' === $puppy_args['size'] ? 'block-section__header--sm' : '',
+		$puppy_args['wide'] ? 'block-section__header--wide' : '',
 		$puppy_args['class'],
 	)
 );
@@ -77,6 +87,9 @@ $puppy_classes = array_filter(
 <div class="<?php echo esc_attr( implode( ' ', $puppy_classes ) ); ?>"<?php echo '' !== $puppy_style ? ' style="' . esc_attr( $puppy_style ) . '"' : ''; ?>>
 	<?php if ( $puppy_has_link ) : ?>
 		<div class="block-section__header-main">
+	<?php endif; ?>
+	<?php if ( '' !== $puppy_eyebrow ) : ?>
+		<p class="block-section__eyebrow"><?php echo wp_kses_post( $puppy_eyebrow ); ?></p>
 	<?php endif; ?>
 	<?php if ( '' !== $puppy_heading ) : ?>
 		<<?php echo esc_html( $puppy_tag ); ?> class="block-section__title"><?php echo wp_kses_post( $puppy_heading ); ?></<?php echo esc_html( $puppy_tag ); ?>>

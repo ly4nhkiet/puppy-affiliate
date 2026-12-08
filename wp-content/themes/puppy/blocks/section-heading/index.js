@@ -10,7 +10,7 @@
 	const { createElement: el, Fragment } = wp.element;
 	const { __ } = wp.i18n;
 	const { useBlockProps, InspectorControls } = wp.blockEditor;
-	const { PanelBody } = wp.components;
+	const { PanelBody, ToggleControl } = wp.components;
 	const {
 		SectionControls,
 		sectionStyle,
@@ -18,13 +18,23 @@
 		SectionHeaderControls,
 		SectionHeaderLinkControls,
 		SectionHeaderColorControls,
+		Choice,
 	} = window.puppyBlockEditor;
 
 	function Edit( { attributes, setAttributes } ) {
 		const blockProps = useBlockProps( {
-			className: 'block-section section-heading',
+			className: 'block-section section-heading' + ( attributes.showDivider ? ' section-heading--divider' : '' ),
 			style: sectionStyle( attributes ),
 		} );
+
+		const toggle = ( key, label, help ) =>
+			el( ToggleControl, {
+				label,
+				help,
+				checked: !! attributes[ key ],
+				onChange: ( value ) => setAttributes( { [ key ]: value } ),
+				__nextHasNoMarginBottom: true,
+			} );
 
 		return el(
 			Fragment,
@@ -35,7 +45,19 @@
 				el(
 					PanelBody,
 					{ title: __( 'Tiêu đề', 'puppy' ) },
-					el( SectionHeaderControls, { attributes, setAttributes } )
+					toggle( 'showEyebrow', __( 'Hiện eyebrow (dòng nhỏ phía trên)', 'puppy' ) ),
+					el( SectionHeaderControls, { attributes, setAttributes } ),
+					el( Choice, {
+						label: __( 'Cỡ tiêu đề', 'puppy' ),
+						value: attributes.headingSize === 'sm' ? 'sm' : 'default',
+						options: [
+							{ label: __( 'Lớn (section)', 'puppy' ), value: 'default' },
+							{ label: __( 'Nhỏ (trong cột)', 'puppy' ), value: 'sm' },
+						],
+						onChange: ( value ) => setAttributes( { headingSize: value } ),
+					} ),
+					toggle( 'wide', __( 'Rộng theo cột', 'puppy' ), __( 'Tắt: tiêu đề + mô tả rộng tối đa ~600px.', 'puppy' ) ),
+					toggle( 'showDivider', __( 'Đường kẻ phía trên', 'puppy' ), __( 'Padding trên nằm phía trên đường kẻ; dưới đường kẻ cách 48px.', 'puppy' ) )
 				),
 				el(
 					PanelBody,

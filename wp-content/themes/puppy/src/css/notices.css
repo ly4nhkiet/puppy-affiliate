@@ -7,7 +7,8 @@
  * </div>
  *
  * Màu (chỉ dùng token theme): notice--stone (mặc định) | --green | --amber | --neutral | --dark | --danger.
- * Viền: notice--bar (vạch 3px bên trái, mặc định) | notice--outline (viền 1px quanh + vạch trái) | notice--plain (không viền).
+ * Viền: notice--bar (vạch 3px bên trái, mặc định) | notice--outline (viền 1px quanh + vạch trái) |
+ * notice--box (khung 1px đều 4 cạnh, không vạch) | notice--plain (không viền).
  * Khác: notice--rounded (bo 10px), notice--lg (chữ text-body thay cho text-meta).
  *
  * Tùy chọn trong .notice__content: tiêu đề phía trên (.notice__title--heading: đậm text-h5 ink-primary,
@@ -85,6 +86,10 @@
 		border-top-width: 1px;
 		border-right-width: 1px;
 		border-bottom-width: 1px;
+	}
+
+	.notice--box {
+		border-width: 1px;
 	}
 
 	.notice--rounded {
@@ -174,6 +179,37 @@
 
 	.notice--lg {
 		padding: 1.375rem 1.5rem;
+	}
+
+	/* Hàng link CTA ("AM/PM Potty Schedule Builder →"). */
+	.notice__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		margin: 0.875rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.notice__links .link-cta {
+		color: var(--notice-accent);
+	}
+
+	.notice--neutral .notice__links .link-cta {
+		color: var(--color-brand-green);
+	}
+
+	.notice__links .link-cta:hover {
+		color: var(--notice-label);
+	}
+
+	/* Button dưới nội dung (CTA, vd. "Compare Top Courses"). */
+	.notice__actions {
+		margin-top: 1.125rem;
+	}
+
+	.notice__title--heading + .notice__body {
+		margin-top: -0.25rem;
 	}
 
 	.notice__label {

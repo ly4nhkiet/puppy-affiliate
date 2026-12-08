@@ -18,18 +18,28 @@
 @import "./forms.css";
 @import "./notices.css";
 @import "./content.css";
+@import "./breadcrumb.css";
 @import "./blocks/section.css";
 @import "./blocks/hero-banner.css";
 @import "./blocks/problem.css";
 @import "./blocks/card-grid.css";
 @import "./blocks/schedule-planner.css";
 @import "./blocks/badge.css";
+@import "./blocks/breadcrumb.css";
+@import "./blocks/page-menu.css";
 @import "./blocks/page-listing.css";
 @import "./blocks/post-list.css";
 @import "./blocks/faq.css";
 @import "./blocks/button.css";
 @import "./blocks/promo-card.css";
 @import "./blocks/do-dont.css";
+@import "./toc.css";
+@import "./author-box.css";
+@import "./blocks/toc.css";
+@import "./blocks/testimonials.css";
+@import "./blocks/package-options.css";
+@import "./blocks/compare-table.css";
+@import "./block-styles.css";
 
 /* Body của editor dùng font và màu chữ mặc định của theme. */
 .editor-styles-wrapper {
@@ -49,6 +59,45 @@
 	}
 }
 
+/*
+ * Breadcrumb (block puppy/breadcrumb), Page Menu (puppy/page-menu): reset của editor (:where(.editor-styles-wrapper) ol { margin/padding: revert })
+ * nằm ngoài layer nên đè .breadcrumb__list → ol bị thụt lề 40px + margin 1em. Viết lại ngoài layer để preview
+ * giống frontend / breadcrumb bài viết: "Home / Trang hiện tại" sát lề, không bullet.
+ */
+.editor-styles-wrapper .breadcrumb__list,
+.editor-styles-wrapper .page-menu__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/*
+ * Editor không có preflight của Tailwind → box-sizing mặc định content-box, padding cộng thêm vào
+ * min-height / width (vd. mục Page Menu cao 56 + 28px). Block Puppy dùng border-box như frontend.
+ * :where() = specificity 0, chỉ thay mặc định của trình duyệt.
+ */
+:where(.editor-styles-wrapper) :where([class*="wp-block-puppy-"], [class*="wp-block-puppy-"] *, [class*="wp-block-puppy-"] *::before, [class*="wp-block-puppy-"] *::after) {
+	box-sizing: border-box;
+}
+
+/*
+ * Page Menu trong editor:
+ * - wrapper block bị core đặt position: relative (ngoài layer) nên `top` của --sticky đẩy block xuống
+ *   ~96px → bỏ top (editor không cần dính khi cuộn);
+ * - reset `p { margin: revert }` của editor đè margin nhãn → khai báo lại như frontend.
+ */
+.editor-styles-wrapper .page-menu-block--sticky {
+	top: auto;
+}
+
+.editor-styles-wrapper .page-menu__label {
+	margin: 0 0 0.5rem;
+
+	@media (width >= 48rem) {
+		margin-bottom: 1rem;
+	}
+}
+
 /* Danh sách sửa trên canvas (puppyBlockEditor.RichList): nút ↑ ↓ / Xóa cạnh mục, nút Thêm mục. */
 .puppy-rich-list__tools {
 	display: inline-flex;
@@ -59,4 +108,50 @@
 
 .puppy-rich-list__add {
 	margin-top: 0.5rem;
+}
+
+/*
+ * Ảnh chọn trên canvas (puppyBlockEditor.ImagePicker): ô placeholder mặc định + nút Đổi / Xóa ảnh.
+ */
+.puppy-image-placeholder {
+	display: grid;
+	place-items: center;
+	min-height: 6rem;
+	border: 1px dashed var(--color-line);
+	border-radius: var(--radius-ui);
+}
+
+.puppy-image-tools {
+	display: inline-flex;
+	gap: 0.25rem;
+	margin-top: 0.375rem;
+}
+
+/* Ô chọn ảnh trong avatar của Puppy Author Box. */
+.author-box__pick {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+}
+
+/*
+ * Reset của editor (:where(.editor-styles-wrapper) ul/ol { margin / padding: revert }) nằm ngoài layer nên
+ * đè class của block → danh sách bị thụt lề + bullet. Viết lại ngoài layer cho các block mới.
+ */
+.editor-styles-wrapper :is(.notice__links, .author-box__tags, .package__features, .hero-banner__specs, .toc__list) {
+	margin-inline: 0;
+	list-style: none;
+}
+
+.editor-styles-wrapper :is(.notice__links, .author-box__tags, .hero-banner__specs) {
+	padding: 0;
+}
+
+.editor-styles-wrapper .package__features {
+	padding: 0 0 0 1.125rem;
+}
+
+.editor-styles-wrapper .toc__list {
+	padding: 0;
 }

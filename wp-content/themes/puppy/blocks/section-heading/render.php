@@ -17,6 +17,11 @@ $puppy_heading = wp_parse_args(
 	array(
 		'headingLevel'     => 2,
 		'headerAlign'      => 'left',
+		'showEyebrow'      => false,
+		'eyebrow'          => '',
+		'headingSize'      => 'default',
+		'wide'             => false,
+		'showDivider'      => false,
 		'showHeading'      => true,
 		'showDescription'  => true,
 		'heading'          => '',
@@ -31,18 +36,19 @@ $puppy_heading = wp_parse_args(
 	)
 );
 
-$puppy_title = $puppy_heading['showHeading'] ? trim( (string) $puppy_heading['heading'] ) : '';
-$puppy_desc  = $puppy_heading['showDescription'] ? trim( (string) $puppy_heading['description'] ) : '';
-$puppy_link  = $puppy_heading['showLink'] ? trim( wp_strip_all_tags( (string) $puppy_heading['linkText'] ) ) : '';
-$puppy_url   = $puppy_heading['showLink'] ? trim( (string) $puppy_heading['linkUrl'] ) : '';
+$puppy_eyebrow = $puppy_heading['showEyebrow'] ? trim( (string) $puppy_heading['eyebrow'] ) : '';
+$puppy_title   = $puppy_heading['showHeading'] ? trim( (string) $puppy_heading['heading'] ) : '';
+$puppy_desc    = $puppy_heading['showDescription'] ? trim( (string) $puppy_heading['description'] ) : '';
+$puppy_link    = $puppy_heading['showLink'] ? trim( wp_strip_all_tags( (string) $puppy_heading['linkText'] ) ) : '';
+$puppy_url     = $puppy_heading['showLink'] ? trim( (string) $puppy_heading['linkUrl'] ) : '';
 
-if ( '' === $puppy_title && '' === $puppy_desc && ( '' === $puppy_link || '' === $puppy_url ) ) {
+if ( '' === $puppy_eyebrow && '' === $puppy_title && '' === $puppy_desc && ( '' === $puppy_link || '' === $puppy_url ) ) {
 	return;
 }
 
 $puppy_wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => 'block-section section-heading',
+		'class' => 'block-section section-heading' . ( $puppy_heading['showDivider'] ? ' section-heading--divider' : '' ),
 		'style' => puppy_block_section_style( $puppy_heading, false ),
 	)
 );
@@ -54,10 +60,13 @@ $puppy_wrapper = get_block_wrapper_attributes(
 			'template-parts/components/section-header',
 			null,
 			array(
+				'eyebrow'           => $puppy_eyebrow,
 				'heading'           => $puppy_title,
 				'description'       => $puppy_desc,
 				'level'             => $puppy_heading['headingLevel'],
 				'align'             => $puppy_heading['headerAlign'],
+				'size'              => 'sm' === $puppy_heading['headingSize'] ? 'sm' : 'default',
+				'wide'              => (bool) $puppy_heading['wide'],
 				'link_text'         => $puppy_link,
 				'link_url'          => $puppy_url,
 				'link_new_tab'      => ! empty( $puppy_heading['linkNewTab'] ),

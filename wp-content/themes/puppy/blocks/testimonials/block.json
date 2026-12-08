@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/testimonials",
+	"title": "Puppy Testimonials",
+	"category": "puppy",
+	"icon": "format-quote",
+	"description": "Thẻ cảm nhận của học viên / khách hàng: ảnh nhỏ, tên, dòng phụ, trích dẫn. 1–3 cột; thêm / xóa / sắp xếp thẻ.",
+	"keywords": [ "testimonial", "review", "quote", "feedback", "cảm nhận", "puppy" ],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"attributes": {
+		"columns": { "type": "number", "enum": [ 1, 2, 3 ], "default": 2 },
+		"showImage": { "type": "boolean", "default": true },
+		"showMeta": { "type": "boolean", "default": true },
+		"items": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"name": "Hannah & Mark R.",
+					"meta": "10-wk Cavalier “Biscuit” • First-time owners",
+					"quote": "The crate-divider sizing and boring 5-minute yard rule cut our rug accidents from four a day down to zero within nine days—and night two had almost zero crying.",
+					"imageId": 0,
+					"imageUrl": "",
+					"imageAlt": ""
+				}
+			]
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

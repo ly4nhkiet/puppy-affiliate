@@ -5,13 +5,16 @@
 	"title": "Puppy List Card Grid",
 	"category": "puppy",
 	"icon": "grid-view",
-	"description": "Thẻ có số thứ tự, tiêu đề và mô tả; chế độ cột (2–4 cột, đường chia dọc) hoặc hàng (mỗi thẻ một hàng, đường kẻ ngang). Chọn màu số / tiêu đề / mô tả. Thêm / xóa / sửa / sắp xếp thẻ.",
+	"description": "Thẻ có số thứ tự / icon / ảnh, tiêu đề và mô tả; chế độ cột (2–4 cột) với kiểu thẻ: đường chia dọc, hộp riêng (nền paper-stone), lưới kẻ ô, bảng thông số (nhãn nhỏ + giá trị đậm); hoặc chế độ hàng (mỗi thẻ một hàng). Chọn màu số / tiêu đề / mô tả. Thêm / xóa / sửa / sắp xếp thẻ.",
 	"keywords": [
 		"card",
 		"grid",
 		"list",
 		"steps",
-		"puppy"
+		"puppy",
+		"features",
+		"facts",
+		"icon"
 	],
 	"textdomain": "puppy",
 	"supports": {
@@ -43,6 +46,32 @@
 				4
 			],
 			"default": 3
+		},
+		"cardStyle": {
+			"type": "string",
+			"enum": [
+				"plain",
+				"boxed",
+				"bordered",
+				"facts"
+			],
+			"default": "plain"
+		},
+		"cardSize": {
+			"type": "string",
+			"enum": [
+				"default",
+				"compact"
+			],
+			"default": "default"
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": false
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": false
 		},
 		"showNumber": {
 			"type": "boolean",
@@ -97,14 +126,6 @@
 				{
 					"title": "Predict by Bladder Age",
 					"text": "During active daytime play, an 8- to 10-week-old puppy can only hold their bladder for 45–60 minutes. Taking them out proactively prevents indoor habits from ever forming."
-				},
-				{
-					"title": "Manage Unsupervised Space",
-					"text": "Full house freedom too early invites hidden accidents. Use a cozy divider-sized crate, puppy playpen, or indoor leash tether whenever your eyes aren’t directly on your puppy."
-				},
-				{
-					"title": "Reward Within Three Seconds",
-					"text": "Deliver a soft, high-value treat beside your leg on the grass the second your puppy finishes—waiting until they walk back to the kitchen door rewards coming inside instead."
 				}
 			]
 		}

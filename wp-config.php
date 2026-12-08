@@ -91,6 +91,7 @@ define( 'WP_DEBUG', false );
 
 
 
+define( 'DUPLICATOR_AUTH_KEY', '(zj|jvi/.OQdEG;^5gI0U~~ETD*tjB!U[R|Jz!XZh#KT:GlWi0i /C^Do^OJ0W?F' );
 /* That's all, stop editing! Happy publishing. */
 
 /** Absolute path to the WordPress directory. */

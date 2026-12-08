@@ -1,0 +1,69 @@
+/*
+ * Block style cho core block — inc/block-styles.php.
+ *
+ * Viết ngoài @layer (giống style core block trong content.css): CSS của core block WordPress không nằm
+ * trong layer nên rule trong layer sẽ thua.
+ */
+
+/* core/column "Dính khi cuộn": chỉ khi các cột đứng cạnh nhau (WordPress xếp chồng cột dưới 782px). */
+@media (min-width: 782px) {
+	.wp-block-column.is-style-sticky {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + 6rem);
+		align-self: flex-start;
+	}
+
+	.wp-block-column.is-style-sticky > * + * {
+		margin-top: 1.25rem;
+	}
+}
+
+/* Editor: không dính (wrapper block của editor đặt position riêng). */
+.editor-styles-wrapper .wp-block-column.is-style-sticky {
+	position: static;
+}
+
+/* core/list "Checklist ✓". */
+ul.wp-block-list.is-style-checklist,
+ol.wp-block-list.is-style-checklist {
+	@apply text-body;
+
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--color-ink-body);
+}
+
+.wp-block-list.is-style-checklist > li {
+	position: relative;
+	margin: 0;
+	padding-left: 1.5rem;
+}
+
+.wp-block-list.is-style-checklist > li + li {
+	margin-top: 0.875rem;
+}
+
+.wp-block-list.is-style-checklist > li::before {
+	content: "";
+	position: absolute;
+	top: 0.35em;
+	left: 0;
+	width: 0.875rem;
+	height: 0.875rem;
+	background-color: var(--color-brand-green);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3L13 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.wp-block-list.is-style-checklist > li::marker {
+	content: none;
+}
+
+.wp-block-list.is-style-checklist strong {
+	color: var(--color-ink-primary);
+}
+
+/* core/image "Bo góc 10px". */
+.wp-block-image.is-style-rounded-ui img {
+	border-radius: var(--radius-ui);
+}
