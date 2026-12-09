@@ -5,7 +5,8 @@
  * - Mục cấp 1: nhãn bọc trong `.site-nav__label` (gạch chân khi hover / mở),
  *   mục có menu con thêm icon chevron `.site-nav__chevron` (trang trí).
  * - Mục cấp 2: thêm dòng mô tả `.site-nav__desc` lấy từ ô "Description" của
- *   mục menu (Appearance → Menus → Screen Options → bật "Description").
+ *   mục menu (Appearance → Menus → Screen Options → bật "Description"); trống thì
+ *   lấy Excerpt của Page / Post hoặc Description của chuyên mục được link.
  *
  * Style: src/css/header.css.
  *
@@ -35,7 +36,7 @@ function puppy_header_nav_item_title( $title, $menu_item, $args, $depth ) {
 		return $html;
 	}
 
-	$description = isset( $menu_item->description ) ? trim( $menu_item->description ) : '';
+	$description = puppy_header_nav_item_description( $menu_item );
 	if ( '' !== $description ) {
 		$html .= '<span class="site-nav__desc">' . esc_html( $description ) . '</span>';
 	}
@@ -43,3 +44,182 @@ function puppy_header_nav_item_title( $title, $menu_item, $args, $depth ) {
 	return $html;
 }
 add_filter( 'nav_menu_item_title', 'puppy_header_nav_item_title', 10, 4 );
+
+/**
+ * Mô tả mục con: ô "Description" của mục menu; trống thì lấy Excerpt của Page / Post
+ * được link, hoặc Description của chuyên mục / thẻ được link (rút gọn 14 từ).
+ *
+ * @param WP_Post $menu_item Mục menu.
+ * @return string Văn bản thuần (chưa escape).
+ */
+function puppy_header_nav_item_description( $menu_item ) {
+	$description = isset( $menu_item->description ) ? trim( wp_strip_all_tags( $menu_item->description ) ) : '';
+
+	if ( '' === $description && ! empty( $menu_item->object_id ) ) {
+		if ( 'post_type' === $menu_item->type ) {
+			$description = (string) get_post_field( 'post_excerpt', (int) $menu_item->object_id, 'raw' );
+		} elseif ( 'taxonomy' === $menu_item->type ) {
+			$description = (string) term_description( (int) $menu_item->object_id, $menu_item->object );
+		}
+
+		$description = trim( wp_strip_all_tags( $description ) );
+		if ( '' !== $description ) {
+			$description = wp_trim_words( $description, 14 );
+		}
+	}
+
+	return $description;
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Link "View all …" cuối dropdown.
+ *
+ * Nhập ở Appearance → Menus, trong mục cấp 1 có menu con: "Link cuối dropdown
+ * – text" + "– URL". Thiếu text hoặc URL (hoặc mục không có menu con) = ẩn.
+ * Link được thêm vào menu con như một mục cuối, class `site-nav__view-all`.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Meta key của link "View all".
+ *
+ * @return array{text: string, url: string}
+ */
+function puppy_header_view_all_keys() {
+	return array(
+		'text' => '_puppy_view_all_text',
+		'url'  => '_puppy_view_all_url',
+	);
+}
+
+/**
+ * Ô nhập trong màn hình Appearance → Menus (chỉ hiện ở mục cấp 1, xem CSS bên dưới).
+ *
+ * @param int     $item_id   ID mục menu.
+ * @param WP_Post $menu_item Mục menu.
+ */
+function puppy_header_view_all_fields( $item_id, $menu_item ) {
+	$keys = puppy_header_view_all_keys();
+	$text = get_post_meta( $item_id, $keys['text'], true );
+	$url  = get_post_meta( $item_id, $keys['url'], true );
+	?>
+	<div class="puppy-view-all-fields description-wide">
+		<p class="field-puppy-view-all-text description description-wide">
+			<label for="edit-puppy-view-all-text-<?php echo esc_attr( $item_id ); ?>">
+				<?php esc_html_e( 'Dropdown footer link – text (e.g. "View all apartment guides")', 'puppy' ); ?><br />
+				<input type="text" id="edit-puppy-view-all-text-<?php echo esc_attr( $item_id ); ?>" class="widefat" name="puppy_view_all_text[<?php echo esc_attr( $item_id ); ?>]" value="<?php echo esc_attr( $text ); ?>" />
+			</label>
+		</p>
+		<p class="field-puppy-view-all-url description description-wide">
+			<label for="edit-puppy-view-all-url-<?php echo esc_attr( $item_id ); ?>">
+				<?php esc_html_e( 'Dropdown footer link – URL (leave text or URL empty to hide)', 'puppy' ); ?><br />
+				<input type="url" id="edit-puppy-view-all-url-<?php echo esc_attr( $item_id ); ?>" class="widefat code" name="puppy_view_all_url[<?php echo esc_attr( $item_id ); ?>]" value="<?php echo esc_attr( $url ); ?>" />
+			</label>
+		</p>
+	</div>
+	<?php
+}
+add_action( 'wp_nav_menu_item_custom_fields', 'puppy_header_view_all_fields', 10, 2 );
+
+/**
+ * Chỉ hiện ô nhập ở mục cấp 1 (độ sâu đổi khi kéo thả nên ẩn bằng CSS).
+ */
+function puppy_header_view_all_admin_css() {
+	echo '<style>.menu-item:not(.menu-item-depth-0) .puppy-view-all-fields{display:none}</style>';
+}
+add_action( 'admin_head-nav-menus.php', 'puppy_header_view_all_admin_css' );
+
+/**
+ * Lưu link "View all" khi lưu menu (nonce đã được core kiểm tra trong nav-menus.php).
+ *
+ * @param int $menu_id         ID menu.
+ * @param int $menu_item_db_id ID mục menu.
+ */
+function puppy_header_view_all_save( $menu_id, $menu_item_db_id ) {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce update-nav_menu đã kiểm tra trong core.
+	if ( ! isset( $_POST['puppy_view_all_text'] ) && ! isset( $_POST['puppy_view_all_url'] ) ) {
+		return;
+	}
+
+	$keys = puppy_header_view_all_keys();
+	$text = isset( $_POST['puppy_view_all_text'][ $menu_item_db_id ] ) ? sanitize_text_field( wp_unslash( $_POST['puppy_view_all_text'][ $menu_item_db_id ] ) ) : '';
+	$url  = isset( $_POST['puppy_view_all_url'][ $menu_item_db_id ] ) ? esc_url_raw( wp_unslash( $_POST['puppy_view_all_url'][ $menu_item_db_id ] ) ) : '';
+	// phpcs:enable
+
+	foreach ( array( 'text' => $text, 'url' => $url ) as $field => $value ) {
+		if ( '' === $value ) {
+			delete_post_meta( $menu_item_db_id, $keys[ $field ] );
+		} else {
+			update_post_meta( $menu_item_db_id, $keys[ $field ], $value );
+		}
+	}
+}
+add_action( 'wp_update_nav_menu_item', 'puppy_header_view_all_save', 10, 2 );
+
+/**
+ * Thêm link "View all" làm mục cuối của menu con (menu-1).
+ *
+ * @param array    $items Danh sách mục menu đã sắp xếp.
+ * @param stdClass $args  Tham số wp_nav_menu().
+ * @return array
+ */
+function puppy_header_view_all_items( $items, $args ) {
+	if ( ! isset( $args->theme_location ) || 'menu-1' !== $args->theme_location ) {
+		return $items;
+	}
+
+	$parents_with_children = array();
+	foreach ( $items as $item ) {
+		if ( $item->menu_item_parent ) {
+			$parents_with_children[ (int) $item->menu_item_parent ] = true;
+		}
+	}
+
+	$keys  = puppy_header_view_all_keys();
+	$extra = array();
+
+	foreach ( $items as $item ) {
+		$item_id = (int) $item->db_id;
+		if ( $item->menu_item_parent || empty( $parents_with_children[ $item_id ] ) ) {
+			continue;
+		}
+
+		$text = get_post_meta( $item_id, $keys['text'], true );
+		$url  = get_post_meta( $item_id, $keys['url'], true );
+		if ( '' === trim( (string) $text ) || '' === trim( (string) $url ) ) {
+			continue;
+		}
+
+		$fake_id = 900000000 + $item_id;
+
+		$extra[] = new WP_Post(
+			(object) array(
+				'ID'               => $fake_id,
+				'db_id'            => $fake_id,
+				'post_type'        => 'nav_menu_item',
+				'post_title'       => $text,
+				'title'            => $text,
+				'url'              => $url,
+				'menu_item_parent' => (string) $item_id,
+				'object_id'        => $fake_id,
+				'object'           => 'custom',
+				'type'             => 'custom',
+				'type_label'       => '',
+				'target'           => '',
+				'attr_title'       => '',
+				'description'      => '',
+				'xfn'              => '',
+				'classes'          => array( 'menu-item', 'site-nav__view-all' ),
+				'current'          => false,
+			)
+		);
+	}
+
+	return $extra ? array_merge( $items, $extra ) : $items;
+}
+add_filter( 'wp_nav_menu_objects', 'puppy_header_view_all_items', 10, 2 );

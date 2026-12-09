@@ -10,8 +10,10 @@
  * - "Ngữ cảnh" (context) của trang = WP_Post (trang hub) hoặc WP_Term (chuyên mục). Field nội dung
  *   (inc/acf/term-fields.php) nhập trên trang hub; chuyên mục để trống field nào thì lấy của trang hub
  *   (trừ tiêu đề / mô tả).
- * - Bài nổi bật: bài ghim (ACF `pin_featured` của bài) mới nhất trong ngữ cảnh, không có thì bài mới nhất.
- *   Chỉ hiện ở trang 1 và luôn bị loại khỏi danh sách (mọi trang) để phân trang không lệch.
+ * - Bài nổi bật: **một bài ghim dùng chung** (ACF `pin_featured`, nhiều bài ghim thì lấy bài mới nhất) hiện ở
+ *   trang hub và mọi chuyên mục, kể cả chuyên mục bài không thuộc. Chưa ghim bài nào thì lấy bài mới nhất
+ *   của ngữ cảnh. Chỉ hiện ở trang 1 và luôn bị loại khỏi danh sách (mọi trang) để phân trang không lệch —
+ *   nên chỉ "biến mất" khỏi danh sách ở trang hub / chuyên mục chứa bài đó.
  * - Chữ dùng chung: Customize → Trang chuyên mục.
  *
  * @package puppy
@@ -249,7 +251,36 @@ function puppy_get_hub_count_label( $context ) {
 }
 
 /**
- * ID bài nổi bật: bài ghim mới nhất, không có thì bài mới nhất. 0 = không có / đã tắt.
+ * ID bài ghim dùng chung cho mọi trang hub / chuyên mục: bài `pin_featured` mới nhất. 0 = chưa ghim.
+ *
+ * @return int
+ */
+function puppy_get_hub_pinned_id() {
+	static $pinned = null;
+
+	if ( null === $pinned ) {
+		$ids = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'ignore_sticky_posts' => true,
+				'posts_per_page'      => 1,
+				'fields'              => 'ids',
+				'no_found_rows'       => true,
+				'suppress_filters'    => false,
+				'meta_key'            => 'pin_featured', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- 1 truy vấn / trang.
+				'meta_value'          => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+
+		$pinned = $ids ? (int) $ids[0] : 0;
+	}
+
+	return $pinned;
+}
+
+/**
+ * ID bài nổi bật: bài ghim dùng chung, chưa ghim thì bài mới nhất của ngữ cảnh. 0 = không có / đã tắt.
  *
  * @param WP_Post|WP_Term $context Ngữ cảnh.
  * @return int
@@ -261,30 +292,24 @@ function puppy_get_hub_featured_id( $context ) {
 		return 0;
 	}
 
+	$pinned = puppy_get_hub_pinned_id();
+	if ( $pinned ) {
+		return $pinned;
+	}
+
 	$key = puppy_hub_key( $context );
-	if ( isset( $cache[ $key ] ) ) {
-		return $cache[ $key ];
+	if ( ! isset( $cache[ $key ] ) ) {
+		$ids = get_posts(
+			puppy_hub_query_args( $context ) + array(
+				'posts_per_page'   => 1,
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => false,
+			)
+		);
+
+		$cache[ $key ] = $ids ? (int) $ids[0] : 0;
 	}
-
-	$base = puppy_hub_query_args( $context ) + array(
-		'posts_per_page'   => 1,
-		'fields'           => 'ids',
-		'no_found_rows'    => true,
-		'suppress_filters' => false,
-	);
-
-	$ids = get_posts(
-		$base + array(
-			'meta_key'   => 'pin_featured', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- 1 truy vấn / trang.
-			'meta_value' => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-		)
-	);
-
-	if ( ! $ids ) {
-		$ids = get_posts( $base );
-	}
-
-	$cache[ $key ] = $ids ? (int) $ids[0] : 0;
 
 	return $cache[ $key ];
 }
@@ -318,6 +343,7 @@ function puppy_hub_pre_get_posts( $query ) {
 	$query->set( 'posts_per_page', max( 1, min( 24, absint( puppy_hub_mod( 'puppy_archive_per_page' ) ) ) ) );
 	$query->set( 'ignore_sticky_posts', true );
 
+	// Bài ghim dùng chung: chỉ thực sự bị bớt khỏi danh sách ở hub / chuyên mục chứa bài.
 	$featured = puppy_get_hub_featured_id( $context );
 
 	if ( $featured ) {

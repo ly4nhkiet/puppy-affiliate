@@ -1,6 +1,6 @@
 <?php
 /**
- * Bài nổi bật đầu trang chuyên mục (bài ghim `pin_featured` hoặc mới nhất).
+ * Bài nổi bật đầu trang hub / chuyên mục (bài ghim `pin_featured` dùng chung cho mọi trang, chưa ghim thì bài mới nhất).
  *
  * Ảnh trái | badge + thời gian đọc, tiêu đề, excerpt, danh sách ✓ (`key_points`), CTA link.
  * Dữ liệu: puppy_get_hub_featured_args() (inc/archive-hub.php).

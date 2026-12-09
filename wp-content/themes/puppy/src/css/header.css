@@ -144,6 +144,13 @@
 		display: none;
 	}
 
+	/* Link "View all …" cuối dropdown (nhập ở mục cấp 1, inc/header-nav.php). */
+	.site-nav__menu .site-nav__view-all > a,
+	.site-nav__menu .site-nav__view-all > a:hover {
+		color: var(--color-brand-green);
+		font-weight: 600;
+	}
+
 	/* Desktop: menu nằm ngang. */
 	@media (width >= 64rem) {
 		.site-nav__inner {
@@ -271,7 +278,7 @@
 			padding: 0.625rem 0.875rem;
 			border-radius: 0.5rem;
 			color: var(--color-ink-primary);
-			font-size: 1.0625rem;
+			font-size: 0.9375rem; /* 15px */
 			line-height: 1.35;
 			transition: background-color 150ms ease;
 		}
@@ -286,6 +293,27 @@
 
 		.site-nav__menu .sub-menu a:focus-visible {
 			outline-offset: 0;
+		}
+
+		/* Link "View all": đường kẻ trên, chữ xanh 600, không nền khi hover. */
+		.site-nav__menu .sub-menu .site-nav__view-all {
+			margin-top: 0.25rem;
+			padding-top: 0.25rem;
+			border-top: 1px solid var(--color-line);
+		}
+
+		.site-nav__menu .sub-menu .site-nav__view-all > a {
+			color: var(--color-brand-green);
+			font-weight: 600;
+			background-color: transparent;
+		}
+
+		.site-nav__menu .sub-menu .site-nav__view-all > a:hover,
+		.site-nav__menu .sub-menu .site-nav__view-all > a:focus-visible {
+			color: var(--color-brand-green-hover);
+			background-color: transparent;
+			text-decoration: underline;
+			text-underline-offset: 0.1875rem;
 		}
 
 		@media (prefers-reduced-motion: reduce) {

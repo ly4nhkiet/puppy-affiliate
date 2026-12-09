@@ -27,4 +27,18 @@
 	.is-layout-flex.is-vertical > .wp-block-columns {
 		align-self: stretch;
 	}
+
+	/*
+	 * Block Puppy dạng section (block-section: section-heading, card-grid…) trong Stack / Row:
+	 * không co theo nội dung — nếu co, header có CTA link chỉ rộng bằng text + link nên link
+	 * nằm sát mô tả thay vì ở góc phải. Stack: giãn hết chiều ngang; Row: chiếm phần còn lại.
+	 */
+	.is-layout-flex.is-vertical > .block-section {
+		align-self: stretch;
+	}
+
+	.is-layout-flex:not(.is-vertical) > .block-section {
+		flex: 1 1 0%;
+		min-width: 0;
+	}
 }

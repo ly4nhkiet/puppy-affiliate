@@ -8,7 +8,7 @@
  * - Group "Tùy chọn bài viết" (sidebar): `hide_disclosure` — ẩn ghi chú affiliate (inc/post-disclosure.php),
  *   `hide_toc` — ẩn mục lục (inc/post-toc.php), `hide_author_box` — ẩn hộp tác giả (inc/post-author-box.php),
  *   `hide_related` / `hide_cta` — ẩn bài liên quan / CTA cuối bài (inc/post-related.php) cho riêng một bài. Hiện trên mọi post type public (trừ attachment).
- * - Group "Trang chuyên mục" (sidebar, chỉ Post): `pin_featured` — ghim làm bài nổi bật ở trang chuyên mục,
+ * - Group "Trang chuyên mục" (sidebar, chỉ Post): `pin_featured` — ghim làm bài nổi bật dùng chung cho trang hub + mọi chuyên mục,
  *   `key_points` — danh sách ✓ khi là bài nổi bật (mỗi dòng một ý), `short_note` — dòng phụ ở
  *   "Read in This Order" (inc/archive-hub.php).
  * - Group "Hộp tác giả" (Users → Profile): `author_headline` — dòng chức danh đầy đủ ở hộp tác giả cuối bài.
@@ -148,7 +148,7 @@ function puppy_register_acf_post_fields() {
 					'label'         => __( 'Ghim làm bài nổi bật', 'puppy' ),
 					'name'          => 'pin_featured',
 					'type'          => 'true_false',
-					'instructions'  => __( 'Hiện bài này ở ô nổi bật đầu trang chuyên mục (thay cho bài mới nhất). Nhiều bài cùng ghim thì bài mới nhất được chọn.', 'puppy' ),
+					'instructions'  => __( 'Hiện bài này ở ô nổi bật đầu trang hub và MỌI trang chuyên mục (dùng chung). Bài không hiện lại trong danh sách bên dưới ở chuyên mục chứa nó. Nhiều bài cùng ghim thì bài mới nhất được chọn; chưa ghim bài nào thì mỗi trang lấy bài mới nhất của nó.', 'puppy' ),
 					'ui'            => 1,
 					'default_value' => 0,
 				),
