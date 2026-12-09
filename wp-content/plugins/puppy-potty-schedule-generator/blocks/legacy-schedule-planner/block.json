@@ -2,20 +2,21 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "puppy/schedule-planner",
-	"title": "Puppy Daily Schedule",
-	"category": "puppy",
+	"title": "Puppy Daily Schedule (legacy)",
+	"category": "widgets",
 	"icon": "clock",
-	"description": "Công cụ lập lịch đi vệ sinh cho chó con: form (tuổi, số bữa, giờ dậy, giờ ngủ) bên trái, danh sách mốc giờ bên phải. Bấm nút để tính lịch theo engine Puppy Potty Schedule.",
+	"description": "Legacy theme block, now rendered by the Puppy Potty Schedule Generator plugin. Use the “Puppy Schedule Form” block for new content.",
 	"keywords": [
 		"schedule",
 		"planner",
 		"potty",
 		"puppy"
 	],
-	"textdomain": "puppy",
+	"textdomain": "puppy-potty-schedule",
 	"supports": {
 		"html": false,
-		"anchor": true
+		"anchor": true,
+		"inserter": false
 	},
 	"attributes": {
 		"paddingTop": {
@@ -171,5 +172,5 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"render": "file:./render.php"
+	"editorStyle": "ppsg-plugin-styles"
 }

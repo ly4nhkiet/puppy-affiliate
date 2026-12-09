@@ -1,24 +1,24 @@
 /**
- * Block puppy/schedule-planner — tính lịch trên frontend.
+ * Puppy Potty Schedule Generator — "checkpoints" layout controller (ES module).
  *
- * Markup (blocks/schedule-planner/render.php):
- * <div data-schedule-planner data-location="outdoor" data-strings="{…}">
- *   <form data-schedule-form> select[data-schedule-age], select[data-schedule-meals],
- *         input[data-schedule-wake], input[data-schedule-bed], [data-schedule-errors] </form>
- *   [data-schedule-note] [data-schedule-title] [data-schedule-badge] [data-schedule-callout]
- *   <ol data-schedule-list> … </ol>
+ * Markup: PPSG_Schedule_Plugin::render_checkpoints_markup()
+ * <div class="ppsg-wp-root ppsg-cp-root" data-mode="checkpoints" data-location="outdoor" data-strings="{…}">
+ *   <form data-ppsg-cp="form"> select[data-ppsg-cp="age"], select[data-ppsg-cp="meals"],
+ *         input[data-ppsg-cp="wake"], input[data-ppsg-cp="bed"], [data-ppsg-cp="errors"] </form>
+ *   [data-ppsg-cp="note"] [data-ppsg-cp="title"] [data-ppsg-cp="badge"] [data-ppsg-cp="callout"]
+ *   <ol data-ppsg-cp="list"> … </ol>
  * </div>
  *
- * Khi submit: lấy giá trị form → engine (src/js/lib/potty-engine) → lọc các mốc chính
- * (thức dậy, từng bữa ăn, sau giấc ngủ ngày, đi ngủ) → vẽ lại danh sách.
- * Chuỗi hiển thị lấy từ data-strings (PHP, dịch được qua text domain `puppy`).
+ * On submit: form values → engine (../engine) → keep the key checkpoints
+ * (wake-up, every meal, after daytime naps, bedtime) → redraw the list.
+ * Display strings come from data-strings (PHP, translatable).
  */
 import {
 	AGE_GROUPS,
 	deriveDefaultFeedingTimes,
 	generatePuppySchedule,
 	resolveAgeProfile,
-} from '../lib/potty-engine/index.js';
+} from '../engine/index.js';
 
 const ERROR_MESSAGES = {
 	BEDTIME_BEFORE_WAKEUP: 'errorOrder',
@@ -27,7 +27,7 @@ const ERROR_MESSAGES = {
 	INVALID_TIME_FORMAT: 'errorTime',
 };
 
-/** Thay %s / %1$s… trong chuỗi. */
+/** Replace %s / %1$s… placeholders. */
 function format( template, ...values ) {
 	let index = 0;
 	return String( template ).replace( /%(?:(\d+)\$)?s/g, ( _, position ) => {
@@ -36,7 +36,7 @@ function format( template, ...values ) {
 	} );
 }
 
-/** "07:30" → "07:30 AM" (giữ số 0 đầu như thiết kế). */
+/** "07:30" → "07:30 AM" (leading zero kept, as in the design). */
 function formatClock( hhmm ) {
 	const [ hours, minutes ] = hhmm.split( ':' ).map( Number );
 	const suffix = hours >= 12 ? 'PM' : 'AM';
@@ -44,12 +44,12 @@ function formatClock( hhmm ) {
 	return `${ String( h12 ).padStart( 2, '0' ) }:${ String( minutes ).padStart( 2, '0' ) } ${ suffix }`;
 }
 
-/** "07:30" → "7:30 AM" (dùng trong câu). */
+/** "07:30" → "7:30 AM" (inside sentences). */
 function formatClockShort( hhmm ) {
 	return formatClock( hhmm ).replace( /^0/, '' );
 }
 
-/** Nhóm tuổi của engine → [tuần đầu, tuần cuối]. */
+/** Engine age group → [first week, last week]. */
 function ageRange( ageWeeks ) {
 	const profile = resolveAgeProfile( ageWeeks );
 	const group = AGE_GROUPS.find( ( item ) => item.id === profile.groupId );
@@ -57,10 +57,10 @@ function ageRange( ageWeeks ) {
 }
 
 /**
- * Lọc lịch đầy đủ của engine thành các mốc chính để hiển thị.
+ * Reduce the engine's full schedule to the key checkpoints.
  *
- * @param {object} result   Kết quả generatePuppySchedule().
- * @param {object} strings  Chuỗi hiển thị.
+ * @param {object} result   generatePuppySchedule() result.
+ * @param {object} strings  Display strings.
  * @param {string} location outdoor | indoor | both.
  * @return {Array<{time: string, text: string, tag: string}>}
  */
@@ -76,7 +76,7 @@ export function buildCheckpoints( result, strings, location ) {
 			rows.push( { time: event.time, text: strings.wake[ location ], tag: strings.tagWake } );
 		} else if ( event.type === 'feeding' ) {
 			const index = meals.indexOf( event );
-			// 2 bữa: bữa thứ hai là bữa tối.
+			// 2 meals: the second one is dinner.
 			const name = meals.length === 2 && index === 1 ? mealNames[ mealNames.length - 1 ] : mealNames[ index ];
 			rows.push( {
 				time: event.time,
@@ -97,12 +97,12 @@ function renderRows( list, rows ) {
 	list.replaceChildren(
 		...rows.map( ( row ) => {
 			const item = document.createElement( 'li' );
-			item.className = 'schedule-planner__row';
+			item.className = 'ppsg-cp__row';
 
 			[
-				[ 'schedule-planner__time', formatClock( row.time ) ],
-				[ 'schedule-planner__text', row.text ],
-				[ 'schedule-planner__tag', row.tag ],
+				[ 'ppsg-cp__time', formatClock( row.time ) ],
+				[ 'ppsg-cp__text', row.text ],
+				[ 'ppsg-cp__tag', row.tag ],
 			].forEach( ( [ className, text ] ) => {
 				const span = document.createElement( 'span' );
 				span.className = className;
@@ -121,16 +121,16 @@ function showErrors( box, fields, errors, strings ) {
 	fields.wake.setAttribute( 'aria-invalid', String( invalid.has( 'wakeUpTime' ) ) );
 	fields.bed.setAttribute( 'aria-invalid', String( invalid.has( 'bedtime' ) ) );
 
-	// Lỗi về giờ dậy/giờ ngủ kéo theo lỗi giờ ăn → chỉ hiện lỗi gốc; không nhận ra lỗi nào thì hiện thông báo chung.
+	// Wake/bed errors cascade into feeding-time errors → show root causes only; unknown → generic message.
 	const known = errors.map( ( error ) => strings[ ERROR_MESSAGES[ error.code ] ] ).filter( Boolean );
 	const messages = known.length ? [ ...new Set( known ) ] : [ strings.errorGeneric ];
 
-	const title = document.createElement( 'p' );
-	title.className = 'form-error-box__title';
+	const title = document.createElement( 'div' );
+	title.className = 'ppsg-error-box__title';
 	title.textContent = strings.errorTitle;
 
 	const list = document.createElement( 'ul' );
-	list.className = 'form-error-box__list';
+	list.className = 'ppsg-error-box__list';
 	messages.forEach( ( message ) => {
 		const item = document.createElement( 'li' );
 		item.textContent = message;
@@ -139,7 +139,7 @@ function showErrors( box, fields, errors, strings ) {
 
 	box.replaceChildren( title, list );
 	box.setAttribute( 'role', 'alert' );
-	box.hidden = false;
+	box.classList.add( 'is-visible' );
 
 	[ fields.wake, fields.bed ].forEach( ( field ) => {
 		if ( field.getAttribute( 'aria-invalid' ) === 'true' ) {
@@ -151,7 +151,7 @@ function showErrors( box, fields, errors, strings ) {
 }
 
 function clearErrors( box, fields ) {
-	box.hidden = true;
+	box.classList.remove( 'is-visible' );
 	box.removeAttribute( 'role' );
 	box.replaceChildren();
 	[ fields.wake, fields.bed ].forEach( ( field ) => {
@@ -160,7 +160,7 @@ function clearErrors( box, fields ) {
 	} );
 }
 
-function initPlanner( root ) {
+function initCheckpoints( root ) {
 	let strings;
 	try {
 		strings = JSON.parse( root.dataset.strings || '{}' );
@@ -168,14 +168,15 @@ function initPlanner( root ) {
 		return;
 	}
 
-	const form = root.querySelector( '[data-schedule-form]' );
-	const list = root.querySelector( '[data-schedule-list]' );
-	const errorBox = root.querySelector( '[data-schedule-errors]' );
+	const part = ( name ) => root.querySelector( `[data-ppsg-cp="${ name }"]` );
+	const form = part( 'form' );
+	const list = part( 'list' );
+	const errorBox = part( 'errors' );
 	const fields = {
-		age: root.querySelector( '[data-schedule-age]' ),
-		meals: root.querySelector( '[data-schedule-meals]' ),
-		wake: root.querySelector( '[data-schedule-wake]' ),
-		bed: root.querySelector( '[data-schedule-bed]' ),
+		age: part( 'age' ),
+		meals: part( 'meals' ),
+		wake: part( 'wake' ),
+		bed: part( 'bed' ),
 	};
 
 	if ( ! form || ! list || ! errorBox || Object.values( fields ).some( ( field ) => ! field ) ) {
@@ -201,7 +202,7 @@ function initPlanner( root ) {
 			feedingTimes: [],
 		};
 
-		// Giờ ăn mặc định chỉ tính được khi 2 ô giờ hợp lệ và giờ ngủ sau giờ dậy.
+		// Default feeding times only exist when both times are valid and bedtime is after wake-up.
 		if ( /^\d{2}:\d{2}$/.test( wakeUpTime ) && /^\d{2}:\d{2}$/.test( bedtime ) && bedtime > wakeUpTime ) {
 			try {
 				input.feedingTimes = deriveDefaultFeedingTimes( wakeUpTime, bedtime, mealsPerDay );
@@ -224,10 +225,10 @@ function initPlanner( root ) {
 		const { min, max } = result.puppyProfile.referencePottyWindowMinutes;
 		const offset = resolveAgeProfile( puppyAgeWeeks ).postMealOffsetMinutes;
 
-		const title = root.querySelector( '[data-schedule-title]' );
-		const badge = root.querySelector( '[data-schedule-badge]' );
-		const callout = root.querySelector( '[data-schedule-callout]' );
-		const note = root.querySelector( '[data-schedule-note]' );
+		const title = part( 'title' );
+		const badge = part( 'badge' );
+		const callout = part( 'callout' );
+		const note = part( 'note' );
 
 		if ( title && strings.resultUpdated ) {
 			title.textContent = strings.resultUpdated;
@@ -244,6 +245,15 @@ function initPlanner( root ) {
 	} );
 }
 
-export function initSchedulePlanner() {
-	document.querySelectorAll( '[data-schedule-planner]' ).forEach( initPlanner );
+function bootCheckpoints() {
+	document.querySelectorAll( '.ppsg-wp-root[data-mode="checkpoints"]:not([data-ppsg-ready])' ).forEach( ( root ) => {
+		root.setAttribute( 'data-ppsg-ready', '1' );
+		initCheckpoints( root );
+	} );
+}
+
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', bootCheckpoints );
+} else {
+	bootCheckpoints();
 }

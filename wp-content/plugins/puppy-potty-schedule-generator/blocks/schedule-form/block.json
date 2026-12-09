@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ppsg/schedule-form",
+	"title": "Puppy Schedule Form",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Show a puppy potty schedule form configured in Puppy Schedule → Schedule Forms (checkpoints, compact, full or page layout).",
+	"keywords": [ "schedule", "planner", "potty", "puppy", "form" ],
+	"textdomain": "puppy-potty-schedule",
+	"attributes": {
+		"formId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ],
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "ppsg-plugin-styles"
+}

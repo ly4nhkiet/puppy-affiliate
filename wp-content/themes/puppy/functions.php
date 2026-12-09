@@ -40,6 +40,7 @@ require get_template_directory() . '/inc/enqueue.php';
  * Header: nút CTA chỉnh trong Customizer.
  */
 require get_template_directory() . '/inc/header-cta.php';
+require get_template_directory() . '/inc/header-nav.php';
 require get_template_directory() . '/inc/footer.php';
 
 /**

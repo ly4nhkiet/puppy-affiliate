@@ -19,3 +19,10 @@ function puppy_scripts() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'puppy_scripts' );
+
+/**
+ * Plugin Puppy Potty Schedule Generator: font Fraunces / Plus Jakarta Sans đã tự host trong theme
+ * (theme.json → fontFace), không nạp thêm từ Google Fonts. Màu / font của plugin đọc biến
+ * --wp--preset--* của theme.json nên tự đổi theo brand.
+ */
+add_filter( 'ppsg_load_google_fonts', '__return_false' );

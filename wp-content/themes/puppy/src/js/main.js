@@ -14,7 +14,4 @@ initToc();
 initPageMenu();
 initForms();
 
-// Engine lịch chỉ tải (chunk riêng) khi trang có block Puppy Daily Schedule.
-if ( document.querySelector( '[data-schedule-planner]' ) ) {
-	import( './components/schedule-planner.js' ).then( ( { initSchedulePlanner } ) => initSchedulePlanner() );
-}
+// Lịch đi vệ sinh (Puppy Schedule Form) do plugin puppy-potty-schedule-generator tự tải JS/CSS.
