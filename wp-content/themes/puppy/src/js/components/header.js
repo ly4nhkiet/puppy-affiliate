@@ -71,6 +71,51 @@ function initMobileMenu( header ) {
 	} );
 }
 
+/**
+ * Mobile / tablet: nút "+" mở / đóng menu con của mục cấp 1 (mặc định đóng).
+ * Nút do JS thêm nên không có JS thì menu con vẫn hiện đủ.
+ */
+function initSubmenuToggles( header ) {
+	const nav = header.querySelector( '.site-nav' );
+	const items = nav ? nav.querySelectorAll( '.site-nav__menu > .menu-item-has-children' ) : [];
+	const labelTemplate = ( nav && nav.dataset.subToggleLabel ) || 'Show submenu: %s';
+
+	items.forEach( ( item, index ) => {
+		const link = item.querySelector( ':scope > a' );
+		const submenu = item.querySelector( ':scope > .sub-menu' );
+
+		if ( ! link || ! submenu ) {
+			return;
+		}
+
+		if ( ! submenu.id ) {
+			submenu.id = `site-nav-submenu-${ index + 1 }`;
+		}
+
+		const label = ( link.querySelector( '.site-nav__label' ) || link ).textContent.trim();
+		const button = document.createElement( 'button' );
+		button.type = 'button';
+		button.className = 'site-nav__sub-toggle';
+		button.setAttribute( 'aria-expanded', 'false' );
+		button.setAttribute( 'aria-controls', submenu.id );
+		button.setAttribute( 'aria-label', labelTemplate.replace( '%s', label ) );
+		button.innerHTML =
+			'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+			'<circle cx="10" cy="10" r="9" class="site-nav__sub-toggle-ring" />' +
+			'<path d="M6.5 10h7" /><path d="M10 6.5v7" class="site-nav__sub-toggle-v" />' +
+			'</svg>';
+
+		button.addEventListener( 'click', () => {
+			const open = button.getAttribute( 'aria-expanded' ) !== 'true';
+			button.setAttribute( 'aria-expanded', String( open ) );
+			item.classList.toggle( 'is-sub-open', open );
+		} );
+
+		item.classList.add( 'has-sub-toggle' );
+		link.after( button );
+	} );
+}
+
 export function initHeader() {
 	const header = document.querySelector( '[data-site-header]' );
 
@@ -80,4 +125,5 @@ export function initHeader() {
 
 	initStickyState( header );
 	initMobileMenu( header );
+	initSubmenuToggles( header );
 }

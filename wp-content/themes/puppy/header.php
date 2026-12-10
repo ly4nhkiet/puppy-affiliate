@@ -31,8 +31,17 @@
 				<?php get_template_part( 'template-parts/header/site-logo' ); ?>
 			</div>
 
-			<nav id="site-navigation" class="site-nav" aria-label="<?php esc_attr_e( 'Primary menu', 'puppy' ); ?>">
+			<nav
+				id="site-navigation"
+				class="site-nav"
+				aria-label="<?php esc_attr_e( 'Primary menu', 'puppy' ); ?>"
+				<?php /* translators: %s: tên mục menu cấp 1. */ ?>
+				data-sub-toggle-label="<?php echo esc_attr( __( 'Show submenu: %s', 'puppy' ) ); ?>"
+			>
 				<div class="site-nav__inner site-container">
+					<div class="js-header-cta site-nav__cta md:hidden">
+						<?php puppy_render_header_cta(); ?>
+					</div>
 					<?php
 					wp_nav_menu(
 						array(
@@ -45,9 +54,6 @@
 						)
 					);
 					?>
-					<div class="js-header-cta mt-5 md:hidden">
-						<?php puppy_render_header_cta(); ?>
-					</div>
 				</div>
 			</nav>
 

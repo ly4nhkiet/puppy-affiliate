@@ -120,6 +120,21 @@
 			padding-block: 0.5rem 1.25rem;
 		}
 
+		/* CTA đầu panel (mobile), full width như thiết kế. */
+		.site-nav__cta {
+			padding-block: 0.5rem 0.75rem;
+			border-bottom: 1px solid color-mix(in oklab, var(--color-line) 50%, transparent);
+		}
+
+		.site-nav__cta .btn {
+			width: 100%;
+		}
+
+		/* Tắt nút trong Customizer thì bỏ cả đường kẻ. */
+		.site-nav__cta:not(:has(.btn)) {
+			display: none;
+		}
+
 		.site-nav__menu a {
 			padding-block: 0.75rem;
 			border-bottom: 1px solid color-mix(in oklab, var(--color-line) 50%, transparent);
@@ -127,6 +142,74 @@
 
 		.site-nav__menu .sub-menu a {
 			padding-inline-start: 1rem;
+		}
+
+		/* Mục cấp 1 có menu con: nút "+" bên phải, menu con mặc định đóng. */
+		.site-nav__menu > .has-sub-toggle {
+			position: relative;
+		}
+
+		.site-nav__menu > .has-sub-toggle > a {
+			padding-inline-end: 3rem;
+		}
+
+		.site-nav__menu > .has-sub-toggle:not(.is-sub-open) > .sub-menu {
+			display: none;
+		}
+
+		.site-nav__sub-toggle {
+			position: absolute;
+			top: 0;
+			right: -0.5rem;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 2.75rem;
+			height: 2.75rem; /* = chiều cao dòng mục cấp 1 */
+			color: var(--color-ink-body);
+			background: transparent;
+			border: 0;
+			border-radius: 0.5rem;
+			cursor: pointer;
+		}
+
+		.site-nav__sub-toggle svg {
+			width: 1.25rem;
+			height: 1.25rem;
+		}
+
+		.site-nav__sub-toggle-ring {
+			stroke: var(--color-line);
+			transition: stroke 150ms ease;
+		}
+
+		.site-nav__sub-toggle:hover {
+			color: var(--color-brand-green);
+		}
+
+		.site-nav__sub-toggle:hover .site-nav__sub-toggle-ring,
+		.site-nav__sub-toggle[aria-expanded="true"] .site-nav__sub-toggle-ring {
+			stroke: currentColor;
+		}
+
+		.site-nav__sub-toggle[aria-expanded="true"] {
+			color: var(--color-brand-green);
+		}
+
+		/* Mở: "+" thành "−". */
+		.site-nav__sub-toggle[aria-expanded="true"] .site-nav__sub-toggle-v {
+			display: none;
+		}
+
+		.site-nav__sub-toggle:focus-visible {
+			outline: 2px solid var(--color-brand-green);
+			outline-offset: -2px;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.site-nav__sub-toggle {
+			display: none;
 		}
 	}
 
