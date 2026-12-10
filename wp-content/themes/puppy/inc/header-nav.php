@@ -223,3 +223,99 @@ function puppy_header_view_all_items( $items, $args ) {
 	return $extra ? array_merge( $items, $extra ) : $items;
 }
 add_filter( 'wp_nav_menu_objects', 'puppy_header_view_all_items', 10, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Ẩn / hiện mục menu theo thiết bị.
+ *
+ * Appearance → Menus, trong mỗi mục: "Hiển thị trên" = mọi thiết bị | chỉ desktop
+ * (≥ 1024px, menu nằm ngang) | chỉ mobile / tablet (< 1024px, menu trong panel).
+ * Lưu meta `_puppy_menu_visibility`, frontend thêm class
+ * `menu-item--desktop-only` / `menu-item--mobile-only` (CSS: src/css/header.css),
+ * áp dụng cho mọi menu.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Lựa chọn hiển thị của mục menu.
+ *
+ * @return array<string, string>
+ */
+function puppy_menu_visibility_choices() {
+	return array(
+		''        => __( 'All devices', 'puppy' ),
+		'desktop' => __( 'Desktop only (≥ 1024px)', 'puppy' ),
+		'mobile'  => __( 'Mobile & tablet only (< 1024px)', 'puppy' ),
+	);
+}
+
+/**
+ * Ô chọn trong màn hình Appearance → Menus.
+ *
+ * @param int $item_id ID mục menu.
+ */
+function puppy_menu_visibility_field( $item_id ) {
+	$value = (string) get_post_meta( $item_id, '_puppy_menu_visibility', true );
+	?>
+	<p class="field-puppy-visibility description description-wide">
+		<label for="edit-puppy-visibility-<?php echo esc_attr( $item_id ); ?>">
+			<?php esc_html_e( 'Show on', 'puppy' ); ?><br />
+			<select id="edit-puppy-visibility-<?php echo esc_attr( $item_id ); ?>" class="widefat" name="puppy_menu_visibility[<?php echo esc_attr( $item_id ); ?>]">
+				<?php foreach ( puppy_menu_visibility_choices() as $key => $label ) : ?>
+					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $value, $key ); ?>><?php echo esc_html( $label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</label>
+	</p>
+	<?php
+}
+add_action( 'wp_nav_menu_item_custom_fields', 'puppy_menu_visibility_field', 20 );
+
+/**
+ * Lưu lựa chọn hiển thị (nonce đã được core kiểm tra trong nav-menus.php).
+ *
+ * @param int $menu_id         ID menu.
+ * @param int $menu_item_db_id ID mục menu.
+ */
+function puppy_menu_visibility_save( $menu_id, $menu_item_db_id ) {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce update-nav_menu đã kiểm tra trong core.
+	if ( ! isset( $_POST['puppy_menu_visibility'][ $menu_item_db_id ] ) ) {
+		return;
+	}
+
+	$value = sanitize_key( wp_unslash( $_POST['puppy_menu_visibility'][ $menu_item_db_id ] ) );
+	// phpcs:enable
+
+	if ( '' === $value || ! array_key_exists( $value, puppy_menu_visibility_choices() ) ) {
+		delete_post_meta( $menu_item_db_id, '_puppy_menu_visibility' );
+	} else {
+		update_post_meta( $menu_item_db_id, '_puppy_menu_visibility', $value );
+	}
+}
+add_action( 'wp_update_nav_menu_item', 'puppy_menu_visibility_save', 10, 2 );
+
+/**
+ * Thêm class ẩn / hiện theo thiết bị vào mục menu.
+ *
+ * @param string[] $classes   Class của <li>.
+ * @param WP_Post  $menu_item Mục menu.
+ * @return string[]
+ */
+function puppy_menu_visibility_class( $classes, $menu_item ) {
+	if ( empty( $menu_item->db_id ) ) {
+		return $classes;
+	}
+
+	$value = (string) get_post_meta( (int) $menu_item->db_id, '_puppy_menu_visibility', true );
+
+	if ( 'desktop' === $value || 'mobile' === $value ) {
+		$classes[] = 'menu-item--' . $value . '-only';
+	}
+
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'puppy_menu_visibility_class', 10, 2 );

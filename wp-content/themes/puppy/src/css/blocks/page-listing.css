@@ -160,24 +160,16 @@
 		color: var(--color-ink-body);
 	}
 
+	/* Mọi kích thước: các nút xếp dọc, mỗi nút full width (mobile = full card, từ tablet = full cột CTA). */
 	.page-listing__buttons {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
 		gap: 0.5rem;
-
-		@variant md {
-			flex-direction: column;
-		}
 	}
 
-	/* Mobile: 2 nút chia đều 1 hàng (xuống dòng khi hẹp); từ tablet: xếp dọc, full cột. */
 	.page-listing__btn {
-		flex: 1 1 9rem;
-
-		@variant md {
-			flex: none;
-			width: 100%;
-		}
+		flex: none;
+		width: 100%;
 	}
 
 	/* ---------- Chỉ dùng trong editor ---------- */

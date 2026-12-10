@@ -62,6 +62,7 @@ require get_template_directory() . '/inc/blocks.php';
 require get_template_directory() . '/inc/group-section.php';
 require get_template_directory() . '/inc/group-grid-gap.php';
 require get_template_directory() . '/inc/columns-gap.php';
+require get_template_directory() . '/inc/block-responsive.php';
 require get_template_directory() . '/inc/prose-style.php';
 require get_template_directory() . '/inc/block-styles.php';
 

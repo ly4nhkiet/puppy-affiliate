@@ -43,6 +43,7 @@
 @import "./blocks/package-options.css";
 @import "./blocks/compare-table.css";
 @import "./block-styles.css";
+@import "./responsive.css";
 
 @layer base {
 	/* clip (không phải hidden) để không làm hỏng header sticky; chặn thanh cuộn ngang do section tràn 100vw. */

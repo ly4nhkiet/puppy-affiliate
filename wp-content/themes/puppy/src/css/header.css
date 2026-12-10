@@ -213,6 +213,19 @@
 		}
 	}
 
+	/* Ẩn / hiện mục menu theo thiết bị (Appearance → Menus → "Show on", inc/header-nav.php). */
+	@media (width < 64rem) {
+		.menu-item.menu-item--desktop-only {
+			display: none;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.menu-item.menu-item--mobile-only {
+			display: none;
+		}
+	}
+
 	/* Mô tả mục con (ô Description của mục menu). */
 	.site-nav__desc {
 		display: block;

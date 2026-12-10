@@ -1,0 +1,131 @@
+/*
+ * Panel "Hiển thị theo thiết bị" (inc/block-responsive.php, js/editor/block-responsive.js).
+ *
+ * Viết ngoài @layer: CSS layout của WordPress (.is-layout-flex, .wp-container-…) không nằm
+ * trong layer nên style trong layer sẽ thua. Selector có `body` + 2 class để thắng
+ * `body .is-layout-flex` / `.wp-container-core-group-is-layout-…`.
+ */
+
+/* ---------- Row trên mobile (< 768px) ---------- */
+@media (width < 48rem) {
+	/* Xếp dọc như Stack; căn ngang theo căn của Row desktop (mặc định trái). */
+	body .is-layout-flex.puppy-m-stack {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+	}
+
+	body .is-layout-flex.puppy-m-stack.is-content-justification-center {
+		align-items: center;
+	}
+
+	body .is-layout-flex.puppy-m-stack.is-content-justification-right {
+		align-items: flex-end;
+	}
+
+	/* Mục con có độ rộng cố định / "Fill" của Row: bỏ flex-basis (thành chiều cao khi xếp dọc). */
+	body .is-layout-flex.puppy-m-stack > * {
+		flex-basis: auto;
+		max-width: 100%;
+	}
+
+	body .is-layout-flex.puppy-m-reverse {
+		flex-direction: row-reverse;
+	}
+
+	body .is-layout-flex.puppy-m-stack.puppy-m-reverse {
+		flex-direction: column-reverse;
+	}
+
+	/* Căn ngang trên mobile: Row = justify-content, khi xếp dọc = align-items. */
+	body .is-layout-flex.puppy-m-justify-left {
+		justify-content: flex-start;
+	}
+
+	body .is-layout-flex.puppy-m-justify-center {
+		justify-content: center;
+	}
+
+	body .is-layout-flex.puppy-m-justify-right {
+		justify-content: flex-end;
+	}
+
+	body .is-layout-flex.puppy-m-justify-between {
+		justify-content: space-between;
+	}
+
+	/* row-reverse đảo trục chính: đổi lại để "trái / phải" vẫn đúng nghĩa. */
+	body .is-layout-flex.puppy-m-reverse:not(.puppy-m-stack).puppy-m-justify-left {
+		justify-content: flex-end;
+	}
+
+	body .is-layout-flex.puppy-m-reverse:not(.puppy-m-stack).puppy-m-justify-right {
+		justify-content: flex-start;
+	}
+
+	body .is-layout-flex.puppy-m-stack.puppy-m-justify-left {
+		justify-content: flex-start;
+		align-items: flex-start;
+	}
+
+	body .is-layout-flex.puppy-m-stack.puppy-m-justify-center {
+		justify-content: flex-start;
+		align-items: center;
+	}
+
+	body .is-layout-flex.puppy-m-stack.puppy-m-justify-right {
+		justify-content: flex-start;
+		align-items: flex-end;
+	}
+
+	/* Xếp dọc + "Full width": các mục kéo giãn hết chiều ngang. */
+	body .is-layout-flex.puppy-m-stack.puppy-m-justify-between {
+		justify-content: flex-start;
+		align-items: stretch;
+	}
+
+	body .is-layout-flex.puppy-m-gap {
+		gap: var(--puppy-m-gap);
+	}
+}
+
+/* ---------- Ẩn theo thiết bị (mọi block) — không ẩn trong editor ---------- */
+@media (width < 48rem) {
+	.puppy-hide-mobile:not(.editor-styles-wrapper *) {
+		display: none !important;
+	}
+}
+
+@media (48rem <= width < 64rem) {
+	.puppy-hide-tablet:not(.editor-styles-wrapper *) {
+		display: none !important;
+	}
+}
+
+@media (width >= 64rem) {
+	.puppy-hide-desktop:not(.editor-styles-wrapper *) {
+		display: none !important;
+	}
+}
+
+/* Editor: block bị ẩn ở màn hình đang xem chỉ mờ đi + viền nét đứt để vẫn sửa được. */
+@media (width < 48rem) {
+	.editor-styles-wrapper .puppy-hide-mobile {
+		opacity: 0.45;
+		outline: 1px dashed var(--color-line);
+	}
+}
+
+@media (48rem <= width < 64rem) {
+	.editor-styles-wrapper .puppy-hide-tablet {
+		opacity: 0.45;
+		outline: 1px dashed var(--color-line);
+	}
+}
+
+@media (width >= 64rem) {
+	.editor-styles-wrapper .puppy-hide-desktop {
+		opacity: 0.45;
+		outline: 1px dashed var(--color-line);
+	}
+}

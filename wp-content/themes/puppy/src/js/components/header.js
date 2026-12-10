@@ -84,7 +84,12 @@ function initSubmenuToggles( header ) {
 		const link = item.querySelector( ':scope > a' );
 		const submenu = item.querySelector( ':scope > .sub-menu' );
 
-		if ( ! link || ! submenu ) {
+		// Bỏ qua khi mọi mục con đều "chỉ desktop" (không có gì để mở trên mobile).
+		const mobileChildren = submenu
+			? submenu.querySelectorAll( ':scope > li:not(.menu-item--desktop-only):not(.site-nav__view-all)' )
+			: [];
+
+		if ( ! link || ! submenu || ! mobileChildren.length ) {
 			return;
 		}
 
@@ -105,11 +110,21 @@ function initSubmenuToggles( header ) {
 			'<path d="M6.5 10h7" /><path d="M10 6.5v7" class="site-nav__sub-toggle-v" />' +
 			'</svg>';
 
-		button.addEventListener( 'click', () => {
-			const open = button.getAttribute( 'aria-expanded' ) !== 'true';
+		const setSubOpen = ( open ) => {
 			button.setAttribute( 'aria-expanded', String( open ) );
 			item.classList.toggle( 'is-sub-open', open );
+		};
+
+		button.addEventListener( 'click', () => {
+			setSubOpen( button.getAttribute( 'aria-expanded' ) !== 'true' );
 		} );
+
+		// Trang đang xem là một mục con → mở sẵn menu con của mục cha.
+		setSubOpen(
+			!! submenu.querySelector(
+				'.current-menu-item, .current-menu-ancestor, .current-menu-parent, a[aria-current="page"]'
+			)
+		);
 
 		item.classList.add( 'has-sub-toggle' );
 		link.after( button );
