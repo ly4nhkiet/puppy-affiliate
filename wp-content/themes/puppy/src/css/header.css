@@ -144,6 +144,33 @@
 			padding-inline-start: 1rem;
 		}
 
+		/* Mục kiểu "Small link": nằm chung một hàng (đặt cuối menu), chữ nhỏ, không đường kẻ. */
+		.site-nav__menu {
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: 1.25rem;
+		}
+
+		.site-nav__menu > li {
+			flex: 0 0 100%;
+			min-width: 0;
+		}
+
+		.site-nav__menu > li.menu-item--small {
+			flex: 0 1 auto;
+		}
+
+		.site-nav__menu > .menu-item--small > a {
+			@apply text-meta;
+
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.375rem; /* vùng bấm 38px */
+			padding-block: 0.75rem 0.25rem;
+			border-bottom: 0;
+			font-weight: 500;
+		}
+
 		/* Mục cấp 1 có menu con: nút "+" bên phải, menu con mặc định đóng. */
 		.site-nav__menu > .has-sub-toggle {
 			position: relative;
@@ -280,6 +307,13 @@
 
 		.site-nav__menu > li > a .site-nav__label {
 			position: relative;
+		}
+
+		/* "Small link" trên desktop: chữ cỡ meta. */
+		.site-nav__menu > .menu-item--small > a {
+			@apply text-meta;
+
+			font-weight: 500;
 		}
 
 		.site-nav__menu > li > a .site-nav__label::after {

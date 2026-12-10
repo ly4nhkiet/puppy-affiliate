@@ -319,3 +319,105 @@ function puppy_menu_visibility_class( $classes, $menu_item ) {
 	return $classes;
 }
 add_filter( 'nav_menu_css_class', 'puppy_menu_visibility_class', 10, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Kiểu mục menu header (menu-1): thường | nhỏ.
+ *
+ * Appearance → Menus, mục cấp 1: "Menu style" = Normal | Small link. Lưu meta
+ * `_puppy_menu_style`, frontend thêm class `menu-item--small` (CSS: src/css/header.css):
+ * panel mobile = các link nhỏ nằm chung một hàng ở cuối menu (đặt chúng cuối danh sách),
+ * desktop = chữ cỡ meta. Hay dùng kèm "Show on: Mobile & tablet only".
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Lựa chọn kiểu mục menu.
+ *
+ * @return array<string, string>
+ */
+function puppy_menu_style_choices() {
+	return array(
+		''      => __( 'Normal', 'puppy' ),
+		'small' => __( 'Small link (one row at the bottom of the mobile menu)', 'puppy' ),
+	);
+}
+
+/**
+ * Ô chọn trong Appearance → Menus (chỉ hiện ở mục cấp 1).
+ *
+ * @param int $item_id ID mục menu.
+ */
+function puppy_menu_style_field( $item_id ) {
+	$value = (string) get_post_meta( $item_id, '_puppy_menu_style', true );
+	?>
+	<p class="field-puppy-menu-style description description-wide">
+		<label for="edit-puppy-menu-style-<?php echo esc_attr( $item_id ); ?>">
+			<?php esc_html_e( 'Menu style (header)', 'puppy' ); ?><br />
+			<select id="edit-puppy-menu-style-<?php echo esc_attr( $item_id ); ?>" class="widefat" name="puppy_menu_style[<?php echo esc_attr( $item_id ); ?>]">
+				<?php foreach ( puppy_menu_style_choices() as $key => $label ) : ?>
+					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $value, $key ); ?>><?php echo esc_html( $label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</label>
+	</p>
+	<?php
+}
+add_action( 'wp_nav_menu_item_custom_fields', 'puppy_menu_style_field', 30 );
+
+/**
+ * Chỉ hiện ô "Menu style" ở mục cấp 1.
+ */
+function puppy_menu_style_admin_css() {
+	echo '<style>.menu-item:not(.menu-item-depth-0) .field-puppy-menu-style{display:none}</style>';
+}
+add_action( 'admin_head-nav-menus.php', 'puppy_menu_style_admin_css' );
+
+/**
+ * Lưu kiểu mục menu (nonce đã được core kiểm tra trong nav-menus.php).
+ *
+ * @param int $menu_id         ID menu.
+ * @param int $menu_item_db_id ID mục menu.
+ */
+function puppy_menu_style_save( $menu_id, $menu_item_db_id ) {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce update-nav_menu đã kiểm tra trong core.
+	if ( ! isset( $_POST['puppy_menu_style'][ $menu_item_db_id ] ) ) {
+		return;
+	}
+
+	$value = sanitize_key( wp_unslash( $_POST['puppy_menu_style'][ $menu_item_db_id ] ) );
+	// phpcs:enable
+
+	if ( '' === $value || ! array_key_exists( $value, puppy_menu_style_choices() ) ) {
+		delete_post_meta( $menu_item_db_id, '_puppy_menu_style' );
+	} else {
+		update_post_meta( $menu_item_db_id, '_puppy_menu_style', $value );
+	}
+}
+add_action( 'wp_update_nav_menu_item', 'puppy_menu_style_save', 10, 2 );
+
+/**
+ * Thêm class `menu-item--small` cho mục cấp 1 của menu header.
+ *
+ * @param string[] $classes   Class của <li>.
+ * @param WP_Post  $menu_item Mục menu.
+ * @param stdClass $args      Tham số wp_nav_menu().
+ * @param int      $depth     Cấp của mục.
+ * @return string[]
+ */
+function puppy_menu_style_class( $classes, $menu_item, $args, $depth ) {
+	if ( 0 !== (int) $depth || empty( $menu_item->db_id ) || ! isset( $args->theme_location ) || 'menu-1' !== $args->theme_location ) {
+		return $classes;
+	}
+
+	if ( 'small' === get_post_meta( (int) $menu_item->db_id, '_puppy_menu_style', true ) ) {
+		$classes[] = 'menu-item--small';
+	}
+
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'puppy_menu_style_class', 10, 4 );

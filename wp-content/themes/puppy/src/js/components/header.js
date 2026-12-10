@@ -77,7 +77,7 @@ function initMobileMenu( header ) {
  */
 function initSubmenuToggles( header ) {
 	const nav = header.querySelector( '.site-nav' );
-	const items = nav ? nav.querySelectorAll( '.site-nav__menu > .menu-item-has-children' ) : [];
+	const items = nav ? nav.querySelectorAll( '.site-nav__menu > .menu-item-has-children:not(.menu-item--small)' ) : [];
 	const labelTemplate = ( nav && nav.dataset.subToggleLabel ) || 'Show submenu: %s';
 
 	items.forEach( ( item, index ) => {
