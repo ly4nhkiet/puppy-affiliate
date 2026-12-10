@@ -30,10 +30,11 @@
 		const setItems = ( value ) => setAttributes( { items: value } );
 		const align = [ 'center', 'right' ].includes( attributes.align ) ? attributes.align : 'left';
 
+		const malign = [ 'left', 'center', 'right' ].includes( attributes.mobileAlign ) ? attributes.mobileAlign : '';
 		const valign = [ 'top', 'center', 'bottom' ].includes( attributes.verticalAlign ) ? attributes.verticalAlign : 'auto';
 
 		const blockProps = useBlockProps( {
-			className: `badge-group badge-group--${ align }` + ( valign !== 'auto' ? ` badge-group--v-${ valign }` : '' ),
+			className: `badge-group badge-group--${ align }` + ( malign ? ` badge-group--m-${ malign }` : '' ) + ( valign !== 'auto' ? ` badge-group--v-${ valign }` : '' ),
 		} );
 
 		const badgeClass = [
@@ -96,6 +97,17 @@
 						{ label: __( 'Phải', 'puppy' ), value: 'right' },
 					],
 					onChange: ( value ) => setAttributes( { align: value } ),
+				} ),
+				el( Choice, {
+					label: __( 'Căn ngang trên mobile (< 768px)', 'puppy' ),
+					value: [ 'left', 'center', 'right' ].includes( attributes.mobileAlign ) ? attributes.mobileAlign : 'inherit',
+					options: [
+						{ label: __( 'Trái', 'puppy' ), value: 'left' },
+						{ label: __( 'Giữa', 'puppy' ), value: 'center' },
+						{ label: __( 'Phải', 'puppy' ), value: 'right' },
+						{ label: __( 'Như desktop', 'puppy' ), value: 'inherit' },
+					],
+					onChange: ( value ) => setAttributes( { mobileAlign: value } ),
 				} ),
 				el( Choice, {
 					label: __( 'Căn dọc', 'puppy' ),

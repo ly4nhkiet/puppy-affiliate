@@ -73,3 +73,33 @@
 :is(.is-vertical, .wp-block-column) > .badge-group--v-bottom {
 	margin-top: auto;
 }
+
+/*
+ * Căn ngang trên mobile (< 768px): badge-group--m-left (mặc định) | --m-center | --m-right.
+ * Ghi đè căn desktop (justify-content + margin-inline khi nằm trong Row / Stack).
+ */
+@media (width < 48rem) {
+	.badge-group.badge-group--m-left {
+		justify-content: flex-start;
+	}
+
+	.badge-group.badge-group--m-center {
+		justify-content: center;
+	}
+
+	.badge-group.badge-group--m-right {
+		justify-content: flex-end;
+	}
+
+	body .is-layout-flex > .badge-group.badge-group--m-left {
+		margin-inline: 0;
+	}
+
+	body .is-layout-flex > .badge-group.badge-group--m-center {
+		margin-inline: auto;
+	}
+
+	body .is-layout-flex > .badge-group.badge-group--m-right {
+		margin-inline: auto 0;
+	}
+}

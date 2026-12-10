@@ -61,6 +61,16 @@
 			],
 			"default": "left"
 		},
+		"mobileAlign": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right",
+				"inherit"
+			],
+			"default": "left"
+		},
 		"verticalAlign": {
 			"type": "string",
 			"enum": [

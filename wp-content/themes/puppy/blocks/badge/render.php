@@ -20,6 +20,7 @@ $puppy_badge = wp_parse_args(
 		'pill'          => false,
 		'dot'           => false,
 		'align'         => 'left',
+		'mobileAlign'   => 'left',
 		'verticalAlign' => 'auto',
 		'items'         => array(),
 	)
@@ -38,11 +39,13 @@ if ( ! $puppy_texts ) {
 }
 
 $puppy_align  = in_array( $puppy_badge['align'], array( 'center', 'right' ), true ) ? $puppy_badge['align'] : 'left';
+// Căn ngang trên mobile (< 768px): mặc định trái; "inherit" = như desktop.
+$puppy_malign = in_array( $puppy_badge['mobileAlign'], array( 'left', 'center', 'right' ), true ) ? $puppy_badge['mobileAlign'] : '';
 $puppy_valign = in_array( $puppy_badge['verticalAlign'], array( 'top', 'center', 'bottom' ), true ) ? $puppy_badge['verticalAlign'] : 'auto';
 
 $puppy_wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => 'badge-group badge-group--' . $puppy_align . ( 'auto' !== $puppy_valign ? ' badge-group--v-' . $puppy_valign : '' ),
+		'class' => 'badge-group badge-group--' . $puppy_align . ( '' !== $puppy_malign ? ' badge-group--m-' . $puppy_malign : '' ) . ( 'auto' !== $puppy_valign ? ' badge-group--v-' . $puppy_valign : '' ),
 	)
 );
 ?>
