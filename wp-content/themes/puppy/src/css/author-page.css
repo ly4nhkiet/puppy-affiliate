@@ -1,0 +1,131 @@
+/*
+ * Trang tác giả — author.php, template-parts/author/header.php.
+ *
+ * Header nền paper-stone: breadcrumb → ảnh tròn (chữ tắt Fraunces brand-green khi chưa có ảnh) | tên text-display,
+ * chức danh brand-green, giới thiệu text-body, hàng số bài + link (đường kẻ line-soft phía trên).
+ * Mobile: ảnh trên, nội dung dưới; từ md ảnh bên trái. Danh sách bài dùng class hub-body / hub-list / post-row
+ * của src/css/archive-hub.css.
+ */
+
+@layer components {
+	.author-header {
+		padding-block: 1.5rem 2.5rem;
+		background-color: var(--color-paper-stone);
+	}
+
+	.author-header__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.author-header__avatar {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 6rem;
+		height: 6rem;
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background-color: var(--color-paper-white);
+	}
+
+	.author-header__initials {
+		@apply text-h2;
+
+		color: var(--color-brand-green);
+		line-height: 1;
+	}
+
+	/* Ảnh Profile Picture phủ lên chữ tắt (Gravatar "blank" trong suốt khi chưa có ảnh). */
+	.author-header__photo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.author-header__body {
+		min-width: 0;
+		max-width: 48rem;
+	}
+
+	.author-header__name {
+		@apply text-display;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+		overflow-wrap: break-word;
+	}
+
+	.author-header__headline {
+		@apply text-ui;
+
+		margin: 0.75rem 0 0;
+		color: var(--color-brand-green);
+	}
+
+	.author-header__bio {
+		@apply text-body;
+
+		margin-top: 1rem;
+	}
+
+	.author-header__bio > * {
+		margin: 0;
+	}
+
+	.author-header__bio > * + * {
+		margin-top: 0.75rem;
+	}
+
+	.author-header__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.75rem;
+		margin-top: 1.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.author-header__count {
+		@apply text-meta;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+		font-weight: 600;
+	}
+
+	@variant md {
+		.author-header {
+			padding-block: 2rem 3.5rem;
+		}
+
+		.author-header__grid {
+			grid-template-columns: 8rem minmax(0, 1fr);
+			gap: 2rem;
+			align-items: start;
+		}
+
+		.author-header__avatar {
+			width: 8rem;
+			height: 8rem;
+		}
+	}
+
+	@variant lg {
+		.author-header__grid {
+			grid-template-columns: 10rem minmax(0, 1fr);
+			gap: 2.5rem;
+		}
+
+		.author-header__avatar {
+			width: 10rem;
+			height: 10rem;
+		}
+	}
+}

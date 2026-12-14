@@ -1,0 +1,161 @@
+/*
+ * Block puppy/author-list — danh sách tác giả (render.php, component template-parts/components/author-card.php).
+ *
+ * Lưới 1/2/3 cột (author-list--cols-N, mobile luôn 1 cột, 3 cột từ lg — md 2 cột). Thẻ: nền paper-white,
+ * viền line-soft, bo 14px; ảnh tròn 4.5rem (chữ tắt khi chưa có ảnh) | tên text-h3, chức danh brand-green,
+ * giới thiệu text-meta cắt 3 dòng; chân thẻ (đường kẻ line-soft): số bài + CTA link.
+ */
+
+@layer components {
+	.author-list__items {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.author-list__item {
+		display: flex;
+		min-width: 0;
+	}
+
+	.author-card {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		gap: 1.25rem;
+		width: 100%;
+		padding: 1.25rem;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 0.875rem;
+		background-color: var(--color-paper-white);
+	}
+
+	.author-card__avatar {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 4.5rem;
+		height: 4.5rem;
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: 999px;
+		background-color: var(--color-paper-stone);
+	}
+
+	.author-card__initials {
+		@apply text-h3;
+
+		color: var(--color-brand-green);
+		line-height: 1;
+	}
+
+	.author-card__photo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.author-card__body {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.author-card__name {
+		@apply text-h3;
+
+		margin: 0;
+		color: var(--color-ink-primary);
+		overflow-wrap: break-word;
+	}
+
+	.author-card__name a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 150ms ease;
+	}
+
+	.author-card__name a:hover {
+		color: var(--color-brand-green);
+	}
+
+	.author-card__name a:focus-visible {
+		border-radius: 0.125rem;
+		outline: 2px solid var(--color-brand-green);
+		outline-offset: 2px;
+	}
+
+	.author-card__headline {
+		@apply text-meta;
+
+		margin: 0.375rem 0 0;
+		color: var(--color-brand-green);
+		font-weight: 600;
+	}
+
+	.author-card__bio {
+		@apply text-meta;
+
+		display: -webkit-box;
+		margin: 0.75rem 0 0;
+		overflow: hidden;
+		color: var(--color-ink-body);
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+	}
+
+	/* Chân thẻ dính đáy để các thẻ cùng hàng thẳng nhau. */
+	.author-card__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		margin-top: auto;
+		padding-top: 1rem;
+	}
+
+	.author-card__footer::before {
+		content: "";
+		flex-basis: 100%;
+		height: 1px;
+		margin-bottom: 0.5rem;
+		background-color: var(--color-line-soft);
+	}
+
+	.author-card__count {
+		@apply text-meta;
+
+		color: var(--color-ink-muted);
+	}
+
+	@variant md {
+		.author-list--cols-2 .author-list__items,
+		.author-list--cols-3 .author-list__items {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		.author-card {
+			gap: 1.5rem;
+			padding: 1.5rem;
+		}
+	}
+
+	@variant lg {
+		.author-list--cols-3 .author-list__items {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		/* 3 cột: ảnh nằm trên tên cho đủ chỗ chữ. */
+		.author-list--cols-3 .author-card {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1rem;
+		}
+	}
+}

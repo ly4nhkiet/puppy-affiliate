@@ -53,6 +53,7 @@ require get_template_directory() . '/inc/post-toc.php';
 require get_template_directory() . '/inc/post-author-box.php';
 require get_template_directory() . '/inc/post-related.php';
 require get_template_directory() . '/inc/archive-hub.php';
+require get_template_directory() . '/inc/author.php';
 require get_template_directory() . '/inc/breadcrumb.php';
 require get_template_directory() . '/inc/page-menu.php';
 require get_template_directory() . '/inc/acf/post-fields.php';

@@ -28,6 +28,7 @@
 @import "./blocks/page-menu.css";
 @import "./blocks/page-listing.css";
 @import "./blocks/post-list.css";
+@import "./blocks/author-list.css";
 @import "./blocks/faq.css";
 @import "./blocks/button.css";
 @import "./blocks/promo-card.css";
@@ -139,12 +140,12 @@
  * Reset của editor (:where(.editor-styles-wrapper) ul/ol { margin / padding: revert }) nằm ngoài layer nên
  * đè class của block → danh sách bị thụt lề + bullet. Viết lại ngoài layer cho các block mới.
  */
-.editor-styles-wrapper :is(.notice__links, .author-box__tags, .package__features, .hero-banner__specs, .toc__list) {
+.editor-styles-wrapper :is(.notice__links, .author-box__tags, .package__features, .hero-banner__specs, .toc__list, .author-list__items) {
 	margin-inline: 0;
 	list-style: none;
 }
 
-.editor-styles-wrapper :is(.notice__links, .author-box__tags, .hero-banner__specs) {
+.editor-styles-wrapper :is(.notice__links, .author-box__tags, .hero-banner__specs, .author-list__items) {
 	padding: 0;
 }
 

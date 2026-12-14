@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "puppy/author-list",
+	"title": "Puppy Author List",
+	"category": "puppy",
+	"icon": "groups",
+	"description": "Danh sách tác giả (thẻ ảnh, tên, chức danh, giới thiệu, số bài) link tới trang tác giả. Dữ liệu lấy động từ Users → Profile; chỉ tác giả đã có bài xuất bản.",
+	"keywords": [
+		"author",
+		"authors",
+		"team",
+		"experts",
+		"tác giả",
+		"puppy"
+	],
+	"textdomain": "puppy",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"source": {
+			"type": "string",
+			"enum": [
+				"all",
+				"manual"
+			],
+			"default": "all"
+		},
+		"userIds": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"orderBy": {
+			"type": "string",
+			"enum": [
+				"posts",
+				"name"
+			],
+			"default": "posts"
+		},
+		"number": {
+			"type": "number",
+			"default": 0
+		},
+		"columns": {
+			"type": "number",
+			"enum": [
+				1,
+				2,
+				3
+			],
+			"default": 2
+		},
+		"showHeadline": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBio": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"linkText": {
+			"type": "string",
+			"default": "View Profile & Guides"
+		},
+		"nameLevel": {
+			"type": "number",
+			"enum": [
+				2,
+				3,
+				4
+			],
+			"default": 3
+		},
+		"paddingTop": {
+			"type": "number",
+			"default": 0
+		},
+		"paddingBottom": {
+			"type": "number",
+			"default": 68
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "transparent"
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
